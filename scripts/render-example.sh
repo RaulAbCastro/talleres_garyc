@@ -9,4 +9,11 @@ export PATH="$PWD/.venv/bin:$PATH"
 export QUARTO_PYTHON="$PWD/.venv/bin/python"
 export RETICULATE_PYTHON="$QUARTO_PYTHON"
 mkdir -p outputs
-quarto render "code/examples/hola-${language}.qmd" --to "$format" --output-dir ../../outputs
+set -- render "code/examples/hola-${language}.qmd" --to "$format" --output-dir ../../outputs
+local_tex_bin="$PWD/.local/texlive/bin/universal-darwin"
+if [[ "$format" == pdf && -x "$local_tex_bin/xelatex" ]]; then
+  export PATH="$local_tex_bin:$PATH"
+  # Quarto prioriza la instalación de TinyTeX del usuario si no se desactiva.
+  set -- "$@" --metadata latex-tinytex:false
+fi
+quarto "$@"

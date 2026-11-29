@@ -1,9 +1,9 @@
 # Menú de los talleres
 
 El menú está en [index.html](index.html), con estilos en [styles.css](styles.css).
-Sus tres talleres siguen [el temario](../documents_overleaf/temario.tex).
-La sesión 1 del Taller 1 ya tiene enlace. Las demás sesiones muestran sus títulos
-en listas desplegables hasta que tengan diapositivas.
+El enlace «temario» abre el [PDF del temario](../syllabus/Syllabus_v4.pdf).
+Las sesiones 1 y 2 del Taller 1 enlazan a sus diapositivas. Los demás temas
+previstos se consultan en las listas desplegables.
 
 ## Vista previa
 

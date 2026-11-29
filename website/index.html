@@ -8,14 +8,6 @@
     <link rel="stylesheet" href="./styles.css">
   </head>
   <body>
-    <header class="masthead">
-      <div class="container brand">
-        <span>Talleres GARyC</span>
-        <img class="brand-logo" src="./taller-1/sesion-1/assets/logo-banxico-azul.png"
-             alt="Banco de México" width="1827" height="368">
-      </div>
-    </header>
-
     <main class="container">
       <div class="intro">
         <div class="intro-heading">
@@ -25,7 +17,8 @@
           <img class="intro-logo" src="./taller-1/sesion-1/assets/logo-banxico-azul.png"
                alt="Banco de México" width="1827" height="368">
         </div>
-        <p>Abre las diapositivas disponibles y consulta las sesiones previstas en el temario.</p>
+        <p>Abre las diapositivas disponibles y consulta las sesiones previstas en el
+          <a href="./temario.pdf" target="_blank" rel="noopener">temario</a>.</p>
       </div>
 
       <section class="workshop" data-workshop="1" aria-labelledby="taller-1">
@@ -42,11 +35,18 @@
             </div>
             <span class="presentation-action" aria-hidden="true">Abrir diapositivas <span>→</span></span>
           </a>
+          <a class="presentation" href="./taller-1/sesion-2/" aria-labelledby="sesion-2-titulo">
+            <div>
+              <span class="session-number">Sesión 2 · 60 min</span>
+              <h3 id="sesion-2-titulo">Resultados potenciales y sesgo de selección</h3>
+              <p>Contrafactuales, efectos promedio ATE y ATT, y el papel de la asignación aleatoria para identificar efectos causales.</p>
+            </div>
+            <span class="presentation-action" aria-hidden="true">Abrir diapositivas <span>→</span></span>
+          </a>
           <details class="session-list">
-            <summary>Sesiones 2–20</summary>
-            <ol start="2">
+            <summary>Temas previstos del Taller 1</summary>
+            <ul>
               <li>De la pregunta de política al estimando</li>
-              <li>Resultados potenciales y sesgo de selección</li>
               <li>Grafos causales</li>
               <li>Experimentos aleatorizados I</li>
               <li>Experimentos aleatorizados II</li>
@@ -64,7 +64,7 @@
               <li>Regresión discontinua nítida</li>
               <li>¿Qué diseño uso?</li>
               <li>Taller de proyectos</li>
-            </ol>
+            </ul>
           </details>
         </div>
       </section>

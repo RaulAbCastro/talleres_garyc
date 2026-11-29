@@ -4,7 +4,6 @@ Python · Laboratorio comparación de grupos
 """
 
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from scipy import stats
@@ -41,16 +40,13 @@ print()
 grupo_1 = datos[datos['recibio_ece'] == 1]['intereses']
 grupo_0 = datos[datos['recibio_ece'] == 0]['intereses']
 
-t_stat, p_valor = stats.ttest_ind(grupo_1, grupo_0, equal_var=False)
-ic = stats.t.interval(0.95, 
-                      len(grupo_1) + len(grupo_0) - 2,
-                      loc=diferencia,
-                      scale=np.sqrt(grupo_1.var()/len(grupo_1) + grupo_0.var()/len(grupo_0)))
+prueba_t = stats.ttest_ind(grupo_1, grupo_0, equal_var=False)
+ic = prueba_t.confidence_interval(confidence_level=0.95)
 
 print("Prueba t de Welch:")
-print(f"Estadístico t: {t_stat:.4f}")
-print(f"Valor p: {p_valor:.4f}")
-print(f"IC 95%: [{ic[0]:.2f}, {ic[1]:.2f}]")
+print(f"Estadístico t: {prueba_t.statistic:.4f}")
+print(f"Valor p: {prueba_t.pvalue:.4f}")
+print(f"IC 95%: [{ic.low:.2f}, {ic.high:.2f}]")
 print()
 
 # Visualizaciones

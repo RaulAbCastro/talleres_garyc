@@ -64,9 +64,9 @@ Verifica que existen y tienen contenido.
 ## Iniciar/Detener el Servidor
 
 ### Iniciar
+Desde la raíz del repositorio:
 ```bash
-cd /workspaces/talleres_garyc/slides
-python3 -m http.server 8000
+bash slides/start-server.sh
 ```
 
 ### Detener

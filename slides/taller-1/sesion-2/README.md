@@ -64,9 +64,14 @@ Aproximadamente el 61% de lo que vemos es sesgo; el 39% es efecto verdadero.
 
 ## Código y laboratorios
 
-Tres lenguajes ejecutan el mismo análisis sobre `datos/muestra.csv`:
+En la diapositiva **Laboratorio · Comparar intereses por grupo**, elige **R** o
+**Python** y pulsa **Run Code**. Ambas pestañas usan `datos/muestra.csv` y
+muestran los tamaños de grupo, sus medias, el contraste de Welch y un diagrama
+de cajas. La primera carga de webR y Pyodide requiere conexión a internet.
 
-- `codigo/sesion-2.R`: R con ggplot2 y tidyverse
+Los scripts para ejecutar desde la carpeta de la sesión usan la misma muestra:
+
+- `codigo/sesion-2.R`: R con ggplot2
 - `codigo/sesion-2.py`: Python con pandas, scipy y matplotlib
 - `codigo/sesion-2.do`: Stata (no se ejecuta en navegador; es copiable para uso local)
 

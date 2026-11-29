@@ -2,6 +2,12 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
+temario_pdf="../syllabus/Syllabus_v4.pdf"
+if [[ ! -s "$temario_pdf" ]]; then
+  printf 'Falta el PDF del temario: %s\n' "$temario_pdf" >&2
+  exit 1
+fi
+
 # Construir con la misma configuración y versión que la vista previa local.
 bash render.sh render
 
@@ -23,12 +29,10 @@ done
 # _site es un directorio generado por este script; se reconstruye en cada ejecución.
 rm -rf -- "$site_dir"
 
-# Copiar website raíz
+# Copiar el menú, sus estilos y el PDF del temario en la raíz del sitio.
 mkdir -p "$site_dir"
 cp ../website/index.html ../website/styles.css "$site_dir/"
-
-# Copiar slides/index.html (página de índice de presentaciones)
-cp index.html "$site_dir/"
+cp "$temario_pdf" "$site_dir/temario.pdf"
 
 # Procesar cada sesión
 for session in sesion-1 sesion-2; do
