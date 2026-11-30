@@ -92,6 +92,8 @@ Cuentas de depósito a la vista y pagos con sus respectivas tarjetas de débito 
 0 a 3 min · Caso y ruta. Presentar la pregunta que conecta la sesión: qué parte de una diferencia observada podemos distinguir de la variabilidad de muestreo. Mantener el orden del temario: pruebas de hipótesis, comparación de medias y proporciones, correlación y regresión simple. La inspiración pedagógica de Foulis consiste en construir cada explicación antes de formalizarla; no reemplaza el syllabus.
 :::
 
+## Introducción {.separador .center}
+
 ## Una pregunta bancaria que requiere inferencia
 
 Un equipo quiere saber si los clientes que reciben nómina mantienen un **saldo promedio mensual distinto** al de quienes no la reciben. También quiere comparar el uso que estos mismos clientes le dan a sus respectivas tarjetas de débito y estudiar cómo se relacionan los montos totales abonados con el saldo promedio.
@@ -163,6 +165,8 @@ Catálogo didáctico. «Otros» incluye movimientos como traspasos internos o do
 ::: {.notes}
 El catálogo es una simplificación, no una clasificación regulatoria exhaustiva. Cajeros de entrada son receptores de depósitos; no todos los cajeros lo son. La disponibilidad de operaciones en comisionistas depende del servicio y entidad. En la simulación, una nómina se asigna a SPEI o a otro abono interno, nunca a ambos. Los conteos no descomponen los importes por canal y no se simula un libro diario conciliado. Un retiro de cajero se cuenta en n_retiros_cajero, no también en n_pagos_debito. Ver fuentes conceptuales de Banxico y CONDUSEF en la guía docente.
 :::
+
+## Pruebas de hipótesis {.separador .center}
 
 ## 1 · Pruebas de hipótesis: definir la afirmación
 
@@ -397,7 +401,7 @@ Al estimar la dispersión, esta referencia da más peso a valores extremos. Los 
 Las cifras son un ejemplo redondo. En la siguiente slide supondremos una referencia normal para visualizar probabilidades. Para una media de observaciones normales independientes, estandarizada por s/raíz(n), la referencia t es exacta. Sus grados de libertad son n−1: las desviaciones respecto de la media muestral suman cero. Al aumentar los grados de libertad, t se aproxima a la normal. Welch se presentará con su propia referencia y con los saldos observados.
 :::
 
-## ¿Qué cuenta como «al menos tan extremo»?
+## ¿Qué cuenta como «al menos tan extremo»? {.checkpoint}
 
 Supón que bajo $H_0$ el estadístico sigue la normal estándar. Observamos **+2** y la pregunta admite diferencias en ambas direcciones. De tres posibles resultados, **−2.3, +1.8 y +2.4**, ¿cuáles quedan al menos tan lejos de cero como el observado?
 
@@ -505,6 +509,8 @@ Volvamos a la diferencia de saldo por nómina. Si su intervalo del 95% excluye c
 ::: {.notes}
 Pedir una explicación del condicionamiento, no solo la opción elegida. Ya tenemos afirmación poblacional, estimador, escala de incertidumbre y regla de decisión. El siguiente bloque implementa ese mismo esquema para comparar saldos. Primero consideramos dos medias, luego tres medias y la dispersión dentro de esos mismos grupos. Por último cambiamos el resultado a un indicador binario de pago.
 :::
+
+## Comparación de medias {.separador .center}
 
 ## 2 · Comparar medias: aplicar el contraste al saldo
 
@@ -646,7 +652,7 @@ Las medias muestrales pueden diferir por azar. El **análisis de varianza (ANOVA
 24 a 35 min · Tres medias y dispersión. Los tres grupos son disjuntos y corresponden al mismo mes. Pedir al grupo que señale la DE y los tamaños antes de revelar el método. Si las respuestas se centran solo en el orden de las medias, preguntar si las mismas diferencias entre medias serían igual de convincentes con el doble de dispersión dentro de cada grupo. Comparar tres pares por separado al 5% aumenta la probabilidad de al menos un falso rechazo bajo la nula global.
 :::
 
-## Las mismas medias con distinta dispersión {#misma-media-distinta-dispersion}
+## Las mismas medias con distinta dispersión {#misma-media-distinta-dispersion .checkpoint}
 
 En el panel izquierdo aparecen los tres saldos medios de la tabla. Cada barra se extiende **una desviación estándar** a cada lado de la media de su tramo y muestra cuánto varían los saldos individuales.
 
@@ -682,6 +688,8 @@ La referencia clásica supone clientes independientes, normalidad dentro de cada
 ::: {.notes}
 El numerador es el cuadrado medio entre grupos y el denominador el cuadrado medio residual. Bajo H0 y los supuestos tienen la misma esperanza, lo cual no implica que la esperanza del cociente sea exactamente uno. Con varianzas distintas, ANOVA de Welch es una alternativa para comparar medias. Evitar elegir automáticamente entre pruebas con base en un contraste preliminar de varianzas. Si se rechaza la nula global y se quieren localizar diferencias, usar comparaciones ajustadas por multiplicidad.
 :::
+
+## Comparación de varianzas {.separador .center}
 
 ## Dos pruebas clásicas para la varianza
 
@@ -795,7 +803,7 @@ sdtest saldo_promedio_miles if inlist(grupo, 0, 2), by(orden)
 Ejecutar un lenguaje en plenaria. El ANOVA toma el saldo en miles de MXN. Levene toma distancias respecto a la mediana de cada grupo. Los tests clásicos usan la varianza muestral con divisor n−1. El orden de la razón de varianzas es 5+ dividido entre 0 en los tres lenguajes. Pedir que comparen poblaciones, hipótesis y supuestos antes de interpretar decisiones.
 :::
 
-## ¿Qué contraste responde al equipo? {#elegir-contraste}
+## ¿Qué contraste responde al equipo? {#elegir-contraste .checkpoint}
 
 Ya comparaste las medias de los tres tramos. Al nivel del 5%, ¿hay evidencia de que los tramos **difieren en la dispersión de sus saldos**? Elige el contraste que responde a esa pregunta.
 
@@ -814,7 +822,9 @@ Ya comparaste las medias de los tres tramos. Al nivel del 5%, ¿hay evidencia de
 Pedir a cada pareja su decisión antes de pulsar. Al 5%, ANOVA y Levene no rechazan sus respectivas nulas. Si confunden sus objetivos, volver al código y señalar qué se entrega al ANOVA en cada caso: saldos o distancias a la mediana. Preguntar de nuevo cambiando «dispersión» por «media». La prueba clásica de una DE frente a 4 mil sí rechazaría bajo normalidad; los saldos son asimétricos. Pedir que expliquen por qué hace falta un contraste distinto para responder a cada pregunta.
 :::
 
-## Comparar proporciones: el resultado ahora es binario
+## Comparación de proporciones {.separador .center}
+
+## Comparar proporciones: el resultado ahora es binario {.checkpoint}
 
 Hasta aquí, el número de pagos definía tres grupos. Para saber qué tan común fue usar la tarjeta, juntemos los tramos de **1 a 4** y **5 o más** bajo «pagó». De las 274 cuentas con nómina y las 206 sin nómina, ¿qué fracción pagó al menos una vez en cada grupo?
 
@@ -930,6 +940,8 @@ prtest pago_debito, by(sin_nomina) level(95)
 Interpretar las cifras de la solución visible y dejar la ejecución como práctica. Pedir una frase que incluya denominadores, signo y unidades. Localizar en pool y se la distinción entre EE de la prueba y del IC. p = 1.04806e−16. Stata prtest usa la misma prueba z agrupada y el IC no agrupado. Muchas operaciones de un cliente no sustituyen muchos clientes independientes. Al filtrar, revisar éxitos y fracasos en cada grupo.
 :::
 
+## Correlación {.separador .center}
+
 ## 3 · Correlación: pasar de grupos a dos variables continuas
 
 El grupo con nómina tuvo mayor saldo medio y una mayor proporción de clientes que pagaron con débito. **¿Quienes recibieron más dinero también mantuvieron más saldo?** Cada punto reúne los abonos del mes ($X_i$) y el saldo promedio ($Y_i$) de una de las 480 cuentas.
@@ -1025,6 +1037,8 @@ En septiembre, $r\approx0.888$. Al multiplicar los abonos por 1,000 crecen en ig
 ::: {.notes}
 Recuperar la nube y el valor de Pearson de las slides anteriores y dejar el código para la práctica. Preguntar por qué r no tiene unidades. No sustituir la inspección visual por el coeficiente, ni eliminar puntos extremos por conveniencia: primero comprender su origen. La transición a regresión mantiene el CSV y traduce asociación a unidades. R, Python y Stata calculan el mismo Pearson sobre datos sin faltantes.
 :::
+
+## Regresión lineal simple {.separador .center}
 
 ## 4 · Regresión simple: una relación con dirección y unidades
 
@@ -1136,7 +1150,7 @@ Una **interpretación causal** diría qué pasaría al intervenir sobre los abon
 La notación N(media, varianza) representa una distribución normal. Distinguir el saldo individual Y, aleatorio dado X, de su media condicional, que es un número fijo en cada X. Ni homocedasticidad ni normalidad se requieren para calcular MCO o para la insesgadez bajo media condicional cero. Receta del simulador: saldo = 6 + 0.30 abonos + 3 estabilidad + ruido. La estabilidad influye en abonos, por lo que E[u|X] no es cero para esa ecuación. La pendiente bivariada 0.385 no tiene por qué recuperar 0.30.
 :::
 
-## ¿Qué nos dicen los residuos sobre la recta? {#leer-residuos}
+## ¿Qué nos dicen los residuos sobre la recta? {#leer-residuos .checkpoint}
 
 Si la media se aparta de la recta o la dispersión cambia con los abonos, ¿qué huella dejan en los residuos? En estas dos carteras **hipotéticas**, cada punto es un residuo y cada rombo es su promedio a ese nivel de saldo ajustado.
 
@@ -1276,6 +1290,8 @@ La recta asigna unos **770 MXN más** a la segunda cuenta. En septiembre los res
 ::: {.notes}
 Trabajar con la pendiente visible y la respuesta al avanzar. La ejecución queda para práctica. Intercepto 3.915756; pendiente 0.3849309; EE 0.00912153; IC [0.367008, 0.402854]; p = 2.6123e−163; R² = 0.788389. R² ya se definió en la slide anterior, antes de aparecer en la salida. R lm, SciPy linregress y Stata regress comparten estas convenciones. Comprobar observado = ajustado + residuo en una fila. Si surgen lecturas distintas del gráfico, ordenar las cuentas por ajustado y formar cuatro grupos de 120. Las medias de residuos son −0.20, +0.22, +0.05 y −0.07 miles de MXN. Sus DE son 1.97, 2.33, 2.32 y 2.09. El diagnóstico visual orienta la discusión de la forma y la dispersión. Los IC del laboratorio son convencionales. Stata no está ejecutado en este entorno. Si se introducen faltantes, homologar su tratamiento entre lenguajes.
 :::
+
+## Cierre {.separador .center}
 
 ## ¿Qué conclusiones respaldan las 480 cuentas? {#comunicar-un-argumento-completo-en-cuatro-frases}
 

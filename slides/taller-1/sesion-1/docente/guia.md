@@ -100,7 +100,7 @@ la inferencia requiere discutir los supuestos, no solo ejecutar el comando.
 
 ## Secuencia didáctica y ritmo
 
-Las **48 diapositivas** siguen el orden de `temario.tex`. Después del contraste
+Las **56 diapositivas** siguen el orden de `temario.tex`. Después del contraste
 de dos medias por nómina, formular una pregunta nueva sobre el mismo saldo en
 tres grupos de clientes. Conservar esos grupos para estudiar su dispersión.
 Luego volver a los grupos de nómina y cambiar el resultado a un indicador de

@@ -18,7 +18,7 @@ El temario define el alcance: hipótesis, comparación de medias y proporciones,
 correlación y regresión lineal simple. La referencia externa guía la pedagogía;
 se conserva cada tema en una progresión de lo simple a lo complejo.
 
-Las **48 diapositivas** parten de una pregunta sobre la diferencia de saldo
+Las **56 diapositivas** parten de una pregunta sobre la diferencia de saldo
 entre clientes con y sin nómina. Esta pregunta da pie a explicar el muestreo,
 el error estándar, los intervalos y las pruebas de una y dos colas. Después de
 comparar dos medias con Welch, el grupo compara tres medias por tramo de pagos
