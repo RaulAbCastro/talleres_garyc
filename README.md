@@ -4,11 +4,6 @@
   <p><strong>Análisis económico y computacional</strong></p>
   <p><strong><a href="https://raulabcastro.github.io/talleres_garyc/">Abrir el menú de presentaciones</a></strong></p>
   <p>
-    <a href="https://github.com/RaulAbCastro/talleres_garyc/actions/workflows/slides-pages.yml"><img alt="Estado de publicación en GitHub Pages" src="https://github.com/RaulAbCastro/talleres_garyc/actions/workflows/slides-pages.yml/badge.svg?branch=main"></a>
-    <a href="slides/README.md"><img alt="Presentaciones en Quarto y reveal.js" src="https://img.shields.io/badge/diapositivas-Quarto%20%2B%20reveal.js-007279?style=flat-square"></a>
-    <a href="#inicio-rápido-en-codespaces"><img alt="Entorno de GitHub Codespaces" src="https://img.shields.io/badge/entorno-Codespaces-652F6C?style=flat-square"></a>
-  </p>
-  <p>
     <a href="#programa">Programa</a> ·
     <a href="#materiales">Materiales</a> ·
     <a href="#inicio-rápido-en-codespaces">Inicio rápido</a>
@@ -16,15 +11,7 @@
 </div>
 
 Los talleres reúnen presentaciones interactivas, datos sintéticos y ejercicios
-reproducibles con casos bancarios. Las diapositivas se consultan desde cualquier
-navegador y los materiales de este repositorio permiten correr el código, preparar
-sesiones y compilar los documentos.
-
-> [!TIP]
-> **Taller 1 · Sesión 1.** La presentación incluye animaciones y laboratorios
-> con R y Python ejecutables en el navegador, además de código Stata para uso
-> local. El caso trabaja con cuentas de depósito a la vista, transferencias SPEI
-> y pagos con débito. [Abrir «De la muestra a la inferencia»](https://raulabcastro.github.io/talleres_garyc/taller-1/sesion-1/).
+reproducibles con casos bancarios.
 
 ## Programa
 
@@ -43,9 +30,6 @@ sesiones y compilar los documentos.
 | [`code/examples/`](code/examples/) | Ejemplos para comprobar el entorno de Python, R, Stata, Jupyter, Quarto y LaTeX |
 | `documents_overleaf/` | Submódulo con el temario, los recursos y el caso del taller. [Conectar Overleaf](#overleaf) |
 | [`skills/`](skills/) | Guías reutilizables para preparar materiales con distintos asistentes de IA |
-
-GitHub Actions publica el menú y las diapositivas cada vez que se actualizan sus
-fuentes en `main`. [Configuración de GitHub Pages](slides/README.md#publicar-en-github-pages).
 
 ## Inicio rápido en Codespaces
 
@@ -152,21 +136,18 @@ visibilidad del puerto en **Private**.
 
 ### HTML y vista previa de Quarto
 
-```bash
-# Abre el puerto 8000 desde la pestaña Ports
-bash slides/publicar.sh
-.venv/bin/python -m http.server 8000 --bind 0.0.0.0 --directory slides/_site
+Consulta las instrucciones para abrir el [menú de los talleres](website/README.md#vista-previa)
+o previsualizar las [presentaciones](slides/README.md#abrir-y-presentar).
 
-# En otra terminal, con .venv activado; abre el puerto 4200
+Para previsualizar un ejemplo de Quarto, activa `.venv` y ejecuta:
+
+```bash
 quarto preview code/examples/hola-python.qmd --host 0.0.0.0 --port 4200 --no-browser
 ```
 
-Cada servidor permanece ejecutándose en su terminal hasta pulsar `Ctrl+C`.
+Abre el puerto 4200 en **Ports** y detén la vista previa con `Ctrl+C`.
 En **Terminal > Run Task** también encontrarás las tareas de comprobación,
 JupyterLab, HTML y renderizado de ejemplos de Quarto.
-
-Para previsualizar directamente la primera sesión, ejecuta
-`bash slides/render.sh preview` y abre el puerto 4200.
 
 ## Preparar otra sesión
 
