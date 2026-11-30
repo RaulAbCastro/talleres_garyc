@@ -94,9 +94,9 @@ Cuentas de depósito a la vista y pagos con sus respectivas tarjetas de débito 
 
 ## Una pregunta bancaria que requiere inferencia
 
-Un equipo quiere saber si los clientes que reciben nómina mantienen un **saldo promedio mensual distinto** al de quienes no la reciben. También quiere comparar su uso de la tarjeta de débito y estudiar cómo se relacionan los abonos con el saldo.
+Un equipo quiere saber si los clientes que reciben nómina mantienen un **saldo promedio mensual distinto** al de quienes no la reciben. También quiere comparar el uso que estos mismos clientes le dan a sus respectivas tarjetas de débito y estudiar cómo se relacionan los montos totales abonados con el saldo promedio.
 
-La **población de referencia** son 12,000 clientes sintéticos con una cuenta cada uno. La **muestra** es el subconjunto de 480 clientes que seleccionamos al azar. Cada fila resume su cuenta en septiembre de 2026. Escribiremos $N=12{,}000$ para el tamaño poblacional y $n=480$ para el muestral.
+La **población de referencia** son 12,000 clientes sintéticos con una cuenta cada uno. La **muestra** es el subconjunto de 480 clientes que seleccionamos al azar. Cada fila de la base de datos registra el saldo promedio de la cuenta de un cliente en septiembre de 2026, el monto total abonado, si recibió nómina y el número de operaciones por tipo (por ejemplo, transferencias SPEI, retiros y pagos con tarjeta de débito). Escribiremos $N=12{,}000$ para el tamaño poblacional y $n=480$ para el muestral.
 
 ::: {.takeaway}
 Usar la muestra para aprender sobre la población es hacer **inferencia estadística**. Como otra selección de clientes puede dar otro resultado, debemos cuantificar esa incertidumbre antes de concluir.
