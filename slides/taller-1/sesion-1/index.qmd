@@ -85,7 +85,7 @@ R y Python ejecutables · Stata para uso local
 :::
 
 ::: {.small .muted}
-Cuentas de depósito a la vista y pagos con débito como contexto. Todos los registros son sintéticos; no representan cifras de una institución ni del sistema financiero.
+Cuentas de depósito a la vista y pagos con sus respectivas tarjetas de débito como contexto. Todos los registros son sintéticos; no representan cifras de una institución ni del sistema financiero.
 :::
 
 ::: {.notes}
