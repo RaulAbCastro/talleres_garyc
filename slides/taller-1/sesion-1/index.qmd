@@ -88,61 +88,48 @@ R y Python ejecutables · Stata para uso local
 Cuentas de depósito a la vista y pagos con sus respectivas tarjetas de débito como contexto. Todos los registros son sintéticos; no representan cifras de una institución ni del sistema financiero.
 :::
 
-::: {.notes}
-0 a 3 min · Caso y ruta. Presentar la pregunta que conecta la sesión: qué parte de una diferencia observada podemos distinguir de la variabilidad de muestreo. Mantener el orden del temario: pruebas de hipótesis, comparación de medias y proporciones, correlación y regresión simple. La inspiración pedagógica de Foulis consiste en construir cada explicación antes de formalizarla; no reemplaza el syllabus.
-:::
-
 ## Introducción {.separador .center}
 
 ## Una pregunta bancaria que requiere inferencia
 
-Un equipo quiere saber si los clientes que reciben nómina mantienen un **saldo promedio mensual distinto** al de quienes no la reciben. También quiere comparar el uso que estos mismos clientes le dan a sus respectivas tarjetas de débito y estudiar cómo se relacionan los montos totales abonados con el saldo promedio.
+Un equipo de analistas del Banco X quiere saber si los clientes que reciben nómina mantienen un **saldo promedio mensual distinto** al de quienes no la reciben. También quiere comparar el uso que estos mismos clientes le dan a sus respectivas tarjetas de débito y estudiar cómo se relacionan los montos totales abonados con el saldo promedio.
 
-La **población de referencia** son 12,000 clientes sintéticos con una cuenta cada uno. La **muestra** es el subconjunto de 480 clientes que seleccionamos al azar. Cada fila de la base de datos registra el saldo promedio de la cuenta de un cliente en septiembre de 2026, el monto total abonado, si recibió nómina y el número de operaciones por tipo (por ejemplo, transferencias SPEI, retiros y pagos con tarjeta de débito). Escribiremos $N=12{,}000$ para el tamaño poblacional y $n=480$ para el muestral.
+La **población de referencia** son 12,000 clientes (sintéticos) con una cuenta cada uno. La **muestra** es un subconjunto de 480 clientes que seleccionamos al azar. Cada fila de la base de datos que vamos a usar registra, para septiembre de 2026, el saldo promedio de la cuenta, el monto total abonado, si recibió nómina y el número de operaciones por tipo (por ejemplo, transferencias SPEI, abonos y retiros de efectivo y pagos con tarjeta de débito). Escribiremos $N=12{,}000$ para el tamaño poblacional y $n=480$ para el muestral.
 
 ::: {.takeaway}
-Usar la muestra para aprender sobre la población es hacer **inferencia estadística**. Como otra selección de clientes puede dar otro resultado, debemos cuantificar esa incertidumbre antes de concluir.
-:::
-
-::: {.notes}
-La unidad es cliente-mes, pero solo hay un mes: corte transversal, no panel. Los montos están en miles de MXN; los conteos corresponden a operaciones. Una persona con diez transferencias no equivale a diez clientes independientes. El marco contiene clientes con cuenta a la vista y débito. La población de referencia es ese marco didáctico. Selección aleatoria de la muestra no implica recepción aleatoria de nómina.
+Usar la muestra para aprender sobre la población es hacer **inferencia estadística**. Como otra selección de clientes puede dar otro resultado, debemos cuantificar esa incertidumbre antes de afirmar cualquier conclusión.
 :::
 
 ## ¿Qué preguntas podremos responder? {#cuatro-temas-un-mismo-razonamiento}
 
-| Pregunta sobre las cuentas | Herramienta |
+| Pregunta sobre las cuentas | Cómo la investigaremos |
 |---|---|
-| Si esperamos un saldo menor con nómina, ¿qué resultado contaría como evidencia? | Pruebas de hipótesis de una y dos colas |
-| ¿Difiere el saldo medio entre dos grupos? ¿Y entre tres? | Comparación de dos medias y [ANOVA](#anova) |
-| ¿Difiere la dispersión de los saldos entre los tres grupos? | Pruebas de varianzas |
-| ¿Qué fracción de clientes pagó con débito en cada grupo? | Comparación de proporciones |
-| Cuando los abonos son mayores, ¿cómo tienden a ser los saldos? | Correlación |
-| ¿Cuántos pesos de diferencia en saldo se asocian con 1,000 MXN más de abonos? | Regresión lineal simple |
+| Si los grupos con y sin nómina tuvieran el mismo saldo medio, ¿qué tan inusual sería observar una diferencia al menos tan grande como la de la muestra? | Pruebas de hipótesis de una y dos colas |
+| ¿De cuántos pesos es la diferencia de saldo medio entre clientes con y sin nómina? ¿Podemos afirmar que supera los 3,000 MXN? | Comparación de dos medias con Welch e intervalo de confianza |
+| ¿Difiere el saldo medio entre los tres tramos de pagos con débito (ninguno, de 1 a 4 y 5 o más)? | Comparación de tres medias con [ANOVA](#anova) |
+| ¿Los saldos están más dispersos en unos tramos de pagos que en otros? | Pruebas de varianzas |
+| Entre clientes con y sin nómina, ¿en cuántos puntos porcentuales difiere la proporción que hizo al menos un pago con débito? | Comparación de proporciones |
+| Al comparar clientes, ¿qué dirección y qué fuerza tiene la relación lineal entre el monto total abonado y el saldo promedio? | Correlación de Pearson |
+| Según la recta ajustada, ¿cuántos pesos de diferencia en saldo promedio se asocian con recibir 1,000 MXN más en abonos? | Regresión lineal simple |
 
 ::: {.takeaway}
 Al terminar podrás **elegir un método a partir de la pregunta** y explicar al equipo qué conclusión respaldan los datos.
 :::
 
-::: {.notes}
-Pedir que comparen las preguntas sobre saldo medio y dispersión. En el repaso de una hora, ejecutar los laboratorios 3 y 4 en un lenguaje. En los demás, trabajar con las figuras, predicciones y resultados visibles. Sus tres versiones quedan disponibles para la práctica individual.
-:::
+## Qué registra cada variable {#qué-miden-las-variables-que-vamos-a-contrastar}
 
-## Qué miden las variables que vamos a contrastar
-
-| Papel en el análisis | Variable y significado |
+| Variable | Qué registra en septiembre de 2026 |
 |---|---|
-| **Grupo de comparación** | `recibe_nomina`: 1 si recibió un abono identificado como nómina; 0 si no. |
-| **Resultado continuo: un monto** | `saldo_promedio_miles`: saldo promedio mensual de la cuenta, en miles de MXN. |
-| **Resultado binario: solo 0 o 1** | `pago_debito`: 1 si hizo algún pago con la tarjeta de débito; 0 si no. |
-| **Variable explicativa** | `abonos_miles`: importe total de entradas del mes, por todos los canales, en miles de MXN. |
-| **Actividad de la cuenta** | `n_entradas` y `n_salidas`: conteos totales, desglosados por tipo/canal en la siguiente slide. |
+| `recibe_nomina` | 1 si el cliente recibió al menos un abono identificado como nómina, 0 en caso contrario. |
+| `saldo_promedio_miles` | Saldo promedio mensual de la cuenta, en miles de MXN. |
+| `abonos_miles` | Monto total abonado a la cuenta por todos los canales, en miles de MXN. |
+| `n_pagos_debito` | Número de pagos con la tarjeta de débito. |
+| `pago_debito` | 1 si el cliente hizo al menos un pago con la tarjeta de débito, 0 en caso contrario. |
+| `n_entradas` | Número total de entradas a la cuenta. |
+| `n_salidas` | Número total de salidas de la cuenta. |
 
 ::: {.small}
-Una cuenta de depósito a la vista por cliente. Los conteos miden operaciones; los abonos suman dinero recibido durante el mes; el saldo promedio resume cuánto dinero se mantiene en la cuenta.
-:::
-
-::: {.notes}
-3 a 18 min · De las variables a las pruebas de hipótesis. El objeto de estudio es la cuenta; la tarjeta de débito es un medio para disponer de sus fondos. No se modelan compras con crédito. El indicador pago_debito incluye únicamente pagos; los retiros se registran aparte, aunque utilicen la misma tarjeta. La nómina clasifica el origen de un abono, no un canal adicional. El saldo medio mensual no equivale a un saldo final ni se obtiene restando conteos. Una cuenta por cliente es una simplificación explícita del marco sintético, no una descripción de la tenencia real de productos.
+La siguiente diapositiva desglosa las entradas y salidas por tipo de operación.
 :::
 
 ## Entradas y salidas de una cuenta de depósito a la vista
@@ -162,10 +149,6 @@ Cada operación se cuenta **una vez en su tipo/canal y sentido**. Los totales `n
 Catálogo didáctico. «Otros» incluye movimientos como traspasos internos o domiciliaciones. La nómina se cuenta en el canal por el que llegó; no se duplica como otra entrada.
 :::
 
-::: {.notes}
-El catálogo es una simplificación, no una clasificación regulatoria exhaustiva. Cajeros de entrada son receptores de depósitos; no todos los cajeros lo son. La disponibilidad de operaciones en comisionistas depende del servicio y entidad. En la simulación, una nómina se asigna a SPEI o a otro abono interno, nunca a ambos. Los conteos no descomponen los importes por canal y no se simula un libro diario conciliado. Un retiro de cajero se cuenta en n_retiros_cajero, no también en n_pagos_debito. Ver fuentes conceptuales de Banxico y CONDUSEF en la guía docente.
-:::
-
 ## Pruebas de hipótesis {.separador .center}
 
 ## 1 · Pruebas de hipótesis: definir la afirmación
@@ -180,10 +163,6 @@ $$H_0:\Delta=0 \qquad\text{frente a}\qquad H_1:\Delta\neq0.$$
 
 ::: {.takeaway}
 Una **prueba o contraste de hipótesis** evalúa qué tan compatibles son los datos con $H_0$, bajo los supuestos del método. No establece qué mecanismo causó una diferencia.
-:::
-
-::: {.notes}
-Formular la pregunta antes de ver resultados. Mantener el contraste grupo 1 menos grupo 0. Las hipótesis se refieren a parámetros poblacionales, no a la igualdad exacta de dos medias ya observadas. Elegir la alternativa bilateral antes de mirar el signo. Reservar alfa y su interpretación hasta explicar la variabilidad del estadístico.
 :::
 
 ## Del parámetro a la estimación
@@ -202,10 +181,6 @@ Al seleccionar otros clientes cambian las medias y su diferencia. Incluso si $H_
 
 ::: {.takeaway}
 Para decidir si una diferencia es inusual necesitamos conocer cuánto varía su estimador al repetir el muestreo.
-:::
-
-::: {.notes}
-Distinguir estimador (regla aleatoria antes de muestrear) de estimación (valor realizado). El muestreo es aleatorio simple sin reemplazo. Primero ilustraremos la distribución muestral de una media; después combinaremos la incertidumbre de dos medias. La población de referencia se define antes del análisis.
 :::
 
 ## Laboratorio 1 · Identificar muestra y grupos {.lab}
@@ -260,10 +235,6 @@ tabstat saldo_promedio_miles, by(recibe_nomina) statistics(n mean)
 Al agrupar las 480 cuentas aparecen **274 con nómina** y **206 sin nómina**. En R y Python, **Run Code** ejecuta el ejemplo y **Start Over** lo restaura.
 :::
 
-::: {.notes}
-En plenaria, leer el recuento visible. Resultado al ejecutar: 274 clientes con nómina y 206 sin nómina; saldos medios 14.367800 y 11.822831. Observar que ya tenemos una estimación, pero aún no su precisión. Reservar el promedio de pago_debito hasta explicar por qué una media de ceros y unos es una proporción. Cada laboratorio funciona por separado. R/Python requieren internet en la primera carga; si la red impide descargar los runtimes, continuar con figuras y resultados de referencia. Stata es código para uso local y no se ha ejecutado en este entorno.
-:::
-
 ## Repetir la muestra explica por qué hay incertidumbre
 
 En el laboratorio obtuvimos dos saldos medios. Si hubiéramos elegido otros clientes, ¿cuánto cambiarían esos promedios? Sigamos primero **una sola media**. Cada vez que extraigas una muestra de la población ilustrativa, el **histograma** registrará dónde cae su media.
@@ -272,10 +243,6 @@ En el laboratorio obtuvimos dos saldos medios. Si hubiéramos elegido otros clie
 
 ::: {.small}
 Las barras cuentan cuántas medias caen en cada rango y aproximan su **distribución muestral**. Al pasar de 40 a 200 clientes por muestra, ¿esperas que las medias se concentren o se dispersen más?
-:::
-
-::: {.notes}
-Extraer una muestra y luego animar 20; comparar n = 40 y n = 200. La minipoblación de 400 clientes es distinta del CSV. Aumentar n reduce variación de muestreo bajo este diseño, pero no corrige selección sesgada. La media poblacional no cambia. Una diferencia de medias también tiene distribución muestral; después calcularemos su error estándar.
 :::
 
 ## El error estándar convierte la variación en una escala
@@ -293,10 +260,6 @@ En septiembre, **4,737 MXN** miden la dispersión entre clientes y **216 MXN** l
 
 ::: {.small .muted}
 Tratamos los saldos de distintos clientes como aproximadamente independientes. Omitimos el pequeño ajuste por muestreo sin reemplazo, $\sqrt{1-n/N}\approx0.98$.
-:::
-
-::: {.notes}
-Para observaciones iid, Var(media) = sigma²/n. En muestreo sin reemplazo, usando s, se multiplica s/raíz(n) por raíz(1−n/N); aquí omitimos esa corrección de aproximadamente 0.98. Distinguir dispersión individual de variabilidad del estimador. Si hay dependencia, la fórmula iid no basta; se estudia en inferencia aplicada. No presentar la raíz de n como una ley sin condiciones.
 :::
 
 ## Laboratorio 2 · Variación entre muestras {.lab}
@@ -371,9 +334,17 @@ histogram media, frequency xline(`mu') xscale(range(10 16)) ///
 **Práctica complementaria.** Línea ámbar: media poblacional. La DE entre réplicas aproxima el EE de la media.
 :::
 
-::: {.notes}
-Práctica individual de simulación. La animación anterior cubre la intuición necesaria para continuar. El código usa el marco de 12,000 clientes y mantiene el eje 10 a 16 para comparar dispersión. Al pasar de n = 40 a 200, la DE de medias cae aproximadamente por un factor de raíz de 5, con pequeña corrección finita. Las semillas no producen realizaciones idénticas entre lenguajes. En Stata cambiar sample 40 por sample 200 dentro del programa y ejecutar todo el bloque.
-:::
+## De las medias simuladas a la normal estándar {#normal-estandar}
+
+Cada muestra del laboratorio 2 aporta **una media** al histograma. Su centro es **13.185 mil MXN**, la media de las 12,000 cuentas. Al pasar de 40 a 200 clientes por muestra, el EE baja de **0.730 a 0.324 mil MXN**.
+
+¿Por qué aparece una campana? Al promediar muchas observaciones independientes de una misma población con varianza finita, la distribución de las medias se aproxima a una normal. Es el **teorema central del límite**. Los saldos individuales pueden seguir siendo asimétricos.
+
+Si una muestra de 40 diera una media de 13.915 mil MXN, ¿a cuántos EE quedaría de la media poblacional $\mu$?
+
+$$Z=\frac{\bar Y-\mu}{EE(\bar Y)}=\frac{13.915-13.185}{0.730}=+1.$$
+
+Ese promedio queda **un EE por encima** de la media poblacional. En esta escala usamos la **normal estándar**, una campana con media 0 y desviación estándar 1.
 
 ## ¿Qué tan lejos de cero quedó la estimación?
 
@@ -382,23 +353,10 @@ Al cambiar la muestra, también cambia la **resta** de las medias con y sin nóm
 $$\frac{\text{diferencia estimada}-\text{diferencia bajo }H_0}{\text{error estándar de la diferencia}}
 =\frac{1{,}000-0}{500}=+2.$$
 
-¿Es frecuente quedar a esa distancia? La **distribución de referencia** describe qué valores tomaría el estadístico al repetir el muestreo bajo $H_0$.
+¿Con qué frecuencia veríamos algo así si las medias poblacionales fueran iguales? Bajo esa hipótesis, la diferencia esperada es cero. Con dos grupos independientes y muestras suficientemente grandes, también podemos aproximar la diferencia estandarizada mediante la normal estándar.
 
-::: {.two-up .small}
-::: {.story-card}
-**Normal estándar**
-
-Es una campana simétrica con media 0 y desviación estándar 1. La escribimos $Z$. Su 95% central va de −1.96 a +1.96.
-:::
-::: {.story-card}
-**t de Student**
-
-Al estimar la dispersión, esta referencia da más peso a valores extremos. Los **grados de libertad** resumen la información que queda tras estimar parámetros y determinan la forma de la curva.
-:::
-:::
-
-::: {.notes}
-Las cifras son un ejemplo redondo. En la siguiente slide supondremos una referencia normal para visualizar probabilidades. Para una media de observaciones normales independientes, estandarizada por s/raíz(n), la referencia t es exacta. Sus grados de libertad son n−1: las desviaciones respecto de la media muestral suman cero. Al aumentar los grados de libertad, t se aproxima a la normal. Welch se presentará con su propia referencia y con los saldos observados.
+::: {.takeaway}
+La curva describe los valores del estadístico que esperaríamos al repetir el muestreo bajo $H_0$. La llamamos **distribución de referencia**. El área sobre un tramo del eje representa la probabilidad de caer en ese tramo.
 :::
 
 ## ¿Qué cuenta como «al menos tan extremo»? {.checkpoint}
@@ -411,10 +369,6 @@ Supón que bajo $H_0$ el estadístico sigue la normal estándar. Observamos **+2
 ![](assets/colas-python.svg){width=70% fig-alt="Campana normal centrada en cero, con las dos colas sombreadas desde menos dos y más dos errores estándar."}
 
 Las barras miden distancia a cero. Bajo $H_0$, el área sombreada es $p=P_{H_0}(|Z|\geq 2)\approx0.0455$. Esperaríamos un resultado así de extremo o más en unas **455 de cada 10,000 repeticiones**.
-:::
-
-::: {.notes}
-Dar unos segundos para elegir antes de revelar. Las barras indican distancia a cero. Bajo la hipótesis y el modelo, alrededor del 4.55% de las repeticiones producirían un estadístico al menos así de extremo. El cálculo condiciona en H₀; no da una probabilidad de H₀ dados los datos. Si cambia la referencia a una t, cambian las áreas, aunque se siga comparando en los dos sentidos.
 :::
 
 ## La alternativa decide qué cola cuenta
@@ -439,10 +393,6 @@ Buscaríamos valores negativos. Supón que observamos **$z=+2$** bajo la referen
 El $+2$ aporta poca evidencia de un saldo menor. Al invertir la resta, $z=-2$ y la misma pregunta usa la cola derecha. Su $p$ sigue siendo **0.9772**.
 :::
 
-::: {.notes}
-Pedir el signo antes del primer avance. Después de mostrar la tabla, invertir el orden de la resta en voz alta y pedir una nueva predicción antes del segundo avance. Comprobar que el grupo pueda explicar qué cambia (signo y cola) y qué se conserva (pregunta y valor p). Calibramos las dos pruebas unilaterales en la frontera Delta = 0. El resultado es hipotético. Esta secuencia se inspira en la lección 18, A/B Testing, de Data 8 de UC Berkeley. Aquí la distribución de referencia es normal.
-:::
-
 ## Una regla de decisión también puede equivocarse
 
 En el ejemplo bilateral obtuvimos $p=0.0455$. ¿Basta para rechazar la igualdad? Antes de ver los datos fijamos un **nivel de significancia**, $\alpha$, y acordamos rechazar $H_0$ si $p<\alpha$. Con **$\alpha=0.05$**, el ejemplo cae en la región de rechazo. Bajo $H_0$ y los supuestos, esta regla rechaza por error en aproximadamente el 5% de las repeticiones.
@@ -456,9 +406,15 @@ En el ejemplo bilateral obtuvimos $p=0.0455$. ¿Basta para rechazar la igualdad?
 No rechazar igualdad no demuestra que las medias sean iguales. Para distinguir una diferencia pequeña de una estimación imprecisa, necesitamos acompañarla de un rango que exprese su incertidumbre.
 :::
 
-::: {.notes}
-Alfa se fija antes; p se calcula después. El error tipo II depende de cuál alternativa sea verdadera, de la variabilidad y de n. Poder es la probabilidad de rechazar la nula bajo una alternativa especificada; su desarrollo corresponde a sesiones posteriores. No rechazar no prueba equivalencia. Un p pequeño no garantiza importancia económica ni validez de los supuestos.
-:::
+## ¿Qué cambia cuando estimamos el error estándar? {#t-de-student}
+
+Para comparar la media con $\mu_0$, estimamos el EE con $s/\sqrt n$. Si los saldos de la muestra se parecen mucho por azar, ese denominador sale pequeño y la distancia $T=(\bar Y-\mu_0)/(s/\sqrt n)$ puede ser grande en magnitud.
+
+Bajo la hipótesis, con saldos normales independientes, $T$ sigue una **t de Student**. Las desviaciones respecto de la media muestral suman cero. Con cinco saldos, cuatro desviaciones determinan la quinta. Quedan **cuatro grados de libertad**.
+
+<img src="assets/normal-t-python.svg" alt="Curvas simétricas de la normal estándar y de la t con cuatro grados de libertad. Más allá de menos dos y más dos, la t acumula más probabilidad." style="display: block; width: 65%; height: auto; margin: 0 auto;">
+
+Una distancia de 2 EE o más en cualquier dirección ocurre el **4.55%** de las veces con la normal y el **11.61%** con esta t. Con más clientes, $s$ se estabiliza y las curvas se acercan.
 
 ## Un intervalo muestra magnitud y precisión
 
@@ -477,10 +433,6 @@ El intervalo estima una **media poblacional**, en miles de MXN; no pretende cont
 Cuando prueba e intervalo usan el mismo método, una prueba bilateral al 5% rechaza los valores que quedan fuera de su IC del 95%.
 :::
 
-::: {.notes}
-El intervalo t es exacto con datos normales iid; aquí es una aproximación para la media con n = 480. Crítico t con 479 grados de libertad: 1.964928; IC completo [12.850717, 13.700451]. La equivalencia prueba/intervalo requiere el mismo procedimiento. La prueba de proporciones de esta sesión usa EE agrupado y el IC Wald no agrupado: no son inversiones exactas uno del otro. No exigir normalidad individual como requisito universal de toda inferencia asintótica.
-:::
-
 ## La confianza corresponde al procedimiento
 
 Ahora repetimos **muestra → media → intervalo**. La línea ámbar fija el parámetro; cada línea horizontal es el intervalo de una muestra diferente.
@@ -489,10 +441,6 @@ Ahora repetimos **muestra → media → intervalo**. La línea ámbar fija el pa
 
 ::: {.small}
 Un procedimiento de cobertura 95% cubre al parámetro en aproximadamente 95% de muchas repeticiones. Una tanda de 40 u 80 intervalos puede cubrir más o menos.
-:::
-
-::: {.notes}
-Esta demostración usa normalidad y sigma conocida: media ± 1.96 sigma/raíz(n), distinta del intervalo t calculado con el CSV. Explicar qué permanece fijo y qué cambia. Una vez observado un intervalo, el parámetro fijo queda dentro o fuera; el 95% corresponde al procedimiento. No exigir cobertura exacta en una tanda corta. Para procedimientos duales, no cubrir al parámetro verdadero corresponde a rechazarlo mediante la prueba asociada.
 :::
 
 ## Comprobemos la interpretación {.checkpoint}
@@ -506,10 +454,6 @@ Volvamos a la diferencia de saldo por nómina. Si su intervalo del 95% excluye c
 <p class="quiz-feedback" aria-live="polite"></p>
 </div>
 
-::: {.notes}
-Pedir una explicación del condicionamiento, no solo la opción elegida. Ya tenemos afirmación poblacional, estimador, escala de incertidumbre y regla de decisión. El siguiente bloque implementa ese mismo esquema para comparar saldos. Primero consideramos dos medias, luego tres medias y la dispersión dentro de esos mismos grupos. Por último cambiamos el resultado a un indicador binario de pago.
-:::
-
 ## Comparación de medias {.separador .center}
 
 ## 2 · Comparar medias: aplicar el contraste al saldo
@@ -520,10 +464,6 @@ La pregunta pendiente es de magnitud. Con las 274 cuentas con nómina y las 206 
 
 ::: {.small}
 Cada barra muestra la incertidumbre de una media. Para comparar los grupos necesitamos el intervalo de **la resta**, que reúne la incertidumbre de ambas.
-:::
-
-::: {.notes}
-18 a 24 min · Dos medias. Con nómina: n = 274, media 14.367800, DE 4.872256. Sin nómina: n = 206, media 11.822831, DE 4.136204. Los grupos son clientes distintos y se tratan como aproximadamente independientes. No usar el traslape de intervalos individuales como prueba de la diferencia. Tampoco interpretar los intervalos como la distribución de saldos dentro de cada grupo.
 :::
 
 ## Welch: combinar la incertidumbre de las dos medias
@@ -540,10 +480,6 @@ Como los grupos son independientes, el EE de la diferencia es $\sqrt{v_1+v_0}\ap
 ¿Con qué distribución t comparamos ese 6.18? Cada grupo aporta sus propios grados de libertad (274 menos 1 y 206 menos 1). **Welch** los combina según la contribución de cada grupo a la varianza. El resultado es aproximado y puede ser decimal.
 
 $$\nu=\frac{(v_1+v_0)^2}{v_1^2/273+v_0^2/205}\approx470.9496\quad\text{(470.9 a un decimal).}$$
-
-::: {.notes}
-Cálculos con los datos del CSV antes de redondear (diferencia 2.54496905, EE 0.4119316584, t = 6.17813417 y 470.949592 grados de libertad). La aproximación de Satterthwaite permite que cada grupo tenga su propia varianza. Los grados de libertad efectivos determinan la curva t para el valor p y el intervalo. Con mediciones pareadas importa la covarianza y cambia el método. Omitimos la corrección finita pequeña. R, SciPy y Stata con la opción unequal reproducen el cálculo. [Fórmula en el manual del NIST](https://www.itl.nist.gov/div898/handbook/prc/section3/prc31.htm).
-:::
 
 ## Laboratorio 3 · Comparación de medias {.lab}
 
@@ -607,10 +543,6 @@ ttest saldo_promedio_miles, by(sin_nomina) unequal level(95)
 ```
 :::
 
-::: {.notes}
-Cotejar signo y unidades antes de leer p. Diferencia: 2.54497 miles de MXN; IC [1.73552, 3.35442]; p = 1.404e−09. Los objetos prueba de R/SciPy también contienen estadístico y grados de libertad. Stata unequal usa Satterthwaite; su opción welch aplica otra fórmula de grados de libertad. La variable sin_nomina ordena la salida para conservar nómina 1 menos 0. No usar una prueba pareada.
-:::
-
 ## ¿Qué diferencias de saldo son compatibles con la muestra?
 
 ::: {.equation}
@@ -624,10 +556,6 @@ Ubiquen **0 MXN** y **3,000 MXN** respecto del intervalo. Comenten en parejas qu
 
 ::: {.fragment}
 «En septiembre, el saldo medio fue **2,545 MXN mayor** en las cuentas con nómina. El intervalo excluye cero ($p<0.001$ frente a igualdad) y admite diferencias a ambos lados de 3,000 MXN». Así podemos comunicar la dirección y dejar abierta la pregunta sobre el umbral.
-:::
-
-::: {.notes}
-Dar 30 segundos por pareja para interpretar ambos valores. Revelar la lectura y pedir que cotejen grupo de referencia, moneda y alcance. El umbral de 3,000 MXN es hipotético. El valor p corresponde al contraste bilateral frente a cero. La regla de Welch para ese contraste coincide con examinar si su IC de 95% excluye cero. Los datos comparan grupos observados en el mismo mes. La estabilidad del ingreso es una posible explicación alternativa.
 :::
 
 ## De dos medias a tres grupos de clientes {#anova}
@@ -648,10 +576,6 @@ Los saldos están en miles de MXN. ¿Basta con que 13.83 sea la mayor media de l
 Las medias muestrales pueden diferir por azar. El **análisis de varianza (ANOVA)** toma en cuenta la variación dentro de los grupos y sus tamaños. Hace una pregunta global: $H_0$ afirma que las tres medias poblacionales coinciden y $H_1$ que al menos una difiere.
 :::
 
-::: {.notes}
-24 a 35 min · Tres medias y dispersión. Los tres grupos son disjuntos y corresponden al mismo mes. Pedir al grupo que señale la DE y los tamaños antes de revelar el método. Si las respuestas se centran solo en el orden de las medias, preguntar si las mismas diferencias entre medias serían igual de convincentes con el doble de dispersión dentro de cada grupo. Comparar tres pares por separado al 5% aumenta la probabilidad de al menos un falso rechazo bajo la nula global.
-:::
-
 ## Las mismas medias con distinta dispersión {#misma-media-distinta-dispersion .checkpoint}
 
 En el panel izquierdo aparecen los tres saldos medios de la tabla. Cada barra se extiende **una desviación estándar** a cada lado de la media de su tramo y muestra cuánto varían los saldos individuales.
@@ -664,10 +588,6 @@ El segundo panel conserva las medias y el número de clientes, pero cada saldo q
 
 ::: {.small .fragment}
 **En el segundo.** La separación entre las medias es la misma. Al reducirse la dispersión dentro de cada tramo, esa separación destaca más. El ANOVA cuantifica esta comparación. Volvamos a los saldos de la muestra para calcularla.
-:::
-
-::: {.notes}
-Pedir que identifiquen qué se mantiene (medias y tamaños) y qué cambia (DE). Si interpretan las barras como intervalos de confianza, recordar que describen a clientes individuales. La figura de la derecha es un escenario didáctico que transforma cada saldo en media de su tramo + 0.5 × (saldo − media de su tramo). Esto divide la varianza interna entre cuatro. En los saldos del CSV el cociente F vale 2.3317 y p = 0.0982. En el escenario vale 9.3269 y p ≈ 0.000106. Para interpretar las cuentas de septiembre, usar los resultados del CSV. El contraste gráfico de variación entre grupos y dentro de ellos se inspira en las figuras 5.2.2 y 5.2.3 de [Universidad de Wisconsin (Madison), Biocore, cap. 5](https://wisc.pb.unizin.org/biocorestatistics/chapter/statistical-inference-comparing-more-than-2-groups/).
 :::
 
 ## ANOVA contrasta medias con dos medidas de variación
@@ -685,15 +605,21 @@ Dividimos el primero entre el segundo: **$F=52.04/22.32\approx2.33$**. Si las me
 La referencia clásica supone clientes independientes, normalidad dentro de cada grupo y varianza común. Con 2 y 477 grados de libertad, $p=0.0982$. Al 5%, la evidencia es insuficiente para concluir que difieren las medias poblacionales de saldo.
 :::
 
-::: {.notes}
-El numerador es el cuadrado medio entre grupos y el denominador el cuadrado medio residual. Bajo H0 y los supuestos tienen la misma esperanza, lo cual no implica que la esperanza del cociente sea exactamente uno. Con varianzas distintas, ANOVA de Welch es una alternativa para comparar medias. Evitar elegir automáticamente entre pruebas con base en un contraste preliminar de varianzas. Si se rechaza la nula global y se quieren localizar diferencias, usar comparaciones ajustadas por multiplicidad.
-:::
-
 ## Comparación de varianzas {.separador .center}
+
+## ¿Qué tan grande es la dispersión de un grupo? {#ji-cuadrada}
+
+Entre los 170 clientes que no pagaron con débito, la DE del saldo fue **4.58 mil MXN**. Si la DE poblacional fuera **4 mil MXN**, ¿sería habitual observar tanta dispersión?
+
+Para cada saldo, medimos su distancia a la media del grupo en unidades de 4 mil MXN. Elevamos esas distancias al cuadrado y las sumamos. Bajo la hipótesis y con saldos normales independientes, esa suma sigue una **ji cuadrada** ($\chi^2$) con $170-1=169$ grados de libertad.
+
+<img src="assets/ji-cuadrada-python.svg" alt="Distribución ji cuadrada con 169 grados de libertad. La media de referencia es 169 y el valor observado, cercano a 222, cae en la cola derecha." style="display: block; width: 65%; height: auto; margin: 0 auto;">
+
+La suma solo puede ser positiva o cero. Bajo la hipótesis, su media es **169**. En septiembre obtuvimos **222**, en la cola derecha. Una suma muy pequeña también cuestionaría la DE propuesta.
 
 ## Dos pruebas clásicas para la varianza
 
-En el ANOVA usamos la dispersión de los saldos dentro de cada tramo para comparar las medias. Ahora nos interesa **la dispersión misma**. Entre quienes no pagaron, la DE fue de **4.58 mil MXN**. Para contrastar afirmaciones sobre la varianza poblacional $\sigma^2$, usamos la varianza muestral $s^2$.
+Acabamos de comparar la dispersión de un grupo con un valor fijo. También podemos comparar **dos grupos entre sí**. Para eso dividimos sus varianzas muestrales. Bajo igualdad y con grupos normales independientes, la referencia de ese cociente es la distribución $F$.
 
 | Pregunta | Estadístico bajo la igualdad | Referencia |
 |---|---|---|
@@ -702,10 +628,6 @@ En el ANOVA usamos la dispersión de los saldos dentro de cada tramo para compar
 
 ::: {.small}
 Los **4 mil MXN** son una referencia hipotética para la DE. Ambas pruebas requieren independencia y normalidad dentro de los grupos. La asimetría de los saldos limita su interpretación. En estas referencias asimétricas, los dos extremos cuentan contra la igualdad y calculamos el $p$ bilateral duplicando la menor de las dos colas.
-:::
-
-::: {.notes}
-Una DE en miles de MXN equivale a una varianza en (miles de MXN)². La F de igualdad de varianzas es la razón directa de dos varianzas muestrales con grupos y orden fijados de antemano. La F de ANOVA usa cuadrados medios entre y dentro de grupos para contrastar medias. No seleccionar dinámicamente la mayor varianza como numerador al usar las mismas fórmulas de colas. La normalidad afecta fuertemente a ambas pruebas y los saldos de esta muestra exhiben asimetría.
 :::
 
 ## ¿Qué tan lejos de su centro están los saldos?
@@ -718,10 +640,6 @@ El cliente 36 hizo cinco pagos. Su saldo fue de 8.21 mil MXN y la mediana de su 
 
 ::: {.takeaway}
 La prueba de **Levene centrada en la mediana** (Brown y Forsythe) aplica el ANOVA a esas distancias. Si un grupo reúne saldos más dispersos, sus distancias tenderán a ser mayores.
-:::
-
-::: {.notes}
-Formular H0 de varianzas iguales y explicar la referencia F aproximada. Esta variante suele ser más robusta que el cociente F directo frente a la no normalidad. Diferencias fuertes en las formas de las distribuciones también pueden complicar su lectura. Un valor p grande no demuestra homocedasticidad.
 :::
 
 ## Laboratorio 4 · ¿Media o dispersión? {.lab}
@@ -799,10 +717,6 @@ sdtest saldo_promedio_miles if inlist(grupo, 0, 2), by(orden)
 ```
 :::
 
-::: {.notes}
-Ejecutar un lenguaje en plenaria. El ANOVA toma el saldo en miles de MXN. Levene toma distancias respecto a la mediana de cada grupo. Los tests clásicos usan la varianza muestral con divisor n−1. El orden de la razón de varianzas es 5+ dividido entre 0 en los tres lenguajes. Pedir que comparen poblaciones, hipótesis y supuestos antes de interpretar decisiones.
-:::
-
 ## ¿Qué contraste responde al equipo? {#elegir-contraste .checkpoint}
 
 Ya comparaste las medias de los tres tramos. Al nivel del 5%, ¿hay evidencia de que los tramos **difieren en la dispersión de sus saldos**? Elige el contraste que responde a esa pregunta.
@@ -817,10 +731,6 @@ Ya comparaste las medias de los tres tramos. Al nivel del 5%, ¿hay evidencia de
 <button data-correct="false" data-feedback="La ji cuadrada compara la DE de un solo grupo con 4 mil MXN. Para afirmar que ese grupo supera a otro necesitaríamos comparar sus dispersiones.">La prueba frente a 4 mil dio p = 0.0078. El tramo sin pagos es el más disperso.</button>
 <p class="quiz-feedback" aria-live="polite"></p>
 </div>
-
-::: {.notes}
-Pedir a cada pareja su decisión antes de pulsar. Al 5%, ANOVA y Levene no rechazan sus respectivas nulas. Si confunden sus objetivos, volver al código y señalar qué se entrega al ANOVA en cada caso: saldos o distancias a la mediana. Preguntar de nuevo cambiando «dispersión» por «media». La prueba clásica de una DE frente a 4 mil sí rechazaría bajo normalidad; los saldos son asimétricos. Pedir que expliquen por qué hace falta un contraste distinto para responder a cada pregunta.
-:::
 
 ## Comparación de proporciones {.separador .center}
 
@@ -846,10 +756,6 @@ De quienes recibieron nómina, pagó el **80.29%** (220/274). Sin nómina pagó 
 Al codificar «pagó» como 1 y «no pagó» como 0, la media por grupo es su **proporción muestral** $\hat p_g$. Esta estima la proporción poblacional $p_g$.
 :::
 
-::: {.notes}
-35 a 41 min · Proporciones. Pedir que completen «de cada 100 clientes que…» para cada denominador antes de hacer la resta. Si eligen 310, invitarles a leer el título de esa columna y nombrar quién queda fuera. Si alguien dice «36.60% más», pedir el grupo base de su comparación. La práctica 6 de la Universidad de Granada trabaja los conteos de casos y los tamaños de grupo. Nuestra tabla usa los clientes del CSV.
-:::
-
 ## Proporciones: dos errores estándar para dos preguntas
 
 ¿Son compatibles esos **36.60 pp** con tasas iguales? Bajo $H_0:p_1=p_0$, la tasa común estimada es $310/480=64.58\%$. Entre quienes pagaron, esperaríamos unos **177** clientes del grupo con nómina y **133** del otro. Observamos 220 y 90. Con estos tamaños usamos una referencia normal.
@@ -863,10 +769,6 @@ Para estimar la diferencia, cada grupo aporta su propia proporción al EE. Así 
 
 ::: {.equation}
 $$(\hat p_1-\hat p_0)\ \pm\ 1.96\sqrt{\frac{\hat p_1(1-\hat p_1)}{n_1}+\frac{\hat p_0(1-\hat p_0)}{n_0}}.$$
-:::
-
-::: {.notes}
-Proporción agrupada 0.6458333; EE bajo H0 0.0441037784; z = 8.29920967. EE del IC: 0.0420924796. Éxitos/fracasos por grupo: 220/54 y 90/116, todos mayores de 10. Es una aproximación normal, sin corrección de continuidad, no un método exacto. Wald puede fallar con muestras pequeñas o proporciones extremas. Prueba e IC usan EE diferentes y no son inversiones exactas. Estas convenciones coinciden en los tres lenguajes.
 :::
 
 ## Laboratorio 5 · Comparación de proporciones {.lab}
@@ -936,24 +838,16 @@ prtest pago_debito, by(sin_nomina) level(95)
 «La proporción de clientes que pagaron con débito fue **36.60 pp mayor** entre quienes recibieron nómina (IC del 95% **[28.35, 44.85] pp**, $p<0.001$ frente a igualdad)». ¿Cómo se relaciona el saldo de cada cuenta con **el importe total de sus abonos**?
 :::
 
-::: {.notes}
-Interpretar las cifras de la solución visible y dejar la ejecución como práctica. Pedir una frase que incluya denominadores, signo y unidades. Localizar en pool y se la distinción entre EE de la prueba y del IC. p = 1.04806e−16. Stata prtest usa la misma prueba z agrupada y el IC no agrupado. Muchas operaciones de un cliente no sustituyen muchos clientes independientes. Al filtrar, revisar éxitos y fracasos en cada grupo.
-:::
-
 ## Correlación {.separador .center}
 
 ## 3 · Correlación: pasar de grupos a dos variables continuas
 
-El grupo con nómina tuvo mayor saldo medio y una mayor proporción de clientes que pagaron con débito. **¿Quienes recibieron más dinero también mantuvieron más saldo?** Cada punto reúne los abonos del mes ($X_i$) y el saldo promedio ($Y_i$) de una de las 480 cuentas.
+**¿Quienes recibieron más dinero también mantuvieron más saldo?** Cada punto representa a un cliente. Para el cliente $i$, $X_i$ es el monto total abonado en el mes y $Y_i$ es su saldo promedio. Conservamos juntas ambas mediciones al seleccionar una cuenta.
 
-![Abonos del mes y saldo promedio por cliente. Los colores identifican recepción de nómina; datos sintéticos.](assets/abonos-python.svg){width=80%}
+<img src="assets/abonos-python.svg" alt="Nube de abonos del mes y saldo promedio por cliente de la muestra sintética. El color indica si recibió nómina." style="display: block; width: 62%; height: auto; margin: 0 auto;">
 
 ::: {.prompt}
 Sigue los puntos de izquierda a derecha. ¿En qué dirección cambia el saldo típico y cuánta dispersión ves entre cuentas con abonos parecidos?
-:::
-
-::: {.notes}
-41 a 46 min · Correlación. Describir dirección, dispersión y observaciones extremas antes de calcular. Un punto es un cliente. Comparamos clientes en un mes; no seguimos cambios individuales a través del tiempo. Los colores muestran nómina, pero no equivalen a controlar por ella. La nube no lleva recta todavía: primero motivamos la asociación lineal.
 :::
 
 ## Pearson: covariación en una escala comparable
@@ -971,10 +865,6 @@ Cerca de +1, los puntos se alinean en sentido ascendente. Cerca de −1, en sent
 
 ::: {.takeaway}
 Lee $r$ junto con la nube. Una cuenta extrema puede cambiarlo y una relación curva puede dar $r=0$.
-:::
-
-::: {.notes}
-Pearson requiere variación en ambas variables. En los productos centrados, signos iguales aportan positivamente y signos distintos negativamente. La estandarización elimina unidades. No aplicar umbrales universales de fuerte/débil como reglas de decisión. r = 0.888 no significa 88.8% explicado ni un efecto. Una relación cuadrática simétrica puede tener r = 0: usar como ejemplo oral si surge la duda.
 :::
 
 ## Laboratorio 6 · Correlación y nube de puntos {.lab}
@@ -1031,12 +921,16 @@ twoway (scatter saldo_promedio_miles abonos_miles if recibe_nomina==0) ///
 :::
 
 ::: {.small .fragment}
-En septiembre, $r\approx0.888$. Al multiplicar los abonos por 1,000 crecen en igual proporción su DE y su covarianza con el saldo, y $r$ se conserva. ¿Cuántos pesos de diferencia en saldo corresponden a 1,000 MXN de diferencia en abonos?
+En septiembre, $r\approx0.888$. Al multiplicar los abonos por 1,000 crecen en igual proporción su DE y su covarianza con el saldo, y $r$ se conserva. ¿Qué pasaría si cambiáramos los clientes de la muestra?
 :::
 
-::: {.notes}
-Recuperar la nube y el valor de Pearson de las slides anteriores y dejar el código para la práctica. Preguntar por qué r no tiene unidades. No sustituir la inspección visual por el coeficiente, ni eliminar puntos extremos por conveniencia: primero comprender su origen. La transición a regresión mantiene el CSV y traduce asociación a unidades. R, Python y Stata calculan el mismo Pearson sobre datos sin faltantes.
-:::
+## ¿Volveríamos a obtener la misma correlación? {#muestreo-correlacion}
+
+La correlación entre abonos y saldo de los **12,000 clientes** del marco sintético es **0.871**. En las **480 cuentas** del taller obtuvimos **0.888**. Para ver cuánto puede cambiar esa cifra, extraemos 1,000 muestras de 480 clientes sin reemplazo y calculamos un $r$ por muestra.
+
+<img src="assets/muestreo-correlacion-python.svg" alt="Histograma de mil correlaciones entre abonos y saldo. La correlación del marco, 0.871, queda cerca del centro y el valor observado, 0.888, queda a su derecha." style="display: block; width: 70%; height: auto; margin: 0 auto;">
+
+El 95% central de las **correlaciones simuladas** va de **0.849 a 0.892**. Igual que con la media, al repetir el muestreo obtenemos una distribución. Ahora cada observación del histograma resume la asociación entre dos variables.
 
 ## Regresión lineal simple {.separador .center}
 
@@ -1051,10 +945,6 @@ $$Y_i=\beta_0+\beta_1X_i+u_i.$$
 Los **coeficientes** definen la recta. El **intercepto**, $\beta_0$, es su valor en $X=0$. La **pendiente**, $\beta_1$, mide la diferencia de saldo que asigna la recta a dos cuentas separadas por una unidad de $X$. Aquí son **1,000 MXN de abonos**.
 
 El **error**, $u_i$, recoge lo que la recta poblacional deja por explicar del saldo de la cuenta $i$. Para estimar los coeficientes tenemos los 480 pares de septiembre.
-
-::: {.notes}
-46 a 56 min · Regresión. Traducir cada pieza de la ecuación al problema bancario. La especificación por sí sola no verifica E[u|X] = 0 ni identifica causalidad. Regresar Y sobre X y X sobre Y son problemas distintos; Pearson sí es simétrico. La CEF se desarrolla en el módulo correspondiente. No confundir un parámetro estructural con la pendiente descriptiva de una regresión que omite factores relevantes.
-:::
 
 ## La muestra produce una recta y residuos calculables
 
@@ -1077,10 +967,6 @@ $\hat u_i=Y_i-\widehat Y_i$ se calcula usando la recta estimada. Es la distancia
 Si la recta le asigna 8,095 MXN, subestima el saldo en **118 MXN**. El residuo es positivo. Si lo sobreestimara, sería negativo. ¿Qué recta elegiríamos al considerar todas las cuentas?
 :::
 
-::: {.notes}
-La distinción población/muestra reaparece en los coeficientes, como antes en mu/media y Delta/diferencia. Ejemplo del laboratorio 7: observado 8.2134, ajustado 8.095335 y residuo 0.118065 miles de MXN. Conocemos Y y X, no los parámetros verdaderos ni u. El simulador permite conocer su receta al docente, pero esa ventaja no existe en un análisis ordinario.
-:::
-
 ## Elegir la recta: observar el costo de cada residuo
 
 Antes de elegir la recta de septiembre, ensaya el criterio en 12 cuentas ilustrativas. Mueve intercepto y pendiente. Si corriges la subestimación en un punto, ¿qué ocurre con las distancias en los demás?
@@ -1089,10 +975,6 @@ Antes de elegir la recta de septiembre, ensaya el criterio en 12 cuentas ilustra
 
 ::: {.small}
 Activa **Ver cuadrados** y busca reducir su suma. Después pulsa **Encontrar la recta** para comparar tu elección con la que logra la menor suma posible.
-:::
-
-::: {.notes}
-Los 12 pares ilustrativos son distintos del CSV. Antes de pulsar Encontrar la recta, preguntar por qué no sumar residuos con signo: pueden cancelarse aunque la recta ajuste mal. Los cuadrados penalizan más las discrepancias grandes. El botón calcula el mínimo para esos puntos. No usar todavía la sigla MCO: el nombre del método se introduce en la siguiente slide, después de entender el criterio. Mover pendiente e intercepto por separado ayuda a distinguir sus funciones.
 :::
 
 ## Mínimos cuadrados ordinarios
@@ -1111,10 +993,6 @@ La pendiente multiplica $r$ por la razón entre las DE de saldo y abonos. La rec
 Sin variación de abonos no hay una pendiente única. Para llevar el ajuste de septiembre a la población, todavía debemos explicar cómo varían los saldos entre clientes con los mismos abonos.
 :::
 
-::: {.notes}
-No derivar ecuaciones normales en plenaria; señalar el numerador relacionado con covarianza y el denominador con variación de X. La identidad b1 = r sY/sX conecta pendiente y correlación, conservando las unidades. Con intercepto, la ortogonalidad muestral es mecánica; no verifica exogeneidad poblacional. MCO elige un ajuste, no identifica por sí mismo un efecto causal.
-:::
-
 ## Una recta, tres distribuciones condicionales {#supuestos-regresion}
 
 Aun con **los mismos abonos**, las cuentas pueden mantener saldos distintos. Cada campana ilustra la **distribución condicional** $Y\mid X=x$ de esos saldos a un nivel fijo de abonos. El ancho horizontal indica densidad.
@@ -1128,10 +1006,6 @@ Aun con **los mismos abonos**, las cuentas pueden mantener saldos distintos. Cad
 | **Normalidad condicional** | A cada nivel le corresponde una campana normal. |
 | **Independencia condicional** | Fijados los abonos, el saldo de un cliente no informa sobre los demás. Se justifica con el diseño. |
 
-::: {.notes}
-Señalar que cada campana dibujada de lado es una densidad vertical a X fijo; su extensión horizontal representa densidad y no más valores de X. El gráfico marginal de Y o de X no verifica la normalidad condicional. El dibujo ilustra tres distribuciones individuales; la independencia es una propiedad conjunta que esas tres campanas no pueden demostrar. En el modelo clásico, condicional a todo el vector X, los errores son independientes. Repetir clientes, compartir choques por sucursal o usar datos de familias puede inducir dependencia. En nuestro caso didáctico usamos una fila por cliente y la aproximación de independencia de la muestra aleatoria simple con fracción pequeña.
-:::
-
 ## Qué permite cada supuesto de la regresión
 
 En la figura, cada campana se centra en el **saldo medio condicional**, $\beta_0+\beta_1x$. Esto supone que el error promedia cero a cada nivel de abonos, $E[u\mid X=x]=0$. Con errores normales de varianza común $\sigma^2$, el modelo del saldo individual es
@@ -1144,10 +1018,6 @@ En septiembre, la **estabilidad del ingreso** se relaciona con abonos y saldo. S
 
 ::: {.takeaway}
 Una **interpretación causal** diría qué pasaría al intervenir sobre los abonos. Con estas cuentas podemos examinar qué tan bien describe la recta la asociación observada.
-:::
-
-::: {.notes}
-La notación N(media, varianza) representa una distribución normal. Distinguir el saldo individual Y, aleatorio dado X, de su media condicional, que es un número fijo en cada X. Ni homocedasticidad ni normalidad se requieren para calcular MCO o para la insesgadez bajo media condicional cero. Receta del simulador: saldo = 6 + 0.30 abonos + 3 estabilidad + ruido. La estabilidad influye en abonos, por lo que E[u|X] no es cero para esa ecuación. La pendiente bivariada 0.385 no tiene por qué recuperar 0.30.
 :::
 
 ## ¿Qué nos dicen los residuos sobre la recta? {#leer-residuos .checkpoint}
@@ -1164,10 +1034,6 @@ Si la media se aparta de la recta o la dispersión cambia con los abonos, ¿qué
 **A.** Los residuos centrales son negativos y los de los extremos, positivos. Esa curva cuestiona la **linealidad de la media**. **B.** Los centros siguen en cero y la nube se abre. Ese abanico cuestiona la **varianza constante**.
 :::
 
-::: {.notes}
-Pedir primero que señalen los rombos y luego el rango vertical de los seis puntos de cada nivel. El eje horizontal conserva la misma escala en las dos carteras. Cada patrón pone en duda un supuesto distinto. Para estudiar independencia se necesita información sobre cómo se observaron las cuentas. Para la normalidad interesaría comparar la forma de la distribución de los residuos con una normal. Estos dos ejemplos ilustrativos son distintos de la muestra de 480 clientes del laboratorio 7. Adaptación de la lectura de gráficos de residuos en la sección 10.3 de Foundations of Data Science, Universidad de Edimburgo, y en Regression Diagnostics de UC Berkeley.
-:::
-
 ## Inferencia sobre la pendiente: reutilizar la misma lógica
 
 La dispersión de los residuos entra en el cálculo de la **precisión de la pendiente**. Para contrastar $H_0:\beta_1=0$, suponemos errores independientes con varianza común. Estimamos esa varianza con los residuos de las 480 cuentas. Quedan $n-2$ grados de libertad porque ajustamos dos coeficientes.
@@ -1181,10 +1047,6 @@ IC_{95\%}=\hat\beta_1\pm t_{0.975,n-2}\widehat{SE}(\hat\beta_1).$$
 
 ::: {.small}
 Con los cuatro supuestos, la referencia t es exacta dados los abonos. Si la nube de septiembre mostrara el abanico de la cartera B, necesitaríamos un EE que admitiera esa varianza cambiante.
-:::
-
-::: {.notes}
-Recuperar la lógica estimación/EE, p e intervalo. Pedir que distingan una nube de residuos en abanico (varianza que cambia) de una curva en sus centros (media no lineal). El gráfico de cuantiles (Q-Q) de residuos sirve como diagnóstico de normalidad; el diseño y el orden de observación informan sobre dependencia. Bajo varianza no constante, los errores estándar robustos se estudian después. Aquí n−2 = 478, EE = 0.00912153 y t = 42.2003.
 :::
 
 ## Pendiente, precisión y ajuste
@@ -1204,10 +1066,6 @@ La reducción es 78.8% en esta muestra. Con regresión simple e intercepto, $R^2
 
 ::: {.small}
 Interpretar el intercepto en abonos cero extrapola fuera del rango observado (de 5.9 a 72.1 miles de MXN).
-:::
-
-::: {.notes}
-Distinguir tres preguntas: pendiente para magnitud y unidades, EE/IC para precisión, R² para ajuste. R² no prueba causalidad ni supuestos. La correlación 0.888 no significa 88.8% explicado. La pendiente no es elasticidad ni porcentaje. Una comparación entre clientes no estima automáticamente el efecto de una intervención en un cliente. El IC convencional es un repaso condicionado a los supuestos.
 :::
 
 ## Laboratorio 7 · Estimar e interpretar la recta {.lab}
@@ -1287,10 +1145,6 @@ scatter residuo ajustado, yline(0, lpattern(dash)) ///
 La recta asigna unos **770 MXN más** a la segunda cuenta. En septiembre los residuos quedan a ambos lados de cero, sin curva ni abanico claros. Hay pocas cuentas con abonos muy altos. ¿Cómo podría influir la estabilidad del ingreso en esta diferencia **entre cuentas**?
 :::
 
-::: {.notes}
-Trabajar con la pendiente visible y la respuesta al avanzar. La ejecución queda para práctica. Intercepto 3.915756; pendiente 0.3849309; EE 0.00912153; IC [0.367008, 0.402854]; p = 2.6123e−163; R² = 0.788389. R² ya se definió en la slide anterior, antes de aparecer en la salida. R lm, SciPy linregress y Stata regress comparten estas convenciones. Comprobar observado = ajustado + residuo en una fila. Si surgen lecturas distintas del gráfico, ordenar las cuentas por ajustado y formar cuatro grupos de 120. Las medias de residuos son −0.20, +0.22, +0.05 y −0.07 miles de MXN. Sus DE son 1.97, 2.33, 2.32 y 2.09. El diagnóstico visual orienta la discusión de la forma y la dispersión. Los IC del laboratorio son convencionales. Stata no está ejecutado en este entorno. Si se introducen faltantes, homologar su tratamiento entre lenguajes.
-:::
-
 ## Cierre {.separador .center}
 
 ## ¿Qué conclusiones respaldan las 480 cuentas? {#comunicar-un-argumento-completo-en-cuatro-frases}
@@ -1310,10 +1164,6 @@ Volvamos a las preguntas sobre las cuentas de septiembre. Discutan en parejas qu
 Si consultan un asistente de IA, cotejen las cifras y los supuestos que mencione con los del laboratorio.
 :::
 
-::: {.notes}
-56 a 60 min · Síntesis y transferencia. Poner en común una respuesta por pregunta. Para la pendiente, pedir que sugieran una característica omitida. Si alguien interpreta el p del ANOVA como prueba de igualdad, volver al resultado del laboratorio 4. La guía docente incluye respuestas de referencia.
-:::
-
 ## Antes de salir: qué podemos concluir {.checkpoint}
 
 En la comparación entre clientes, la pendiente estimada equivale a **385 MXN más de saldo por cada 1,000 MXN más de abonos**. Con un valor p pequeño y un $R^2$ alto, ¿qué interpretación de esa cifra pueden defender?
@@ -1324,10 +1174,6 @@ En la comparación entre clientes, la pendiente estimada equivale a **385 MXN m�
 <button type="button" data-correct="false" data-feedback="R² mide ajuste muestral. Puede ser alto aunque un factor omitido se relacione con X y Y y cambie la interpretación de la pendiente.">Un R² alto demuestra que los factores omitidos no afectan la interpretación.</button>
 <p class="quiz-feedback" aria-live="polite"></p>
 </div>
-
-::: {.notes}
-Recuperar la conexión: hipótesis define la afirmación, la pregunta distingue medias, dispersiones y proporciones, correlación mide asociación y regresión la expresa en unidades. La sesión siguiente formaliza pregunta de política, estimando y contrafactual. Ante una conclusión causal indebida, pedir qué supuesto falta en lugar de limitarse a repetir un eslogan.
-:::
 
 ## Material para reproducir el razonamiento
 
@@ -1346,8 +1192,4 @@ Descarga la [muestra de clientes](datos/muestra.csv) y el [marco de saldos](dato
 
 **Stata:** [ttest](https://www.stata.com/manuals/rttest.pdf) · [prtest](https://www.stata.com/manuals/rprtest.pdf). Código de referencia no ejecutado en este entorno. R/Python requieren internet para su primera carga en el navegador.
 
-:::
-
-::: {.notes}
-Las notas y la guía registran la cobertura de documents_overleaf/temario.tex. No redistribuir automáticamente el PDF externo como parte de la web. Servir el HTML y sus dependencias por HTTP; no es un paquete completamente sin conexión. Flechas para navegar, Esc para vista general y S para notas. Guía y skill conservan el orden acordado y la preferencia por explicaciones conectadas.
 :::

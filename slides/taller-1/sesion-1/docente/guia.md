@@ -3,8 +3,7 @@
 Esta versión estudia exclusivamente cuentas de depósito a la vista, pagos con débito y sus movimientos de entrada y salida.
 Todos los registros son sintéticos; no describen a un banco ni al sistema
 financiero mexicano. El recorrido dura aproximadamente 60 minutos e integra
-ANOVA y los contrastes de varianzas en el bloque de comparaciones. Las notas
-del QMD contienen las preguntas y el ritmo de presentación. Los resultados de esta guía
+ANOVA y los contrastes de varianzas en el bloque de comparaciones. Los resultados de esta guía
 corresponden a la semilla **202609** y al CSV distribuido.
 
 ## Referencia pedagógica
@@ -17,6 +16,8 @@ Se retoma la secuencia de intuiciones: población y muestra, relación entre dos
 variables, recta estimada, error frente a residuo y supuestos de regresión. Los
 ejemplos, los datos, las animaciones y el código se construyen para este taller.
 La referencia no aporta ni avala cifras del caso bancario.
+
+Para introducir las distribuciones muestrales, pedir al grupo que identifique qué se calcula una vez por muestra. Seguir la media al expresarla en errores estándar, comparar la normal con la t cuando se estima ese error y recuperar la misma pregunta con la varianza y la correlación. Los ejemplos usan las cuentas de septiembre. [Introduction to Statistics and Data Science, capítulo 9](https://nustat.github.io/intro-stat-ds/9-sampling.html).
 
 La pauta *Lesson Plan Builder* propone formular un objetivo observable, diseñar
 una tarea final que lo evalúe y usar las respuestas durante la clase para decidir
@@ -100,7 +101,7 @@ la inferencia requiere discutir los supuestos, no solo ejecutar el comando.
 
 ## Secuencia didáctica y ritmo
 
-Las **56 diapositivas** siguen el orden de `temario.tex`. Después del contraste
+Las **60 diapositivas** siguen el orden de `temario.tex`. Después del contraste
 de dos medias por nómina, formular una pregunta nueva sobre el mismo saldo en
 tres grupos de clientes. Conservar esos grupos para estudiar su dispersión.
 Luego volver a los grupos de nómina y cambiar el resultado a un indicador de
@@ -110,11 +111,11 @@ estudiar conjuntamente sus abonos y su saldo.
 | Minutos | Desarrollo y actividad del alumnado |
 |---|---|
 | 0 a 3 | Identificar la unidad cliente-mes y precisar qué quiere saber el equipo. |
-| 3 a 18 | Formular hipótesis sobre el saldo. Usar la animación de muestreo para explicar el error estándar, elegir la cola según la alternativa y discutir el valor p, los errores de decisión y el intervalo. |
+| 3 a 18 | Formular hipótesis sobre el saldo. Pasar del histograma de medias a la normal estándar. Elegir las colas según la alternativa y comparar las áreas más allá de ±2 cuando se estima el EE con cinco observaciones. Leer el intervalo de septiembre. |
 | 18 a 24 | Ejecutar Welch en el laboratorio 3. Situar cero y el umbral de 3,000 MXN respecto del intervalo para interpretar la diferencia. |
-| 24 a 35 | Pasar a tres tramos de pagos. Comparar los dos paneles de dispersión antes de calcular F. Ejecutar el laboratorio 4 y emparejar cada valor p con su hipótesis. |
+| 24 a 35 | Pasar a tres tramos de pagos. Comparar los paneles de dispersión antes de calcular F. Ubicar el 222 observado en la ji cuadrada del tramo sin pagos. Ejecutar el laboratorio 4 y emparejar cada valor p con su hipótesis. |
 | 35 a 41 | Construir el indicador de pago, elegir el denominador de cada grupo y explicar en puntos porcentuales el intervalo del laboratorio 5. |
-| 41 a 46 | Describir la nube del laboratorio 6 y relacionar la dirección y la fuerza de la asociación con el signo y la magnitud de la correlación. |
+| 41 a 46 | Describir la nube de cuentas y leer el coeficiente del laboratorio 6. Ubicarlo en el histograma de correlaciones y pedir al grupo que explique qué aportó cada muestra de 480 clientes. |
 | 46 a 56 | Explorar la recta de mínimos cuadrados y sus distribuciones condicionales. Identificar la curva y el abanico en parejas. Traducir la pendiente y su intervalo a pesos con el resultado visible del laboratorio 7. |
 | 56 a 60 | Discutir en parejas qué resultado respalda cada conclusión y qué interpretación admite la pendiente. Plantear el caso de retiros en ventanilla y recoger el parámetro y el método elegidos antes de mostrar la solución. |
 
@@ -127,8 +128,7 @@ Para trabajar en Stata se usa la instalación local.
 ### Dependencias conceptuales
 
 Las explicaciones deben estar en las slides visibles, antes del uso del concepto,
-incluido el uso en un botón, leyenda, fórmula o resultado de código. Las notas
-amplían la explicación para el docente; no son un prerrequisito oculto del grupo.
+incluido el uso en un botón, leyenda, fórmula o resultado de código.
 
 | Antes de pedir… | Explicar primero… |
 |---|---|

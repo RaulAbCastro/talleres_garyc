@@ -92,6 +92,85 @@ fig.tight_layout()
 fig.savefig(ASSETS / "colas-python.svg", metadata={"Date": None})
 plt.close(fig)
 
+azul, turquesa, ambar = "#1B2A4A", "#007279", "#805600"
+
+# A igual distancia de cero, las referencias asignan áreas distintas a las colas.
+fig, ax = plt.subplots(figsize=(11, 3.3))
+t4 = stats.t(df=4)
+densidad_t = t4.pdf(z)
+colas = abs(z) >= extremo
+ax.fill_between(z, 0, densidad, where=colas, color="#ADB8CB", zorder=2)
+ax.fill_between(z, densidad, densidad_t, where=colas, color="#78C4C1", zorder=2)
+ax.vlines([-extremo, extremo], 0, t4.pdf(extremo), color="#5D6D7E", lw=1)
+ax.plot(z, densidad, color=azul, lw=2.5)
+ax.plot(z, densidad_t, color=turquesa, lw=2.5, ls="--")
+for nombre, referencia, color, punta, etiqueta in (
+    ("Normal estándar", stats.norm, azul, -0.8, (-3.10, 0.30)),
+    ("t de Student (4 gl)", t4, turquesa, 2.35, (3.10, 0.21)),
+):
+    porcentaje = 200 * referencia.sf(extremo)
+    ax.annotate(f"{nombre}\n{porcentaje:.2f}% en ambas colas", (punta, referencia.pdf(punta)),
+                xytext=etiqueta, ha="center", fontsize=13, color=color,
+                arrowprops={"arrowstyle": "->", "color": color})
+ax.set(xlim=(-4.5, 4.5), ylim=(0, 0.42), yticks=[], xlabel="Valor del estadístico")
+ax.set_xticks([-extremo, 0, extremo], labels=["−2", "0", "+2"])
+ax.spines["left"].set_visible(False)
+fig.tight_layout()
+fig.savefig(ASSETS / "normal-t-python.svg", metadata={"Date": None})
+plt.close(fig)
+
+# Ji cuadrada para la varianza de los saldos de clientes sin pagos con débito.
+fig, ax = plt.subplots(figsize=(11, 3.35))
+saldo_cero = d.loc[d.n_pagos_debito.eq(0), "saldo_promedio_miles"]
+gl = len(saldo_cero) - 1
+ji_cuadrada = stats.chi2(df=gl)
+observado = gl * saldo_cero.var() / 4**2
+limites = ji_cuadrada.ppf([0.00002, 0.99995])
+x = np.sort(np.r_[np.linspace(*limites, 500), observado])
+ax.plot(x, ji_cuadrada.pdf(x), color=turquesa, lw=2.5)
+ax.fill_between(x, 0, ji_cuadrada.pdf(x), where=x >= observado, color="#E0A33B")
+ax.vlines(gl, 0, ji_cuadrada.pdf(gl), color=azul, lw=1.5, linestyles="dashed")
+ax.vlines(observado, 0, ji_cuadrada.pdf(gl) * 0.68, color=ambar, lw=1.5, linestyles="dashed")
+ax.text(gl, ji_cuadrada.pdf(gl) * 1.06, f"{gl} · media bajo H₀", ha="center", color=azul)
+ax.text(observado, ji_cuadrada.pdf(gl) * 0.71,
+        f"{observado:.2f} · observado\n{100 * ji_cuadrada.sf(observado):.2f}% a la derecha",
+        ha="center", color=ambar, fontsize=13)
+ax.set(xlim=limites, ylim=(0, ji_cuadrada.pdf(gl) * 1.23), yticks=[],
+       xlabel="Estadístico ji cuadrada bajo la hipótesis nula")
+ax.set_xticks([115, 140, gl, 195, 245])
+ax.spines["left"].set_visible(False)
+fig.tight_layout()
+fig.savefig(ASSETS / "ji-cuadrada-python.svg", metadata={"Date": None})
+plt.close(fig)
+
+# Repetir el muestreo conservando juntas las dos mediciones de cada cliente.
+variables = ["abonos_miles", "saldo_promedio_miles"]
+poblacion = pd.read_csv(BASE / "docente/poblacion.csv", usecols=variables)
+parejas = poblacion[variables].to_numpy()
+rho = np.corrcoef(parejas, rowvar=False)[0, 1]
+r_observada = d[variables].corr().iloc[0, 1]
+replicas = 1000
+rng = np.random.default_rng(20261209)
+correlaciones = np.empty(replicas)
+for replica in range(replicas):
+    indices = rng.choice(len(parejas), size=len(d), replace=False)
+    correlaciones[replica] = np.corrcoef(parejas[indices], rowvar=False)[0, 1]
+
+fig, ax = plt.subplots(figsize=(11, 3.5))
+ax.hist(correlaciones, bins=24, color="#C0DFDE", edgecolor=turquesa, linewidth=0.85)
+ax.axvline(rho, color=azul, linewidth=2.5, label=f"Población: {rho:.3f}")
+ax.axvline(r_observada, color=ambar, linewidth=2.5, linestyle="--",
+           label=f"Muestra del taller: {r_observada:.3f}")
+ax.set(title=f"{replicas:,} muestras de {len(d)} clientes",
+       xlabel="Correlación muestral de abonos y saldo promedio del mes",
+       ylabel="Número de muestras")
+ax.set_axisbelow(True)
+ax.grid(axis="y", color="#D9DDE5")
+ax.legend(loc="upper left", frameon=False, fontsize=12)
+fig.tight_layout()
+fig.savefig(ASSETS / "muestreo-correlacion-python.svg", metadata={"Date": None})
+plt.close(fig)
+
 # La extensión horizontal del perfil representa densidad, no un cambio en X.
 fig, ax = plt.subplots(figsize=(11, 3.15))
 abonos = np.array([10, 25, 40])
@@ -137,6 +216,7 @@ fig.savefig(ASSETS / "lectura-residuos-python.svg", metadata={"Date": None})
 plt.close(fig)
 
 figuras = ("saldos-python.svg", "abonos-python.svg", "colas-python.svg",
+           "normal-t-python.svg", "ji-cuadrada-python.svg", "muestreo-correlacion-python.svg",
            "supuestos-regresion-python.svg", "dispersion-anova-python.svg", "lectura-residuos-python.svg")
 for nombre in figuras:
     archivo = ASSETS / nombre

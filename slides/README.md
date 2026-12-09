@@ -31,7 +31,7 @@ El temario define el alcance: hipótesis, comparación de medias y proporciones,
 correlación y regresión lineal simple. La referencia externa guía la pedagogía;
 se conserva cada tema en una progresión de lo simple a lo complejo.
 
-Las **56 diapositivas** parten de una pregunta sobre la diferencia de saldo
+Las **60 diapositivas** parten de una pregunta sobre la diferencia de saldo
 entre clientes con y sin nómina. Esta pregunta da pie a explicar el muestreo,
 el error estándar, los intervalos y las pruebas de una y dos colas. Después de
 comparar dos medias con Welch, el grupo compara tres medias por tramo de pagos
@@ -112,8 +112,7 @@ python3 -m http.server 8000 --directory slides/_site
 El script reconstruye `slides/_site/`, una carpeta ignorada por Git. Copia el
 menú de `website/`, el PDF del temario, la bienvenida y las presentaciones con sus dependencias,
 los CSV de participantes y los scripts R/Python/Stata. Se excluyen `docente/`,
-los generadores y el PDF de referencia. Las notas del expositor integradas en el
-HTML acompañan a cada presentación. Las rutas relativas permiten servir el
+los generadores y el PDF de referencia. Las rutas relativas permiten servir el
 sitio dentro de `/talleres_garyc/`.
 
 En la dirección raíz aparece el menú. También puede usarse el
@@ -123,8 +122,8 @@ Referencia de configuración: [workflows de GitHub Pages](https://docs.github.co
 
 ## Navegación y actividades
 
-Las flechas navegan, `Esc` abre la vista general y `S` las notas del expositor.
-Las notas contienen tiempos, preguntas sugeridas y resultados de referencia.
+Las flechas navegan y `Esc` abre la vista general. Los tiempos, las preguntas
+sugeridas y los resultados de referencia están en la [guía docente](taller-1/sesion-1/docente/guia.md).
 Hay tres preguntas de opción múltiple con retroalimentación y siete laboratorios:
 
 1. Explorar la muestra.
