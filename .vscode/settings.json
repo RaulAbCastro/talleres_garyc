@@ -1,5 +1,5 @@
 {
-  "workbench.colorTheme": "Rainier - Retro",
+  "workbench.colorTheme": "Visual Studio 2017 Dark - C++",
   "workbench.preferredDarkColorTheme": "Rainier - Retro",
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
   "python-envs.defaultEnvManager": "ms-python.python:venv",

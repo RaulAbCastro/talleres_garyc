@@ -1,0 +1,754 @@
+---
+title: "Bienvenida: de los datos a las causas"
+subtitle: "Talleres GARyC · Análisis económico y computacional"
+author: "Talleres GARyC"
+engine: markdown
+format:
+  revealjs:
+    theme: [default, tema.scss]
+    css: animaciones.css
+    width: 1280
+    height: 800
+    margin: 0.07
+    center: false
+    slide-number: c/t
+    show-slide-number: all
+    transition: fade
+    navigation-mode: linear
+    controls: true
+    progress: true
+    hash: true
+    history: true
+    title-slide: false
+    title-slide-attributes:
+      data-visibility: hidden
+    slide-level: 2
+    html-math-method:
+      method: katex
+      url: https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/
+    footer: "GARyC · Bienvenida a los talleres"
+    include-after-body:
+      text: |
+        <script src="interacciones.js"></script>
+        <script src="animaciones.js"></script>
+resources:
+  - interacciones.js
+  - animaciones.js
+  - animaciones.css
+---
+
+## Bienvenida:<br>de los datos a las causas {.portada}
+
+<div class="logo-portada"><img src="assets/logo-banxico-azul.png" alt="Banco de México" width="1827" height="368"></div>
+
+::: {.kicker}
+TALLERES GARyC · ANÁLISIS ECONÓMICO Y COMPUTACIONAL
+:::
+
+::: {.lead}
+Una forma de plantear los problemas: qué pregunta queremos responder, con qué comparación y con qué evidencia.
+:::
+
+::: {.pill}
+Sesión de apertura · antes del Taller 1
+:::
+
+::: {.small .muted}
+Los ejemplos bancarios de esta presentación usan cifras simuladas con fines ilustrativos. No describen a ninguna institución ni al sistema financiero.
+:::
+
+::: {.notes}
+0 a 1 min · Bienvenida. Presentar al equipo y el plan del día: esta apertura y, después, el repaso de estimación e inferencia (Taller 1, sesión 1). Anunciar que empezamos con dos videos breves de Joshua Angrist y que después habrá una pregunta para el grupo.
+:::
+
+## Video 1 · El camino de la causa al efecto
+
+<div class="video-marco"><iframe data-src="https://www.youtube.com/embed/WwW8y5dZs80" title="Econometrics: The Path from Cause to Effect" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+<p class="video-pie"><em>Econometrics: The Path from Cause to Effect</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/WwW8y5dZs80" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+
+::: {.notes}
+1 a 6 min · Reproducir completo. El video está en inglés; los subtítulos se activan en el propio reproductor (icono CC) si están disponibles. Si la red bloquea YouTube, usar el enlace o resumir la idea: la econometría busca separar el efecto de una causa de todo lo demás que cambia al mismo tiempo. Pedir que anoten una frase que les llame la atención.
+:::
+
+## Video 2 · ¿En qué se distinguen la econometría y la estadística?
+
+<div class="video-marco"><iframe data-src="https://www.youtube.com/embed/uVrr_-UUgWk" title="Josh Angrist: What's the Difference Between Econometrics and Statistics?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+<p class="video-pie"><em>Josh Angrist: What's the Difference Between Econometrics and Statistics?</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/uVrr_-UUgWk" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+
+::: {.notes}
+6 a 10 min · Reproducir completo. Idea que retomaremos: la estadística aporta las herramientas para aprender de una muestra; la econometría las pone al servicio de preguntas causales con datos que casi nunca vienen de un experimento. Esa distinción organiza el segundo bloque de hoy.
+:::
+
+## Después de los videos: una pregunta para ustedes {.checkpoint}
+
+Piensen en una decisión reciente de su área: una regla, un programa, un cambio de proceso.
+
+::: {.prompt}
+Para saber si funcionó, ¿qué necesitarían saber sobre **lo que habría pasado sin esa decisión**?
+:::
+
+1. ¿Con qué o con quién compararían?
+2. ¿Qué otra explicación podría producir la misma diferencia?
+
+::: {.takeaway}
+A esa pregunta sobre «lo que habría pasado» le dedicaremos el curso.
+:::
+
+::: {.notes}
+10 a 12 min · Dos o tres intervenciones breves. No corregir todavía: anotar en el pizarrón las comparaciones propuestas (antes y después, quienes sí contra quienes no, nosotros contra otros). Volveremos a ellas al hablar de sesgo de selección.
+:::
+
+## El curso {.separador .center}
+
+## Qué es este curso y qué no es
+
+::: {.two-up}
+::: {.story-card .card-no}
+[No es]{.card-titulo}
+
+- Un curso de estadística.
+- Un curso de métodos cuantitativos para ciencias sociales.
+- Un curso de metodología de la investigación.
+- Un recetario de comandos.
+:::
+
+::: {.story-card .card-si}
+[Sí es]{.card-titulo}
+
+- Una **forma de pensar** y de abordar los problemas.
+- La búsqueda de la mejor manera de **estudiarlos empíricamente**, con herramientas rigurosas.
+- Las bases de los **estándares de rigor** con que se juzga la evidencia.
+:::
+:::
+
+::: {.takeaway}
+Primero la pregunta y la comparación que la respondería. Después el método. Al final, el código.
+:::
+
+::: {.notes}
+12 a 14 min · Subrayar el orden. Usaremos estadística, métodos cuantitativos y código, pero como medios. El objetivo es que, ante un problema nuevo, cada participante pueda decir qué evidencia lo convencería y por qué. «Estándares de rigor» significa criterios compartidos para decidir cuándo una comparación es creíble.
+:::
+
+## Qué tipo de preguntas vamos a resolver
+
+Todas comparan lo que ocurrió con un escenario que no ocurrió. A ese escenario lo llamaremos **contrafactual**.
+
+::: {.tabla-compacta}
+| Pregunta | El contrafactual que hace falta |
+|---|---|
+| ¿Una mejor app de banca móvil hace que más clientes se queden en su banco? | Cuántos se habrían quedado con la app anterior. |
+| ¿Un estado de cuenta más claro reduce los intereses que pagan los tarjetahabientes? | Cuánto habrían pagado con el estado de cuenta tradicional. |
+| ¿El apoyo de liquidez de un banco central evita quiebras bancarias? | Cuántos bancos habrían quebrado sin ese apoyo. |
+| ¿Quedar justo arriba de un umbral de puntaje cambia el crédito que recibe una persona? | Qué crédito habría recibido justo debajo del umbral. |
+| ¿Abrir un corresponsal cercano aumenta el uso de servicios financieros? | Cuál habría sido el uso sin el corresponsal. |
+:::
+
+::: {.small .muted}
+La primera pregunta nos acompañará hoy. Las demás aparecen a lo largo de los tres talleres; la de liquidez sigue a Richardson y Troost (2009).
+:::
+
+::: {.notes}
+14 a 16 min · Leer solo dos filas y pedir que el grupo complete el contrafactual de una tercera. Relacionar con las comparaciones anotadas en el pizarrón. Richardson y Troost (2009), Journal of Political Economy: bancos de Misisipi bajo dos distritos de la Reserva Federal con políticas de liquidez distintas durante la Gran Depresión; es el caso de diferencias en diferencias del temario.
+:::
+
+## Cómo lo vamos a hacer
+
+::: {.lista-metodo}
+<div><strong>Presentaciones interactivas</strong>Animaciones y preguntas dentro de las diapositivas.</div>
+<div><strong>Código en vivo</strong>R y Python en el navegador; Stata para uso local.</div>
+<div><strong>Datos sintéticos</strong>Casos de temática bancaria que se pueden compartir y reproducir.</div>
+<div><strong>IA generativa</strong>Para explicar, programar, depurar y documentar, verificando siempre el resultado.</div>
+<div><strong>Lecturas, videos y podcasts</strong>Referencias por tema para profundizar a su ritmo.</div>
+<div><strong>Preguntas y respuestas</strong>Sesiones individuales para dudas y proyectos propios.</div>
+:::
+
+::: {.takeaway}
+Cada tema se presenta en tres capas: intuición para todos, formalización opcional y práctica con código.
+:::
+
+::: {.notes}
+16 a 17 min · Mostrar que las diapositivas están en línea y que cada quien puede abrirlas en su equipo. Explicar cómo se agendan las sesiones individuales de preguntas y respuestas. Los datos sintéticos permiten discutir sin exponer información de ninguna institución.
+:::
+
+## La ruta: tres talleres, 53 sesiones
+
+::: {.tabla-compacta}
+| Taller | Enfoque | Sesiones |
+|:-|:------------------|--:|
+| **1** | Evaluación de impacto: fundamentos y diseños principales | 20 |
+| **2** | Econometría aplicada y diseños complementarios | 20 |
+| **3** | Análisis geoespacial y actividad de aplicación | 13 |
+:::
+
+El Taller 1 reúne lo esencial para evaluar el impacto de una política:
+
+<ol class="cadena">
+<li><span class="etapa">Hoy</span>Repaso de inferencia estadística</li>
+<li><span class="etapa">Módulo 1.2</span>Marco causal y experimentos</li>
+<li><span class="etapa">1.3 a 1.5</span>Regresión e inferencia aplicada</li>
+<li><span class="etapa">Módulo 1.6</span>Datos panel y diferencias en diferencias</li>
+<li><span class="etapa">Módulo 1.7</span>Variables instrumentales y regresión discontinua</li>
+<li><span class="etapa">Módulo 1.8</span>Síntesis y proyectos</li>
+</ol>
+
+::: {.small .muted}
+El detalle de cada sesión y su bibliografía están en el [temario](../temario.pdf){target="_blank"}.
+:::
+
+::: {.notes}
+17 a 18 min · No leer la tabla. Mensaje: el Taller 1 es el núcleo; los talleres 2 y 3 profundizan y complementan. Una hora por sesión.
+:::
+
+## Materiales sugeridos
+
+::: {.tabla-compacta}
+| | Referencias del temario |
+|:--|:-------------|
+| **Para empezar** | Angrist y Pischke (2015), *Mastering 'Metrics* · Huntington-Klein (2022), [*The Effect*](https://theeffectbook.net/){target="_blank"} · Cunningham (2021), [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/){target="_blank"} |
+| **Para profundizar** | Angrist y Pischke (2009), *Mostly Harmless Econometrics* · Wooldridge (2010), *Econometric Analysis of Cross Section and Panel Data* · Cameron y Trivedi (2005), *Microeconometrics* |
+| **Notas y videos** | Angrist (2021), notas de clase 14.320 *Econometric Data Science*, MIT · Serie *Mastering Econometrics*, Marginal Revolution University, de donde vienen los videos de hoy |
+:::
+
+::: {.small}
+No hace falta leer todo. Para cada sesión indicaremos un capítulo o un video. *The Effect* y *The Mixtape* se pueden leer gratis en línea.
+:::
+
+::: {.notes}
+18 a 19 min · Recomendar empezar por Mastering 'Metrics o The Effect a quien no tenga formación en econometría. Los podcasts y demás recursos se compartirán en la última diapositiva y en el repositorio.
+:::
+
+## Dos enfoques ante un problema con datos {.separador .center}
+
+## Una pregunta para toda la sesión
+
+Los bancos compiten también con sus aplicaciones. Cambiarse de banco cuesta tiempo y trámites: mover la nómina, las domiciliaciones, los contactos guardados. A eso lo llamamos **costos de cambio**.
+
+::: {.takeaway .large}
+Si un banco lanza una app de banca móvil claramente mejor, ¿conserva a más clientes de los que habría conservado con la app anterior?
+:::
+
+::: {.tabla-compacta}
+| | |
+|:----|:-----------|
+| **Unidad** | Un cliente con cuenta de depósito en el banco. |
+| **Intervención** | Tener la app rediseñada en lugar de la anterior. |
+| **Resultado** | Conserva su cuenta activa doce meses después: sí o no. |
+| **Comparación deseada** | El mismo cliente, en el mismo periodo, con la app anterior. |
+:::
+
+::: {.notes}
+19 a 21 min · Presentar el ejemplo conductor. Es ilustrativo: no hay un banco ni una app reales detrás. Interesa a un área de competencia porque la respuesta cambia según el motivo: si la app retiene por ser mejor, los bancos compiten en calidad; si retiene porque hace más costoso irse, el efecto sobre la competencia es distinto. Lo retomaremos al hablar de mecanismos.
+:::
+
+## Con los mismos datos, dos preguntas distintas
+
+::: {.two-up}
+::: {.story-card}
+[Predecir]{.card-titulo}
+
+¿Qué clientes tienen mayor probabilidad de cerrar su cuenta el próximo año?
+
+Basta con encontrar patrones estables: quien usa poco la app suele irse.
+
+Se busca $\hat{Y}$ («Y gorro»): un buen pronóstico del resultado $Y$.
+:::
+
+::: {.story-card}
+[Intervenir]{.card-titulo}
+
+¿Cuántos clientes más se quedarían si mejoramos la app?
+
+Hay que saber qué cambia cuando **nosotros** cambiamos algo.
+
+Se busca $\hat{\beta}$ («beta gorro»): la estimación del efecto de una causa sobre $Y$.
+:::
+:::
+
+::: {.takeaway}
+Un buen pronóstico no responde la segunda pregunta. La siguiente animación muestra por qué.
+:::
+
+::: {.notes}
+21 a 23 min · El gorro indica «estimado con datos». Y es el resultado; beta resume cuánto cambia Y cuando cambia una causa. Preguntar: ¿qué equipo del banco haría la primera pregunta y cuál la segunda? Riesgos o cobranza suelen pronosticar; quien diseña un producto o una regla necesita el efecto.
+:::
+
+## Predecir bien no dice qué pasa al intervenir
+
+::: {.small}
+Quien abre más la app mantiene más saldo. ¿Lograr que la abran más aumentará su saldo en esa proporción?
+:::
+
+<div class="concept-demo" data-demo="prediccion"></div>
+
+::: {.notes}
+23 a 26 min · Pedir una predicción antes de cada botón. Paso 1: la recta pronostica bien. Paso 2: al intervenir, los puntos se mueven mucho menos de lo que la recta anticipaba. Paso 3: activar la casilla; la nómina mueve a la vez el uso de la app y el saldo. Efecto fijado: 0.15 mil MXN por sesión; la recta tiene pendiente cercana a 1. La simulación es ilustrativa.
+:::
+
+## En qué se fija cada enfoque {#contrastes-pregunta}
+
+::: {.tabla-compacta .tabla-contraste}
+| | Ciencia de datos: predecir | Econometría: medir efectos |
+|---|---|---|
+| Pregunta típica | ¿Qué va a pasar? | ¿Qué pasaría si cambiamos algo? |
+| Qué se busca | $\hat{Y}$: un buen pronóstico del resultado. | $\hat{\beta}$: el efecto de una causa. |
+| Tipo de inferencia | **Estadística**: de la muestra a nuevos datos de la misma población. | **Causal**: además, de lo que ocurrió a lo que habría ocurrido. |
+| Variables | Muchas: todas las que ayuden a predecir (alta dimensión). | Pocas, elegidas por su papel en la pregunta (baja dimensión). |
+| El modelo | Ajuste flexible de curvas; puede ser una «caja negra». | Razonamiento explícito sobre causas y mecanismos. |
+:::
+
+::: {.small .muted}
+Son énfasis, no fronteras: la econometría también pronostica y la ciencia de datos también estudia causas.
+:::
+
+::: {.notes}
+26 a 28 min · Leer por filas. «Alta dimensión» significa muchas variables en relación con el número de observaciones. «Caja negra»: un modelo cuya lógica interna no se interpreta, solo se evalúa su acierto.
+:::
+
+## Qué puede salir mal y cómo se evalúa {#contrastes-evaluacion}
+
+::: {.tabla-compacta .tabla-contraste}
+| | Ciencia de datos: predecir | Econometría: medir efectos |
+|---|---|---|
+| Riesgo principal | **Sobreajuste**: aprender la muestra de memoria y fallar con datos nuevos. | **Sesgo de selección**: comparar grupos que ya eran distintos. |
+| Cómo se comprueba | Con datos reservados que el modelo no vio. Ahí el resultado sí se observa. | Ningún dato revela el contrafactual. La comparación se defiende con el diseño. |
+| El promedio de $Y$ para cada valor de $X$ | Es el mejor pronóstico de $Y$. | Solo a veces aproxima una relación causal. |
+| Qué se reporta | Qué tan cerca quedó el pronóstico: $R^2$, error de predicción. | El efecto estimado con su **error estándar**. |
+:::
+
+::: {.small}
+$R^2$: proporción de la variación de $Y$ que el modelo reproduce. **Error estándar**: cuánto cambiaría la estimación con otra muestra. Ambos se explican en el repaso de inferencia.
+:::
+
+::: {.notes}
+28 a 30 min · Fila clave: en predicción existe una «respuesta correcta» observable con la que validar; en causalidad no, porque el contrafactual nunca se ve. Por eso el debate causal trata sobre el diseño y los supuestos. El promedio de Y para cada X se llamará función de esperanza condicional más adelante.
+:::
+
+## A veces se complementan, a veces se oponen
+
+::: {.two-up .medio}
+::: {.story-card .card-si}
+[Se complementan]{.card-titulo}
+
+- Algunas decisiones solo requieren pronosticar: a quién revisar primero, dónde habrá más demanda de efectivo (Kleinberg y coautores, 2015).
+- La predicción ayuda dentro de un diseño causal: elegir entre muchos controles o detectar para quién es mayor un efecto. Lo veremos en el Taller 2.
+:::
+
+::: {.story-card .card-no}
+[Se oponen]{.card-titulo}
+
+- La variable que mejor predice puede ser una consecuencia de la intervención. Incluirla distorsiona el efecto.
+- Un ajuste excelente no valida una interpretación causal.
+- Más variables y más datos no sustituyen una buena comparación.
+:::
+:::
+
+::: {.takeaway}
+La pregunta decide la herramienta.
+:::
+
+::: {.notes}
+30 a 31 min · Kleinberg, Ludwig, Mullainathan y Obermeyer (2015), «Prediction Policy Problems», American Economic Review P&P. Taller 2, módulo 2.7: Double/Debiased Machine Learning y efectos heterogéneos.
+:::
+
+## La revolución de la credibilidad
+
+Desde los años noventa, la economía empírica dejó de apoyarse sobre todo en los supuestos de un modelo y empezó a exigir **diseños de investigación** que hagan creíble la comparación: experimentos y «experimentos naturales».
+
+<ul class="cronologia">
+<li><span class="anio">1983</span><span>Leamer: <q lang="en">Hardly anyone takes data analysis seriously. Or perhaps more accurately, hardly anyone takes anyone else's data analysis seriously.</q></span></li>
+<li><span class="anio">1986</span><span>LaLonde compara métodos no experimentales con un experimento de capacitación laboral: con frecuencia no reproducen su resultado.</span></li>
+<li><span class="anio">2010</span><span>Angrist y Pischke le dan nombre, <em lang="en">the credibility revolution</em>: mejores diseños devuelven la confianza en los resultados.</span></li>
+<li><span class="anio">2019 · 2021</span><span>Premios Nobel a Banerjee, Duflo y Kremer por su enfoque experimental, y a Card, Angrist e Imbens por el análisis de relaciones causales.</span></li>
+</ul>
+
+::: {.notes}
+31 a 33 min · Leamer (1983), «Let's Take the Con Out of Econometrics», American Economic Review 73(1), p. 37. LaLonde (1986), American Economic Review 76(4). Angrist y Pischke (2010), «The Credibility Revolution in Empirical Economics», Journal of Economic Perspectives 24(2). La cita de Leamer se deja en inglés para no alterar sus palabras; traducir en voz alta: casi nadie se toma en serio el análisis de datos de los demás.
+:::
+
+## La era de la sobrecarga de información
+
+Hoy hay más datos, más variables y más capacidad de cómputo que nunca. Lo escaso es la atención y el criterio para usarlos.
+
+<ul class="cronologia">
+<li><span class="anio">1971</span><span>Simon: <q lang="en">a wealth of information creates a poverty of attention</q>.</span></li>
+<li><span class="anio">2001</span><span>Breiman describe «dos culturas» del modelado estadístico: la que supone un modelo para los datos y la que busca algoritmos que predigan bien.</span></li>
+<li><span class="anio">2014 a 2017</span><span>Varian, Mullainathan y Spiess, y Athey explican qué aporta el aprendizaje automático a la economía y dónde termina: predecir no es estimar un efecto.</span></li>
+<li><span class="anio">2018</span><span>Pearl sostiene que los logros del aprendizaje profundo son, en el fondo, <em lang="en">curve fitting</em>: ajuste de curvas.</span></li>
+</ul>
+
+::: {.takeaway}
+Con más datos crece el riesgo de confundir un patrón con una causa. Los estándares de credibilidad son la respuesta.
+:::
+
+::: {.notes}
+33 a 34 min · Simon (1971), «Designing Organizations for an Information-Rich World». Breiman (2001), «Statistical Modeling: The Two Cultures», Statistical Science. Varian (2014) y Mullainathan y Spiess (2017), Journal of Economic Perspectives; Athey (2017), Science. Pearl: entrevista en Quanta Magazine (2018) y The Book of Why (Pearl y Mackenzie, 2018).
+:::
+
+## ¿Predicción o causalidad? {.checkpoint}
+
+Un equipo del banco plantea tres preguntas. ¿Cuál **no** se puede responder solo con un buen modelo de pronóstico?
+
+<div class="quiz">
+<button type="button" data-correct="false" data-feedback="Es un pronóstico: basta con que los patrones de los datos se mantengan el próximo trimestre.">¿Cuántos clientes cerrarán su cuenta el próximo trimestre?</button>
+<button type="button" data-correct="false" data-feedback="También es un pronóstico: ordenar clientes por riesgo no exige saber qué causa su salida.">¿Qué clientes tienen mayor riesgo de irse?</button>
+<button type="button" data-correct="true" data-feedback="Pide comparar con un escenario que no se observa: los mismos clientes sin el rediseño.">¿Cuántos cierres de cuenta evitaría rediseñar la app?</button>
+<p class="quiz-feedback" aria-live="polite"></p>
+</div>
+
+::: {.notes}
+34 a 35 min · Votación a mano alzada antes de pulsar. Si alguien propone usar el modelo de riesgo para la tercera pregunta, volver a la animación: el modelo describe a quienes hoy usan poco la app, no lo que pasaría al cambiarla.
+:::
+
+## Introducción a la inferencia causal {.separador .center}
+
+## ¿Qué queremos decir con «causa»?
+
+Decir que una mejor app **causa** que un cliente se quede es comparar dos escenarios para **el mismo cliente en el mismo momento**: con la nueva app y con la anterior. El efecto es la diferencia entre los dos resultados.
+
+- Todo lo demás permanece igual.
+- La causa es algo que pudo haber sido de otra manera: una intervención, al menos imaginable.
+- Una asociación en los datos no basta: puede venir de quién decide usar la app.
+
+::: {.takeaway}
+Causalidad es comparar lo que pasó con lo que habría pasado.
+:::
+
+::: {.notes}
+35 a 37 min · «Todo lo demás igual» es el ceteris paribus de los videos. Holland (1986), «Statistics and Causal Inference»: no hay causalidad sin manipulación, es decir, sin una intervención bien definida. Pedir un ejemplo de «causa» mal definida, como «ser joven», y cómo convertirla en intervención.
+:::
+
+## Un ejemplo médico: la vacuna contra COVID-19
+
+Para una persona en 2020 hay dos resultados posibles, sus **resultados potenciales**:
+
+::: {.equation}
+$$Y_1:\ \text{¿enferma si recibe la vacuna?}\qquad Y_0:\ \text{¿enferma si no la recibe?}$$
+:::
+
+El efecto para esa persona es $Y_1 - Y_0$. Pero cada persona se vacuna o no se vacuna: **solo vemos uno de los dos**.
+
+El ensayo clínico asignó por sorteo vacuna o placebo a 43,548 voluntarios. Entre los asignados a la vacuna hubo 8 casos de COVID-19; entre los asignados a placebo, 162.
+
+::: {.takeaway}
+El grupo con placebo muestra lo que habría pasado, en promedio, a los vacunados sin la vacuna.
+:::
+
+::: {.notes}
+37 a 39 min · Polack y coautores (2020), New England Journal of Medicine 383:2603-2615, vacuna BNT162b2. Los 8 y 162 casos son los detectados al menos siete días después de la segunda dosis; eficacia de 95%. El subíndice 1 significa «con la intervención» y 0 «sin ella». Nadie puede observar Y1 y Y0 de la misma persona: es el problema fundamental de la inferencia causal (Holland, 1986).
+:::
+
+## El mismo lenguaje en economía y banca central
+
+::: {.tabla-compacta .tabla-mini}
+| | Vacuna | Tasa de referencia | Nueva app |
+|:--|:----|:----|:----|
+| **Unidad** | Una persona | Una economía | Un cliente |
+| **Intervención** | Recibir la vacuna | Subir la tasa 25 puntos base | Tener la app rediseñada |
+| **$Y_1$** | Salud con la vacuna | Inflación un año después del alza | Conserva la cuenta con la nueva app |
+| **$Y_0$** | Salud sin la vacuna | Inflación un año después sin el alza | Conserva la cuenta con la app anterior |
+| **Dificultad** | Se resolvió con un sorteo | Una sola economía, una sola historia | Los clientes deciden si la usan |
+:::
+
+::: {.equation}
+$$Y_i = D_i\,Y_{1i} + (1-D_i)\,Y_{0i}$$
+:::
+
+::: {.small}
+$i$ es la unidad. $D_i=1$ si recibe la intervención y $0$ si no. El dato observado $Y_i$ es uno de los dos resultados potenciales; el otro es el contrafactual.
+:::
+
+::: {.notes}
+39 a 41 min · La columna de política monetaria muestra por qué en macroeconomía el contrafactual es todavía más difícil: no hay un grupo de economías idénticas sin el alza. La fórmula solo dice «vemos Y1 si hubo intervención y Y0 si no». La sesión de resultados potenciales la desarrolla con calma.
+:::
+
+## Solo vemos uno de los dos mundos
+
+::: {.small}
+Miren primero los dos mundos de cada cliente. Después elijan quién recibe la nueva app.
+:::
+
+<div class="concept-demo" data-demo="contrafactual"></div>
+
+::: {.notes}
+41 a 44 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Un sorteo decide»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
+:::
+
+## De cada cliente al grupo
+
+El efecto de cada cliente no se observa. Sí podemos aprender **promedios**: qué proporción se queda con la nueva app y qué proporción se habría quedado sin ella.
+
+Cuando los clientes simulados deciden si usan la app:
+
+::: {.equation}
+$$\underbrace{66\ \text{pp}}_{\text{diferencia observada}} \;=\; \underbrace{20\ \text{pp}}_{\text{efecto causal}} \;+\; \underbrace{46\ \text{pp}}_{\text{sesgo de selección}}$$
+:::
+
+El **sesgo de selección** es la diferencia que habría entre los dos grupos aunque nadie tuviera la nueva app: quienes la adoptan ya eran clientes más arraigados.
+
+::: {.takeaway}
+Esta igualdad es el hilo conductor del curso. Cada método es una manera de enfrentar ese sesgo.
+:::
+
+::: {.notes}
+44 a 46 min · Valores esperados en la población simulada: 89.6% de retención entre quienes adoptan y 23.5% entre quienes no; de quienes adoptan, 69.6% se habría quedado de todos modos. pp = puntos porcentuales. En rigor el «efecto causal» de la igualdad es el efecto promedio entre quienes recibieron la app; en esta simulación coincide con el efecto promedio de todos. La distinción se trabaja en la sesión de resultados potenciales.
+:::
+
+## La economía explica el porqué: el mecanismo
+
+Un efecto estimado dice **cuánto**. La teoría económica propone **por qué**. Para la app hay al menos dos mecanismos:
+
+::: {.two-up .small}
+::: {.story-card}
+[Calidad]{.card-titulo}
+
+La app hace más valioso quedarse: pagar, transferir y resolver problemas cuesta menos tiempo. Los bancos compiten por dar un mejor servicio.
+
+*Si es esto, también deberían llegar más clientes nuevos.*
+:::
+
+::: {.story-card}
+[Costos de cambio]{.card-titulo}
+
+El cliente acumula domiciliaciones, contactos y hábitos en la app, e irse le cuesta más. La retención sube sin que el servicio supere al de los rivales.
+
+*Si es esto, deberían caer sobre todo las salidas de quienes más domiciliaciones tienen.*
+:::
+:::
+
+::: {.takeaway}
+Sin mecanismo, un número no se puede interpretar ni trasladar a otro banco o a otra política.
+:::
+
+::: {.notes}
+46 a 48 min · Para un área de competencia la diferencia importa: el mismo aumento de retención puede reflejar competencia en calidad o mayores barreras a la movilidad de clientes. La teoría económica sugiere qué resultados adicionales medir para distinguirlos. Preguntar por un tercer mecanismo, por ejemplo notificaciones que recuerdan al cliente su cuenta.
+:::
+
+## En programas y políticas públicas: la teoría de cambio
+
+La **teoría de cambio** escribe el mecanismo de una política como una cadena de pasos. Cada paso descansa en un supuesto que puede fallar. Ejemplo: una regla que obliga a enviar un estado de cuenta más claro.
+
+<ol class="cadena">
+<li><span class="etapa">Insumo</span>La regla y el formato del nuevo estado de cuenta<span class="supuesto">¿Se cumple?</span></li>
+<li><span class="etapa">Producto</span>Los clientes reciben el nuevo estado de cuenta<span class="supuesto">¿Lo abren?</span></li>
+<li><span class="etapa">Resultado inmediato</span>Entienden el costo de pagar solo el mínimo<span class="supuesto">¿Lo comprenden?</span></li>
+<li><span class="etapa">Resultado intermedio</span>Pagan más que el mínimo<span class="supuesto">¿Pueden hacerlo?</span></li>
+<li><span class="etapa">Impacto</span>Pagan menos intereses</li>
+</ol>
+
+::: {.takeaway}
+La teoría de cambio indica **qué medir** en cada eslabón. La inferencia causal indica **con qué comparar** para atribuir el impacto.
+:::
+
+::: {.notes}
+48 a 50 min · El estado de cuenta estandarizado es el caso de experimentos del Taller 1. Si el impacto es nulo, la cadena ayuda a localizar dónde se rompió: cumplimiento, atención, comprensión o restricciones de liquidez. Pedir al grupo el eslabón más frágil.
+:::
+
+## Otros lenguajes para hablar de causalidad
+
+::: {.tabla-compacta}
+| Lenguaje | Cómo escribe la pregunta | Para qué sirve mejor |
+|---|---|---|
+| **Resultados potenciales**<br>Neyman (1923), Rubin (1974) | $Y_1$ y $Y_0$ para cada unidad. | Definir el efecto y el diseño que lo identifica. Base del Taller 1. |
+| **Grafos causales**<br>Pearl (2009) | Flechas entre variables: qué causa qué. | Decidir qué variables controlar y cuáles no. |
+| **Ecuaciones estructurales**<br>Haavelmo (1943) | Ecuaciones de comportamiento tomadas de la teoría económica. | Estudiar mecanismos y políticas que aún no se han observado. |
+:::
+
+::: {.small}
+Son lenguajes complementarios para la misma pregunta. Imbens (2020) compara los dos primeros desde la práctica de la economía empírica.
+:::
+
+::: {.notes}
+50 a 51 min · No profundizar. El curso usa resultados potenciales como lenguaje principal y dedica una sesión a los grafos causales. Imbens (2020), Journal of Economic Literature 58(4).
+:::
+
+## La función de esperanza condicional
+
+::: {.small}
+Entre quienes abren la app $x$ veces al mes, ¿cuál es el saldo **promedio**? Ese promedio, para cada valor de $X$, es la **función de esperanza condicional (CEF)**: $E[Y \mid X = x]$.
+:::
+
+<div class="concept-demo" data-demo="cef"></div>
+
+::: {.notes}
+51 a 53 min · Avanzar paso por paso y pedir que anticipen la forma de la curva. CEF por sus siglas en inglés, conditional expectation function. Es el «promedio de Y para cada valor de X» de la tabla de contrastes. La recta se calcula con mínimos cuadrados, que se repasa en la siguiente presentación.
+:::
+
+## La CEF y la regresión: parecidas, no iguales
+
+::: {.two-up .small}
+::: {.story-card}
+[CEF]{.card-titulo}
+
+- Promedio de $Y$ para cada valor de $X$ en la población.
+- Puede tener cualquier forma.
+- Es el mejor pronóstico de $Y$ cuando se conoce $X$.
+:::
+
+::: {.story-card}
+[Regresión]{.card-titulo}
+
+- La recta que mejor aproxima la CEF.
+- Se calcula con una muestra: tiene incertidumbre.
+- Resume la CEF en una pendiente.
+:::
+:::
+
+Ninguna es causal por sí misma. Describen cómo cambia el promedio de $Y$ **entre clientes** con distinto $X$, no lo que le pasaría a un cliente si cambiáramos su $X$.
+
+::: {.takeaway}
+Una CEF es **causal** cuando esas diferencias entre grupos coinciden con el efecto de intervenir. Lograrlo depende del diseño.
+:::
+
+::: {.notes}
+53 a 54 min · Volver a la primera animación: la recta de uso de la app y saldo aproximaba bien la CEF y aun así no medía el efecto de usar más la app. Con un sorteo, la CEF de retención según tener o no la nueva app sí es causal. El Taller 1 dedica tres sesiones a la CEF y la regresión.
+:::
+
+## Identificar no es estimar
+
+::: {.two-up}
+::: {.story-card .card-si}
+[Identificación]{.card-titulo}
+
+Si observáramos a toda la población, ¿la comparación revelaría el efecto causal?
+
+Depende del **diseño**: quién recibe la intervención y por qué.
+:::
+
+::: {.story-card}
+[Estimación]{.card-titulo}
+
+Con una muestra, ¿cómo calculamos esa comparación y cuánta incertidumbre tiene?
+
+Depende del **tamaño de la muestra** y del método de cálculo.
+:::
+:::
+
+::: {.takeaway}
+Primero preguntamos si la comparación es la correcta. Después, qué tan precisa es.
+:::
+
+::: {.notes}
+54 a 55 min · La identificación es un argumento, no un cálculo: supone datos ilimitados y pregunta si aun así sabríamos el efecto. La estimación y la inferencia estadística tratan la incertidumbre de trabajar con una muestra. Son problemas distintos y se resuelven con herramientas distintas.
+:::
+
+## Más datos no arreglan la identificación
+
+::: {.small}
+Aumenten la muestra con cada forma de asignar la app. ¿A qué número se acerca la diferencia estimada?
+:::
+
+<div class="concept-demo" data-demo="identificacion"></div>
+
+::: {.notes}
+55 a 57 min · Con «Cada cliente decide», animar el aumento de la muestra: el intervalo se estrecha alrededor de +66 pp y deja fuera el efecto causal de +20 pp. Cambiar a «Un sorteo decide»: ahora se estrecha alrededor de +20 pp. Mensaje: la precisión no dice si la comparación es la correcta.
+:::
+
+## ¿Identificación o estimación? {.checkpoint}
+
+Un estudio compara a 2 millones de clientes que eligieron usar la nueva app con 3 millones que no. Encuentra una diferencia de retención muy grande, con un intervalo muy estrecho. ¿Cuál es la duda principal?
+
+<div class="quiz">
+<button type="button" data-correct="false" data-feedback="Con millones de clientes la estimación es muy precisa. La duda es otra.">La muestra es demasiado pequeña para estimar con precisión.</button>
+<button type="button" data-correct="true" data-feedback="Es un problema de identificación: los grupos podían ser distintos desde antes. La precisión no dice si la comparación es la correcta.">Los clientes eligieron usar la app, así que los grupos podían ser distintos desde antes.</button>
+<button type="button" data-correct="false" data-feedback="El ajuste del modelo no resuelve quién decidió usar la app ni por qué.">El modelo no reporta qué tan bien ajusta a los datos.</button>
+<p class="quiz-feedback" aria-live="polite"></p>
+</div>
+
+::: {.notes}
+57 a 58 min · Si eligen la primera opción, volver a la animación con n = 100,000. Pregunta de seguimiento: ¿qué información sobre cómo se distribuyó la app haría creíble la comparación?
+:::
+
+## De la CEF causal a la evaluación de impacto
+
+**Evaluar el impacto** de un programa o de una política es identificar y estimar una CEF causal: el resultado promedio con la política menos el que habría habido sin ella, $E[Y_1 - Y_0]$.
+
+1. **Mecanismo y teoría de cambio**: qué debería cambiar y por qué.
+2. **Identificación**: qué comparación reproduce el escenario sin la política.
+3. **Estimación e inferencia**: de qué tamaño fue el efecto y con qué precisión lo sabemos.
+
+::: {.takeaway}
+El mismo razonamiento sirve para un programa social, una regla regulatoria o una decisión de un banco.
+:::
+
+::: {.notes}
+58 a 59 min · E[·] es un promedio sobre la población de interés. Esta diapositiva reúne las piezas: la teoría de cambio dice qué medir, la identificación con qué comparar y la estimación con cuánta certeza.
+:::
+
+## Este curso trata sobre identificación
+
+::: {.tabla-compacta}
+| Diseño | De dónde sale la comparación |
+|:-----|:---------|
+| **Experimentos aleatorizados** | Un sorteo decide quién recibe la intervención. |
+| **Regresión con controles** | Se comparan unidades parecidas en lo que sí observamos. |
+| **Diferencias en diferencias** | Cambios en el tiempo de un grupo afectado y de otro que no lo fue. |
+| **Variables instrumentales** | Un factor externo que mueve la intervención y nada más. |
+| **Regresión discontinua** | Unidades justo arriba y justo abajo de un umbral. |
+:::
+
+::: {.takeaway}
+En cada diseño haremos lo mismo: plantear la pregunta, defender la comparación y estimar con rigor.
+:::
+
+::: {.notes}
+59 a 60 min · Cada fila es un módulo del Taller 1; los talleres 2 y 3 añaden variantes. Relacionar con las preguntas del inicio: el umbral de puntaje es una regresión discontinua; la liquidez del banco central, diferencias en diferencias.
+:::
+
+## Cierre {.separador .center}
+
+## Qué nos llevamos
+
+1. El curso propone una forma de pensar: **pregunta, comparación, evidencia**.
+2. Pronosticar ($\hat{Y}$) y medir un efecto ($\hat{\beta}$) son tareas distintas.
+3. Causalidad es comparar con un **contrafactual** que nunca se observa.
+4. Diferencia observada = efecto causal + sesgo de selección.
+5. El **mecanismo** y la teoría de cambio dicen por qué esperamos un efecto y qué medir.
+6. **Identificar** es elegir la comparación correcta. **Estimar** es calcularla con precisión.
+
+::: {.notes}
+Cierre · Pedir que cada persona elija la idea que más cambia cómo plantearía la pregunta de su área que pensó al inicio.
+:::
+
+## Antes de seguir: estimación e inferencia
+
+Antes de entrar más a fondo en la inferencia causal y en sus aplicaciones a la evaluación de impacto, repasaremos cómo se estima una cantidad con una muestra y cómo se mide su incertidumbre.
+
+::: {.lista-metodo}
+<div><strong>Estimación</strong>De la muestra a una cifra sobre la población.</div>
+<div><strong>Incertidumbre</strong>Error estándar e intervalos de confianza.</div>
+<div><strong>Contraste</strong>Pruebas de hipótesis y comparación de grupos.</div>
+:::
+
+::: {.takeaway}
+El resto del curso usará esas herramientas para hacer inferencia causal.
+:::
+
+::: {.prompt}
+Siguiente presentación: [De la muestra a la inferencia](../taller-1/sesion-1/).
+:::
+
+::: {.notes}
+Transición al repaso de estadística inferencial. Recordar la última animación: las barras de intervalo se explican ahora con calma.
+:::
+
+## Recursos adicionales
+
+::: {.small}
+**Videos de hoy.** [*Econometrics: The Path from Cause to Effect*](https://youtu.be/WwW8y5dZs80){target="_blank"} y [*What's the Difference Between Econometrics and Statistics?*](https://youtu.be/uVrr_-UUgWk){target="_blank"}, de Marginal Revolution University.
+
+**Dos enfoques.** Breiman (2001), «Statistical Modeling: The Two Cultures», *Statistical Science* · Varian (2014) y Mullainathan y Spiess (2017), *Journal of Economic Perspectives* · Athey (2017), «Beyond Prediction», *Science* · Kleinberg y coautores (2015), «Prediction Policy Problems», *American Economic Review*.
+
+**Credibilidad.** Leamer (1983) y LaLonde (1986), *American Economic Review* · Angrist y Pischke (2010), «The Credibility Revolution in Empirical Economics», *Journal of Economic Perspectives*.
+
+**Causalidad.** Holland (1986), «Statistics and Causal Inference», *JASA* · Rubin (1974), *Journal of Educational Psychology* · Pearl y Mackenzie (2018), *The Book of Why* · Imbens (2020), *Journal of Economic Literature* · Polack y coautores (2020), *New England Journal of Medicine*.
+:::
+
+::: {.small .muted}
+La bibliografía por módulo está en el [temario](../temario.pdf){target="_blank"}. Esta lista se ampliará con más lecturas, videos y podcasts del curso.
+:::
+
+::: {.notes}
+Diapositiva de consulta. Simon (1971), «Designing Organizations for an Information-Rich World», en Greenberger (ed.), Computers, Communications, and the Public Interest. Haavelmo (1943), Econometrica 11(1). Richardson y Troost (2009), Journal of Political Economy 117(6).
+:::
