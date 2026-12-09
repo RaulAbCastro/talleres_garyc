@@ -4,7 +4,7 @@ Sesión de apertura, previa a la sesión 1 del Taller 1. Presenta qué es el cur
 distingue predecir de medir efectos e introduce la inferencia causal. Cierra con
 el puente al repaso de estimación e inferencia.
 
-Son **40 diapositivas** para unos 60 minutos, incluidos los dos videos. No hay
+Son **41 diapositivas** para unos 60 minutos, incluidos los dos videos. No hay
 laboratorios de R, Python o Stata: las cuatro animaciones se ejecutan en el
 navegador sin descargar entornos. Las notas del expositor (`S`) traen los
 tiempos y las preguntas de cada diapositiva.
@@ -22,8 +22,8 @@ un resultado es de identificación o de estimación.
 | 0 a 12 | Apertura, dos videos y pregunta al grupo | 1 a 4 |
 | 12 a 19 | El curso: qué es, preguntas, método, ruta y materiales | 5 a 10 |
 | 19 a 35 | Dos enfoques ante un problema con datos | 11 a 20 |
-| 35 a 60 | Introducción a la inferencia causal | 21 a 36 |
-| Cierre | Ideas principales, puente al repaso y recursos | 37 a 40 |
+| 35 a 60 | Introducción a la inferencia causal y tira cómica de xkcd | 21 a 37 |
+| Cierre | Ideas principales, puente al repaso y recursos | 38 a 41 |
 
 Los videos son de Marginal Revolution University y están en inglés. El primero
 dura unos cuatro minutos y medio según un listado de terceros; la duración del
@@ -124,6 +124,8 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
 - Leamer (1983). «Let's Take the Con Out of Econometrics». *American Economic
   Review* 73(1), 31-43. La cita textual está en la página 37 y se comprobó a
   través de Angrist y Pischke (2010).
+- Munroe. *Correlation*, [xkcd 552](https://xkcd.com/552/). Imagen incluida en
+  `assets/` con atribución, bajo licencia CC BY-NC 2.5 (uso no comercial).
 - Mullainathan y Spiess (2017). «Machine Learning: An Applied Econometric
   Approach». *Journal of Economic Perspectives* 31(2), 87-106.
 - Pearl (2009). *Causality*. 2.ª ed., Cambridge University Press. La expresión

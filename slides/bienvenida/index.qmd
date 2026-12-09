@@ -696,6 +696,26 @@ En cada diseño haremos lo mismo: plantear la pregunta, defender la comparación
 59 a 60 min · Cada fila es un módulo del Taller 1; los talleres 2 y 3 añaden variantes. Relacionar con las preguntas del inicio: el umbral de puntaje es una regresión discontinua; la liquidez del banco central, diferencias en diferencias.
 :::
 
+## Antes de concluir: ¿sirvió la clase?
+
+<figure class="comic"><img src="assets/xkcd-552-correlation.png" alt="Tira cómica de tres viñetas con dos personas conversando. Una dice: antes creía que la correlación implicaba causalidad; luego tomé una clase de estadística y ya no lo creo. La otra responde: parece que la clase ayudó. La primera contesta: bueno, quizá." width="918" height="371"></figure>
+
+::: {.small}
+«Antes creía que la correlación implicaba causalidad. Luego tomé una clase de estadística y ya no lo creo.» «Parece que la clase ayudó.» «Bueno, quizá.»
+:::
+
+::: {.prompt}
+¿Qué contrafactual haría falta para saber si la clase ayudó?
+:::
+
+::: {.tiny .muted}
+*Correlation*, [xkcd 552](https://xkcd.com/552/){target="_blank"}, de Randall Munroe. Licencia [CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/){target="_blank"}.
+:::
+
+::: {.notes}
+Cierre con humor, un minuto. Leer la tira en voz alta y dejar que el grupo responda la pregunta: haría falta saber qué pensaría hoy la misma persona sin haber tomado la clase. El «quizá» es la respuesta correcta: antes y después de la clase pudieron cambiar otras cosas. Texto al pasar el cursor en el original: la correlación no implica causalidad, pero sí alza las cejas de forma sugerente y hace señas furtivas mientras murmura «mira hacia allá».
+:::
+
 ## Cierre {.separador .center}
 
 ## Qué nos llevamos
