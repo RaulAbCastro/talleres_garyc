@@ -1,5 +1,18 @@
 # Slides de los talleres GARyC
 
+La presentación de apertura, **Bienvenida: de los datos a las causas**, está en
+[`bienvenida/index.qmd`](bienvenida/index.qmd). Explica qué es el curso,
+distingue predecir de medir efectos e introduce la inferencia causal con un
+ejemplo simulado sobre una app de banca móvil y la retención de clientes. Son 40
+diapositivas con dos videos, dos preguntas de opción múltiple y cuatro
+animaciones; no tiene laboratorios de R, Python o Stata ni descarga entornos de
+ejecución. Las cifras de las animaciones y las fuentes citadas están en su
+[guía docente](bienvenida/docente/guia.md). Para previsualizarla:
+
+```bash
+bash slides/render.sh preview bienvenida/index.qmd
+```
+
 La primera sesión del Taller 1, **De la muestra a la inferencia**, está en
 [`taller-1/sesion-1/index.qmd`](taller-1/sesion-1/index.qmd). Es una presentación
 Quarto **reveal.js**, en español, para una sesión de aproximadamente una hora.
@@ -97,7 +110,7 @@ python3 -m http.server 8000 --directory slides/_site
 ```
 
 El script reconstruye `slides/_site/`, una carpeta ignorada por Git. Copia el
-menú de `website/`, el PDF del temario, las presentaciones con sus dependencias,
+menú de `website/`, el PDF del temario, la bienvenida y las presentaciones con sus dependencias,
 los CSV de participantes y los scripts R/Python/Stata. Se excluyen `docente/`,
 los generadores y el PDF de referencia. Las notas del expositor integradas en el
 HTML acompañan a cada presentación. Las rutas relativas permiten servir el

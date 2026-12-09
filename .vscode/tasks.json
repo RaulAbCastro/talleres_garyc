@@ -10,6 +10,14 @@
       "problemMatcher": []
     },
     {
+      "label": "Slides: vista previa bienvenida",
+      "type": "process",
+      "command": "bash",
+      "args": ["slides/render.sh", "preview", "bienvenida/index.qmd"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
       "label": "Slides: compilar sesión 1",
       "type": "process",
       "command": "bash",

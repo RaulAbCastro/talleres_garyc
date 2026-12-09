@@ -380,7 +380,7 @@
       text(svg, x(100 * trueEffect), 20, biased ? `Efecto causal: ${pp(trueEffect)}` : `Efecto causal: ${pp(trueEffect)} · hacia aquí converge la comparación`, {"text-anchor": "middle", fill: palette.amber, "font-weight": 650, "font-size": 17});
       if (biased) {
         line(svg, x(100 * target), 30, x(100 * target), axisY, {stroke: palette.muted, "stroke-width": 2, "stroke-dasharray": "6 4"});
-        text(svg, x(100 * target), 20, `Hacia aquí converge la comparación: ${pp(target)}`, {"text-anchor": "middle", fill: palette.muted, "font-weight": 650, "font-size": 17});
+        text(svg, x(100 * target), 20, `La comparación converge a ${pp(target)}`, {"text-anchor": "middle", fill: palette.muted, "font-weight": 650, "font-size": 17});
       }
       samples.forEach((sample, i) => {
         const rowY = 52 + i * 27, latest = i === samples.length - 1;

@@ -2,7 +2,7 @@
 
 El menú está en [index.html](index.html), con estilos en [styles.css](styles.css).
 El enlace «temario» abre el [PDF del temario](../syllabus/Syllabus_v4.pdf).
-Las sesiones 1 y 2 del Taller 1 enlazan a sus diapositivas. Los demás temas
+La bienvenida y las sesiones 1 y 2 del Taller 1 enlazan a sus diapositivas. Los demás temas
 previstos se consultan en las listas desplegables.
 
 ## Vista previa

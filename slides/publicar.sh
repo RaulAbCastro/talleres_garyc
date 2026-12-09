@@ -74,5 +74,18 @@ for session in sesion-1 sesion-2; do
   done
 done
 
+# Bienvenida: sin datos ni código descargable. No se copia docente/.
+welcome_dir="bienvenida"
+for file in index.html interacciones.js animaciones.js animaciones.css; do
+  test -s "$welcome_dir/$file" || { printf 'Falta: %s/%s\n' "$welcome_dir" "$file" >&2; exit 1; }
+done
+mkdir -p "$site_dir/$welcome_dir"
+for file in index.html interacciones.js animaciones.js animaciones.css; do
+  cp "$welcome_dir/$file" "$site_dir/$welcome_dir/$file"
+done
+for directory in index_files assets; do
+  cp -R "$welcome_dir/$directory" "$site_dir/$welcome_dir/$directory"
+done
+
 touch "$site_dir/.nojekyll"
 printf 'Sitio listo en %s\n' "$site_dir"

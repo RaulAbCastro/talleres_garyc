@@ -65,7 +65,7 @@ Los ejemplos bancarios de esta presentación usan cifras simuladas con fines ilu
 
 <div class="video-marco"><iframe data-src="https://www.youtube.com/embed/WwW8y5dZs80" title="Econometrics: The Path from Cause to Effect" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
-<p class="video-pie"><em>Econometrics: The Path from Cause to Effect</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/WwW8y5dZs80" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+<p class="video-pie"><em>Econometrics: The Path from Cause to Effect</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/WwW8y5dZs80" target="_blank" rel="noopener">ábranlo en YouTube</a>.</p>
 
 ::: {.notes}
 1 a 6 min · Reproducir completo. El video está en inglés; los subtítulos se activan en el propio reproductor (icono CC) si están disponibles. Si la red bloquea YouTube, usar el enlace o resumir la idea: la econometría busca separar el efecto de una causa de todo lo demás que cambia al mismo tiempo. Pedir que anoten una frase que les llame la atención.
@@ -75,7 +75,7 @@ Los ejemplos bancarios de esta presentación usan cifras simuladas con fines ilu
 
 <div class="video-marco"><iframe data-src="https://www.youtube.com/embed/uVrr_-UUgWk" title="Josh Angrist: What's the Difference Between Econometrics and Statistics?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
-<p class="video-pie"><em>Josh Angrist: What's the Difference Between Econometrics and Statistics?</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/uVrr_-UUgWk" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+<p class="video-pie"><em>Josh Angrist: What's the Difference Between Econometrics and Statistics?</em>, Marginal Revolution University. En inglés. Si no carga aquí, <a href="https://youtu.be/uVrr_-UUgWk" target="_blank" rel="noopener">ábranlo en YouTube</a>.</p>
 
 ::: {.notes}
 6 a 10 min · Reproducir completo. Idea que retomaremos: la estadística aporta las herramientas para aprender de una muestra; la econometría las pone al servicio de preguntas causales con datos que casi nunca vienen de un experimento. Esa distinción organiza el segundo bloque de hoy.
@@ -360,7 +360,7 @@ Desde los años noventa, la economía empírica dejó de apoyarse sobre todo en 
 <li><span class="anio">1983</span><span>Leamer: <q lang="en">Hardly anyone takes data analysis seriously. Or perhaps more accurately, hardly anyone takes anyone else's data analysis seriously.</q></span></li>
 <li><span class="anio">1986</span><span>LaLonde compara métodos no experimentales con un experimento de capacitación laboral: con frecuencia no reproducen su resultado.</span></li>
 <li><span class="anio">2010</span><span>Angrist y Pischke le dan nombre, <em lang="en">the credibility revolution</em>: mejores diseños devuelven la confianza en los resultados.</span></li>
-<li><span class="anio">2019 · 2021</span><span>Premios Nobel a Banerjee, Duflo y Kremer por su enfoque experimental, y a Card, Angrist e Imbens por el análisis de relaciones causales.</span></li>
+<li><span class="anio">2019 · 2021</span><span>Premios Nobel a Banerjee, Duflo y Kremer por su enfoque experimental; a Card por sus aportes empíricos, y a Angrist e Imbens por sus métodos para analizar relaciones causales.</span></li>
 </ul>
 
 ::: {.notes}
@@ -499,7 +499,7 @@ Esta igualdad es el hilo conductor del curso. Cada método es una manera de enfr
 
 Un efecto estimado dice **cuánto**. La teoría económica propone **por qué**. Para la app hay al menos dos mecanismos:
 
-::: {.two-up .small}
+::: {.two-up .medio}
 ::: {.story-card}
 [Calidad]{.card-titulo}
 
@@ -577,7 +577,7 @@ Entre quienes abren la app $x$ veces al mes, ¿cuál es el saldo **promedio**? E
 
 ## La CEF y la regresión: parecidas, no iguales
 
-::: {.two-up .small}
+::: {.two-up .medio}
 ::: {.story-card}
 [CEF]{.card-titulo}
 

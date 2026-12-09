@@ -92,6 +92,10 @@ h1 {
   border-top: 1px solid var(--line);
 }
 
+.workshop[data-workshop="0"] {
+  --workshop-color: var(--ink);
+}
+
 .workshop[data-workshop="1"] {
   --workshop-color: var(--taller-1);
 }
