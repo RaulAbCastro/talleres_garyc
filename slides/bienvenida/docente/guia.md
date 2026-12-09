@@ -157,9 +157,7 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
 
 La diapositiva «La opinión de un modelo de lenguaje» condensa la respuesta que
 dio Claude Fable 5.2, modelo de Anthropic, al preparar esta sesión el 9 de
-diciembre de 2026. Es una opinión para discutir, no una fuente. Las
-diapositivas no nombran la herramienta institucional de IA: el expositor la
-menciona de palabra.
+diciembre de 2026. Es una opinión para discutir, no una fuente.
 
 ## Pendientes
 

@@ -142,7 +142,7 @@ Todas comparan lo que ocurrió con un escenario que no ocurrió. A ese escenario
 | ¿Un estado de cuenta más claro reduce los intereses que pagan los tarjetahabientes? | Cuánto habrían pagado con el estado de cuenta tradicional. |
 | ¿El apoyo de liquidez de un banco central evita quiebras bancarias? | Cuántos bancos habrían quebrado sin ese apoyo. |
 | ¿Quedar justo arriba de un umbral de puntaje cambia el crédito que recibe una persona? | Qué crédito habría recibido justo debajo del umbral. |
-| ¿Abrir un corresponsal cercano aumenta el uso de servicios financieros? | Cuál habría sido el uso sin el corresponsal. |
+| ¿Abrir una sucursal bancaria cercana aumenta el uso de servicios financieros? | Cuál habría sido el uso sin la sucursal. |
 :::
 
 ::: {.small .muted}
@@ -187,7 +187,7 @@ Tres reglas para todo el curso:
 
 1. **La pregunta y la comparación las ponemos nosotros.**
 2. **Toda cifra se verifica** ejecutando el código.
-3. Solo la **herramienta autorizada** por la institución, y sin datos confidenciales.
+3. **Sin datos confidenciales** en las consultas a un asistente.
 
 ::: {.notes}
 17 a 18 min · La IA generativa es un eje transversal del temario: aparece en todos los módulos, integrada al flujo de trabajo. Los cuatro primeros usos son los del temario; «abogado del diablo» y «simular» son los que más aportan a la inferencia causal. Insistir en la segunda regla: un asistente puede dar cifras verosímiles y equivocadas; lo que cuenta es el resultado de ejecutar el código sobre los datos. Los ejercicios del curso usan datos sintéticos, que se pueden compartir con el asistente.
