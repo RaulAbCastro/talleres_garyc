@@ -439,14 +439,14 @@ La IA acelera el cálculo. La comparación correcta sigue siendo nuestra.
 
 ## ¿La IA nos hace más productivos?
 
-También es una pregunta causal. Ya hay estudios que la responden con los diseños de este curso:
+También es una pregunta causal. Ya hay estudios que la responden con diseños de este curso, como el **experimento aleatorizado**, donde el azar decide quién usa la herramienta:
 
 ::: {.tabla-compacta}
 | Estudio | Diseño | Resultado |
 |:-----|:--------|:--------|
-| **Noy y Zhang (2023)** | Sorteo entre 453 profesionales con tareas de redacción. | Con el asistente, 40% menos tiempo y 18% más calidad. |
+| **Noy y Zhang (2023)** | Experimento aleatorizado con 453 profesionales en tareas de redacción. | Con el asistente, 40% menos tiempo y 18% más calidad. |
 | **Brynjolfsson, Li y Raymond (2025)** | Despliegue escalonado entre unos 5,000 agentes de atención a clientes. | Cerca de 15% más casos resueltos por hora; la mayor ganancia, entre los menos experimentados. |
-| **METR (2025)** | Sorteo de 246 tareas entre 16 programadores expertos. | Con IA tardaron 19% más. Creían haber sido 20% más rápidos. |
+| **METR (2025)** | Experimento aleatorizado con 246 tareas de 16 programadores expertos. | Con IA tardaron 19% más. Creían haber sido 20% más rápidos. |
 :::
 
 ::: {.takeaway}
@@ -458,7 +458,7 @@ Son resultados de tareas, personas y herramientas concretas. No se trasladan sin
 :::
 
 ::: {.notes}
-36 a 38 min · Noy y Zhang (2023), Science 381: experimento con ChatGPT; la calidad la calificaron evaluadores independientes. Brynjolfsson, Li y Raymond (2025), Quarterly Journal of Economics 140(2): no hubo sorteo; el asistente llegó a los agentes en fechas distintas, un diseño de diferencias en diferencias como los del Taller 1. La versión de trabajo reportaba 14% en promedio y 34% para los novatos. METR (2025): cada tarea se sorteó entre permitir o no la IA; antes de empezar los programadores esperaban ser 24% más rápidos. Muestra pequeña y herramientas de principios de 2025; METR prepara nuevos estudios. El punto no es si la IA ayuda o estorba, sino que la respuesta depende del contexto y solo se conoce con un diseño creíble.
+36 a 38 min · Noy y Zhang (2023), Science 381: experimento con ChatGPT; la calidad la calificaron evaluadores independientes. Brynjolfsson, Li y Raymond (2025), Quarterly Journal of Economics 140(2): no fue un experimento aleatorizado; el asistente llegó a los agentes en fechas distintas, un diseño de diferencias en diferencias como los del Taller 1. La versión de trabajo reportaba 14% en promedio y 34% para los novatos. METR (2025): el azar decidió en cada tarea si se permitía o no la IA; antes de empezar los programadores esperaban ser 24% más rápidos. Muestra pequeña y herramientas de principios de 2025; METR prepara nuevos estudios. El punto no es si la IA ayuda o estorba, sino que la respuesta depende del contexto y solo se conoce con un diseño creíble.
 :::
 
 ## La opinión de un modelo de lenguaje
@@ -525,7 +525,7 @@ $$Y_1:\ \text{¿enferma si recibe la vacuna?}\qquad Y_0:\ \text{¿enferma si no 
 
 El efecto para esa persona es $Y_1 - Y_0$. Pero cada persona se vacuna o no se vacuna: **solo vemos uno de los dos**.
 
-El ensayo clínico asignó por sorteo vacuna o placebo a 43,548 voluntarios. Entre los asignados a la vacuna hubo 8 casos de COVID-19; entre los asignados a placebo, 162.
+El ensayo clínico fue un experimento aleatorizado: el azar asignó vacuna o placebo a 43,548 voluntarios. Entre los asignados a la vacuna hubo 8 casos de COVID-19; entre los asignados a placebo, 162.
 
 ::: {.takeaway}
 El grupo con placebo muestra lo que habría pasado, en promedio, a los vacunados sin la vacuna.
@@ -544,7 +544,7 @@ El grupo con placebo muestra lo que habría pasado, en promedio, a los vacunados
 | **Intervención** | Recibir la vacuna | Subir la tasa 25 puntos base | Tener la app rediseñada |
 | **$Y_1$** | Salud con la vacuna | Inflación un año después del alza | Conserva la cuenta con la nueva app |
 | **$Y_0$** | Salud sin la vacuna | Inflación un año después sin el alza | Conserva la cuenta con la app anterior |
-| **Dificultad** | Se resolvió con un sorteo | Una sola economía, una sola historia | Los clientes deciden si la usan |
+| **Dificultad** | Se resolvió con un experimento aleatorizado | Una sola economía, una sola historia | Los clientes deciden si la usan |
 :::
 
 ::: {.equation}
@@ -568,7 +568,7 @@ Miren primero los dos mundos de cada cliente. Después elijan quién recibe la n
 <div class="concept-demo" data-demo="contrafactual"></div>
 
 ::: {.notes}
-47 a 50 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Un sorteo decide»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
+47 a 50 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Experimento aleatorizado»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
 :::
 
 ## De cada cliente al grupo
@@ -698,7 +698,7 @@ Una CEF es **causal** cuando esas diferencias entre grupos coinciden con el efec
 :::
 
 ::: {.notes}
-59 a 60 min · Volver a la primera animación: la recta de uso de la app y saldo aproximaba bien la CEF y aun así no medía el efecto de usar más la app. Con un sorteo, la CEF de retención según tener o no la nueva app sí es causal. El Taller 1 dedica tres sesiones a la CEF y la regresión.
+59 a 60 min · Volver a la primera animación: la recta de uso de la app y saldo aproximaba bien la CEF y aun así no medía el efecto de usar más la app. Con un experimento aleatorizado, la CEF de retención según tener o no la nueva app sí es causal. El Taller 1 dedica tres sesiones a la CEF y la regresión.
 :::
 
 ## Identificar no es estimar
@@ -742,7 +742,7 @@ Aumenten la muestra con cada forma de asignar la app. ¿A qué número se acerca
 <div class="concept-demo" data-demo="identificacion"></div>
 
 ::: {.notes}
-61 a 63 min · Con «Cada cliente decide», animar el aumento de la muestra: el intervalo se estrecha alrededor de +66 pp y deja fuera el efecto causal de +20 pp. Cambiar a «Un sorteo decide»: ahora se estrecha alrededor de +20 pp. Mensaje: la precisión no dice si la comparación es la correcta.
+61 a 63 min · Con «Cada cliente decide», animar el aumento de la muestra: el intervalo se estrecha alrededor de +66 pp y deja fuera el efecto causal de +20 pp. Cambiar a «Experimento aleatorizado»: ahora se estrecha alrededor de +20 pp. Mensaje: la precisión no dice si la comparación es la correcta.
 :::
 
 ## ¿Identificación o estimación? {.checkpoint}
@@ -781,7 +781,7 @@ El mismo razonamiento sirve para un programa social, una regla regulatoria o una
 ::: {.tabla-compacta}
 | Diseño | De dónde sale la comparación |
 |:-----|:---------|
-| **Experimentos aleatorizados** | Un sorteo decide quién recibe la intervención. |
+| **Experimentos aleatorizados** | El azar decide quién recibe la intervención. |
 | **Regresión con controles** | Se comparan unidades parecidas en lo que sí observamos. |
 | **Diferencias en diferencias** | Cambios en el tiempo de un grupo afectado y de otro que no lo fue. |
 | **Variables instrumentales** | Un factor externo que mueve la intervención y nada más. |

@@ -229,8 +229,8 @@
     const id = `demo-mundos-${++instance}`;
     const {svg, metrics} = base(root, {
       caption: "60 clientes simulados. Fijamos de antemano qué haría cada uno con la app anterior y con la nueva; no son datos de un banco.",
-      controls: `<label for="${id}">¿Quién recibe la nueva app? <select id="${id}"><option value="ambos">Ver ambos mundos (imposible)</option><option value="eligen">Cada cliente decide</option><option value="sorteo">Un sorteo decide</option></select></label><button type="button" data-action="next">Asignar de nuevo</button><button type="button" data-action="play">Animar 30 asignaciones</button><button type="button" data-action="reset">Reiniciar</button>`,
-      note: "pp = puntos porcentuales. Cuando los clientes deciden, adoptan más la app quienes se habrían quedado de todos modos. Con el sorteo, los tres tipos se reparten por igual en promedio.",
+      controls: `<label for="${id}">¿Quién recibe la nueva app? <select id="${id}"><option value="ambos">Ver ambos mundos (imposible)</option><option value="eligen">Cada cliente decide</option><option value="sorteo">Experimento aleatorizado</option></select></label><button type="button" data-action="next">Asignar de nuevo</button><button type="button" data-action="play">Animar 30 asignaciones</button><button type="button" data-action="reset">Reiniciar</button>`,
+      note: "pp = puntos porcentuales. Cuando los clientes deciden, adoptan más la app quienes se habrían quedado de todos modos. En el experimento aleatorizado, los tres tipos se reparten por igual en promedio.",
       label: "Sesenta clientes con sus dos resultados potenciales; al asignar la app solo queda visible uno",
       viewHeight: 318
     });
@@ -364,7 +364,7 @@
     const sizes = [100, 300, 1000, 3000, 10000, 30000, 100000], maxRows = 7;
     const {svg, metrics} = base(root, {
       caption: "La misma población simulada de la animación anterior, ahora con muestras de distinto tamaño.",
-      controls: `<label for="${id}">¿Quién recibe la nueva app? <select id="${id}"><option value="eligen">Cada cliente decide</option><option value="sorteo">Un sorteo decide</option></select></label><label>Clientes en la muestra <input type="range" data-param="n" min="0" max="${sizes.length - 1}" step="1" value="0" aria-label="Tamaño de la muestra"><output data-value="n"></output></label><button type="button" data-action="next">Otra muestra</button><button type="button" data-action="play">Animar: aumentar la muestra</button><button type="button" data-action="reset">Reiniciar</button>`,
+      controls: `<label for="${id}">¿Quién recibe la nueva app? <select id="${id}"><option value="eligen">Cada cliente decide</option><option value="sorteo">Experimento aleatorizado</option></select></label><label>Clientes en la muestra <input type="range" data-param="n" min="0" max="${sizes.length - 1}" step="1" value="0" aria-label="Tamaño de la muestra"><output data-value="n"></output></label><button type="button" data-action="next">Otra muestra</button><button type="button" data-action="play">Animar: aumentar la muestra</button><button type="button" data-action="reset">Reiniciar</button>`,
       note: "Cada barra es un intervalo de confianza de 95%: el rango de valores compatibles con esa muestra; lo estudiaremos en el repaso de inferencia. Se estrecha al crecer la muestra, pero su centro depende de cómo se asignó la app.",
       label: "Diferencias de retención estimadas con muestras cada vez mayores, comparadas con el efecto causal",
       viewHeight: 300

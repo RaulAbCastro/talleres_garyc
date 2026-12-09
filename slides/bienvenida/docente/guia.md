@@ -59,7 +59,7 @@ Tres tipos de cliente con resultados potenciales fijos (1 = conserva la cuenta):
 - La probabilidad de adoptar del segundo tipo (0.575) iguala la proporción total
   de adoptantes. Así, el efecto entre quienes adoptan coincide con el efecto
   promedio y la igualdad se puede enseñar sin distinguir todavía entre ambos.
-- Con sorteo (probabilidad 0.5 para todos) la diferencia esperada es +20 pp.
+- Con el experimento aleatorizado (probabilidad 0.5 para todos) la diferencia esperada es +20 pp.
 
 La animación 2 usa 60 clientes fijos (30, 12 y 18 por tipo). Una sola
 asignación varía bastante; el promedio de 30 se acerca a +66 pp o a +20 pp según
@@ -136,8 +136,8 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
 - Mullainathan y Spiess (2017). «Machine Learning: An Applied Econometric
   Approach». *Journal of Economic Perspectives* 31(2), 87-106.
 - Noy y Zhang (2023). «Experimental Evidence on the Productivity Effects of
-  Generative Artificial Intelligence». *Science* 381(6654), 187-192. Sorteo
-  entre 453 profesionales: 40% menos tiempo y 18% más calidad.
+  Generative Artificial Intelligence». *Science* 381(6654), 187-192. Experimento
+  aleatorizado con 453 profesionales: 40% menos tiempo y 18% más calidad.
 - Pearl (2009). *Causality*. 2.ª ed., Cambridge University Press. La expresión
   *curve fitting* procede de su entrevista en *Quanta Magazine* (15 de mayo de
   2018); en la diapositiva se parafrasea.
