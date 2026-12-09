@@ -172,6 +172,27 @@ Cada tema se presenta en tres capas: intuición para todos, formalización opcio
 16 a 17 min · Mostrar que las diapositivas están en línea y que cada quien puede abrirlas en su equipo. Explicar cómo se agendan las sesiones individuales de preguntas y respuestas. Los datos sintéticos permiten discutir sin exponer información de ninguna institución.
 :::
 
+## Cómo usaremos la IA generativa
+
+::: {.lista-metodo}
+<div><strong>Explicar</strong>Un concepto a distintos niveles, con ejemplos del área.</div>
+<div><strong>Programar y depurar</strong>Código en R, Python y Stata, y traducción entre ellos.</div>
+<div><strong>Interpretar</strong>Leer una salida y proponer qué significa cada cifra.</div>
+<div><strong>Documentar</strong>Dejar registro de datos, supuestos y decisiones.</div>
+<div><strong>Hacer de abogado del diablo</strong>Listar explicaciones alternativas a un resultado.</div>
+<div><strong>Simular</strong>Crear datos con un efecto conocido para probar un método.</div>
+:::
+
+Tres reglas para todo el curso:
+
+1. **La pregunta y la comparación las ponemos nosotros.**
+2. **Toda cifra se verifica** ejecutando el código.
+3. Solo la **herramienta autorizada** por la institución, y sin datos confidenciales.
+
+::: {.notes}
+17 a 18 min · La IA generativa es un eje transversal del temario: aparece en todos los módulos, integrada al flujo de trabajo. Los cuatro primeros usos son los del temario; «abogado del diablo» y «simular» son los que más aportan a la inferencia causal. Insistir en la segunda regla: un asistente puede dar cifras verosímiles y equivocadas; lo que cuenta es el resultado de ejecutar el código sobre los datos. Los ejercicios del curso usan datos sintéticos, que se pueden compartir con el asistente.
+:::
+
 ## La ruta: tres talleres, 53 sesiones
 
 ::: {.tabla-compacta}
@@ -198,7 +219,7 @@ El detalle de cada sesión y su bibliografía están en el [temario](../temario.
 :::
 
 ::: {.notes}
-17 a 18 min · No leer la tabla. Mensaje: el Taller 1 es el núcleo; los talleres 2 y 3 profundizan y complementan. Una hora por sesión.
+18 a 19 min · No leer la tabla. Mensaje: el Taller 1 es el núcleo; los talleres 2 y 3 profundizan y complementan. Una hora por sesión.
 :::
 
 ## Materiales sugeridos
@@ -216,7 +237,7 @@ No hace falta leer todo. Para cada sesión indicaremos un capítulo o un video. 
 :::
 
 ::: {.notes}
-18 a 19 min · Recomendar empezar por Mastering 'Metrics o The Effect a quien no tenga formación en econometría. Los podcasts y demás recursos se compartirán en la última diapositiva y en el repositorio.
+19 a 20 min · Recomendar empezar por Mastering 'Metrics o The Effect a quien no tenga formación en econometría. Los podcasts y demás recursos se compartirán en la última diapositiva y en el repositorio.
 :::
 
 ## Dos enfoques ante un problema con datos {.separador .center}
@@ -239,7 +260,7 @@ Si un banco lanza una app de banca móvil claramente mejor, ¿conserva a más cl
 :::
 
 ::: {.notes}
-19 a 21 min · Presentar el ejemplo conductor. Es ilustrativo: no hay un banco ni una app reales detrás. Interesa a un área de competencia porque la respuesta cambia según el motivo: si la app retiene por ser mejor, los bancos compiten en calidad; si retiene porque hace más costoso irse, el efecto sobre la competencia es distinto. Lo retomaremos al hablar de mecanismos.
+20 a 22 min · Presentar el ejemplo conductor. Es ilustrativo: no hay un banco ni una app reales detrás. Interesa a un área de competencia porque la respuesta cambia según el motivo: si la app retiene por ser mejor, los bancos compiten en calidad; si retiene porque hace más costoso irse, el efecto sobre la competencia es distinto. Lo retomaremos al hablar de mecanismos.
 :::
 
 ## Con los mismos datos, dos preguntas distintas
@@ -271,7 +292,7 @@ Un buen pronóstico no responde la segunda pregunta. La siguiente animación mue
 :::
 
 ::: {.notes}
-21 a 23 min · El gorro indica «estimado con datos». Y es el resultado; beta resume cuánto cambia Y cuando cambia una causa. Preguntar: ¿qué equipo del banco haría la primera pregunta y cuál la segunda? Riesgos o cobranza suelen pronosticar; quien diseña un producto o una regla necesita el efecto.
+22 a 24 min · El gorro indica «estimado con datos». Y es el resultado; beta resume cuánto cambia Y cuando cambia una causa. Preguntar: ¿qué equipo del banco haría la primera pregunta y cuál la segunda? Riesgos o cobranza suelen pronosticar; quien diseña un producto o una regla necesita el efecto.
 :::
 
 ## Predecir bien no dice qué pasa al intervenir
@@ -283,7 +304,7 @@ Quien abre más la app mantiene más saldo. ¿Lograr que la abran más aumentar�
 <div class="concept-demo" data-demo="prediccion"></div>
 
 ::: {.notes}
-23 a 26 min · Pedir una predicción antes de cada botón. Paso 1: la recta pronostica bien. Paso 2: al intervenir, los puntos se mueven mucho menos de lo que la recta anticipaba. Paso 3: activar la casilla; la nómina mueve a la vez el uso de la app y el saldo. Efecto fijado: 0.15 mil MXN por sesión; la recta tiene pendiente cercana a 1. La simulación es ilustrativa.
+24 a 27 min · Pedir una predicción antes de cada botón. Paso 1: la recta pronostica bien. Paso 2: al intervenir, los puntos se mueven mucho menos de lo que la recta anticipaba. Paso 3: activar la casilla; la nómina mueve a la vez el uso de la app y el saldo. Efecto fijado: 0.15 mil MXN por sesión; la recta tiene pendiente cercana a 1. La simulación es ilustrativa.
 :::
 
 ## En qué se fija cada enfoque {#contrastes-pregunta}
@@ -303,7 +324,7 @@ Son énfasis, no fronteras: la econometría también pronostica y la ciencia de 
 :::
 
 ::: {.notes}
-26 a 28 min · Leer por filas. «Alta dimensión» significa muchas variables en relación con el número de observaciones. «Caja negra»: un modelo cuya lógica interna no se interpreta, solo se evalúa su acierto.
+27 a 29 min · Leer por filas. «Alta dimensión» significa muchas variables en relación con el número de observaciones. «Caja negra»: un modelo cuya lógica interna no se interpreta, solo se evalúa su acierto.
 :::
 
 ## Qué puede salir mal y cómo se evalúa {#contrastes-evaluacion}
@@ -322,7 +343,7 @@ $R^2$: proporción de la variación de $Y$ que el modelo reproduce. **Error est�
 :::
 
 ::: {.notes}
-28 a 30 min · Fila clave: en predicción existe una «respuesta correcta» observable con la que validar; en causalidad no, porque el contrafactual nunca se ve. Por eso el debate causal trata sobre el diseño y los supuestos. El promedio de Y para cada X se llamará función de esperanza condicional más adelante.
+29 a 31 min · Fila clave: en predicción existe una «respuesta correcta» observable con la que validar; en causalidad no, porque el contrafactual nunca se ve. Por eso el debate causal trata sobre el diseño y los supuestos. El promedio de Y para cada X se llamará función de esperanza condicional más adelante.
 :::
 
 ## A veces se complementan, a veces se oponen
@@ -349,7 +370,7 @@ La pregunta decide la herramienta.
 :::
 
 ::: {.notes}
-30 a 31 min · Kleinberg, Ludwig, Mullainathan y Obermeyer (2015), «Prediction Policy Problems», American Economic Review P&P. Taller 2, módulo 2.7: Double/Debiased Machine Learning y efectos heterogéneos.
+31 a 32 min · Kleinberg, Ludwig, Mullainathan y Obermeyer (2015), «Prediction Policy Problems», American Economic Review P&P. Taller 2, módulo 2.7: Double/Debiased Machine Learning y efectos heterogéneos.
 :::
 
 ## La revolución de la credibilidad
@@ -364,7 +385,7 @@ Desde los años noventa, la economía empírica dejó de apoyarse sobre todo en 
 </ul>
 
 ::: {.notes}
-31 a 33 min · Leamer (1983), «Let's Take the Con Out of Econometrics», American Economic Review 73(1), p. 37. LaLonde (1986), American Economic Review 76(4). Angrist y Pischke (2010), «The Credibility Revolution in Empirical Economics», Journal of Economic Perspectives 24(2). La cita de Leamer se deja en inglés para no alterar sus palabras; traducir en voz alta: casi nadie se toma en serio el análisis de datos de los demás.
+32 a 34 min · Leamer (1983), «Let's Take the Con Out of Econometrics», American Economic Review 73(1), p. 37. LaLonde (1986), American Economic Review 76(4). Angrist y Pischke (2010), «The Credibility Revolution in Empirical Economics», Journal of Economic Perspectives 24(2). La cita de Leamer se deja en inglés para no alterar sus palabras; traducir en voz alta: casi nadie se toma en serio el análisis de datos de los demás.
 :::
 
 ## La era de la sobrecarga de información
@@ -383,7 +404,82 @@ Con más datos crece el riesgo de confundir un patrón con una causa. Los están
 :::
 
 ::: {.notes}
-33 a 34 min · Simon (1971), «Designing Organizations for an Information-Rich World». Breiman (2001), «Statistical Modeling: The Two Cultures», Statistical Science. Varian (2014) y Mullainathan y Spiess (2017), Journal of Economic Perspectives; Athey (2017), Science. Pearl: entrevista en Quanta Magazine (2018) y The Book of Why (Pearl y Mackenzie, 2018).
+34 a 35 min · Simon (1971), «Designing Organizations for an Information-Rich World». Breiman (2001), «Statistical Modeling: The Two Cultures», Statistical Science. Varian (2014) y Mullainathan y Spiess (2017), Journal of Economic Perspectives; Athey (2017), Science. Pearl: entrevista en Quanta Magazine (2018) y The Book of Why (Pearl y Mackenzie, 2018).
+:::
+
+## La era de la IA generativa
+
+Desde 2022, un asistente de IA escribe código, corre regresiones y redacta un informe en segundos. ¿Qué cambia para quien analiza datos?
+
+::: {.two-up .medio}
+::: {.story-card .card-si}
+[Lo que abarata]{.card-titulo}
+
+- Escribir y depurar código.
+- Calcular, tabular y graficar.
+- Redactar y resumir resultados.
+:::
+
+::: {.story-card .card-no}
+[Lo que no resuelve]{.card-titulo}
+
+- Elegir la comparación que responde la pregunta.
+- Saber cómo se generaron los datos: quién recibió qué y por qué.
+- Responder por la conclusión.
+:::
+:::
+
+::: {.takeaway}
+La IA acelera el cálculo. La comparación correcta sigue siendo nuestra.
+:::
+
+::: {.notes}
+35 a 36 min · Tercer cambio, después de la credibilidad y la sobrecarga de información. Producir un análisis verosímil ya cuesta casi nada, así que habrá muchos más; lo escaso pasa a ser el criterio para saber cuáles creer. Preguntar quién ha pedido ya a un asistente que corra una regresión y cómo comprobó el resultado.
+:::
+
+## ¿La IA nos hace más productivos?
+
+También es una pregunta causal. Ya hay estudios que la responden con los diseños de este curso:
+
+::: {.tabla-compacta}
+| Estudio | Diseño | Resultado |
+|:-----|:--------|:--------|
+| **Noy y Zhang (2023)** | Sorteo entre 453 profesionales con tareas de redacción. | Con el asistente, 40% menos tiempo y 18% más calidad. |
+| **Brynjolfsson, Li y Raymond (2025)** | Despliegue escalonado entre unos 5,000 agentes de atención a clientes. | Cerca de 15% más casos resueltos por hora; la mayor ganancia, entre los menos experimentados. |
+| **METR (2025)** | Sorteo de 246 tareas entre 16 programadores expertos. | Con IA tardaron 19% más. Creían haber sido 20% más rápidos. |
+:::
+
+::: {.takeaway}
+La percepción no sustituye al contrafactual: hay que medir.
+:::
+
+::: {.small .muted}
+Son resultados de tareas, personas y herramientas concretas. No se trasladan sin más a otros contextos.
+:::
+
+::: {.notes}
+36 a 38 min · Noy y Zhang (2023), Science 381: experimento con ChatGPT; la calidad la calificaron evaluadores independientes. Brynjolfsson, Li y Raymond (2025), Quarterly Journal of Economics 140(2): no hubo sorteo; el asistente llegó a los agentes en fechas distintas, un diseño de diferencias en diferencias como los del Taller 1. La versión de trabajo reportaba 14% en promedio y 34% para los novatos. METR (2025): cada tarea se sorteó entre permitir o no la IA; antes de empezar los programadores esperaban ser 24% más rápidos. Muestra pequeña y herramientas de principios de 2025; METR prepara nuevos estudios. El punto no es si la IA ayuda o estorba, sino que la respuesta depende del contexto y solo se conoce con un diseño creíble.
+:::
+
+## La opinión de un modelo de lenguaje
+
+Preguntamos a un asistente de IA qué relevancia tiene formarse en inferencia causal en la era de la IA. Su respuesta, condensada:
+
+::: {.opinion}
+1. «Soy una máquina de predicción: me entrenaron para pronosticar la siguiente palabra. Conozco la literatura causal, pero quién recibió la intervención y por qué lo saben ustedes, no yo.»
+2. «Abarato el cálculo, no la elección de la comparación. Lo escaso pasa a ser el criterio.»
+3. «Puedo correr cincuenta especificaciones en un minuto y redactar una historia causal convincente para cualquier correlación. Los estándares de credibilidad importan más.»
+4. «Solo se puede supervisar lo que se entiende. A veces me equivoco con mucha seguridad, y la responsabilidad es de quien firma.»
+
+[Claude Fable 5.2, modelo de lenguaje de Anthropic. Respuesta al equipo de los talleres, 9 de diciembre de 2026.]{.opinion-fuente}
+:::
+
+::: {.prompt}
+¿Están de acuerdo? Si un asistente concluye que la app aumenta la retención, ¿qué le preguntarían antes de creerle?
+:::
+
+::: {.notes}
+38 a 40 min · Es la opinión de un modelo, no una fuente de autoridad: someterla a la misma crítica que cualquier otra. El propio modelo añadió una cautela: los modelos mejoran y su opinión puede envejecer, pero la comparación correcta depende de hechos del mundo que no están en la base de datos. Respuestas esperadas a la pregunta: quién usa la app y por qué, con quién se compara, qué habría pasado sin la app, cómo se puede verificar el cálculo. Enlaza con la pregunta siguiente.
 :::
 
 ## ¿Predicción o causalidad? {.checkpoint}
@@ -398,7 +494,7 @@ Un equipo del banco plantea tres preguntas. ¿Cuál **no** se puede responder so
 </div>
 
 ::: {.notes}
-34 a 35 min · Votación a mano alzada antes de pulsar. Si alguien propone usar el modelo de riesgo para la tercera pregunta, volver a la animación: el modelo describe a quienes hoy usan poco la app, no lo que pasaría al cambiarla.
+40 a 41 min · Votación a mano alzada antes de pulsar. Si alguien propone usar el modelo de riesgo para la tercera pregunta, volver a la animación: el modelo describe a quienes hoy usan poco la app, no lo que pasaría al cambiarla.
 :::
 
 ## Introducción a la inferencia causal {.separador .center}
@@ -416,7 +512,7 @@ Causalidad es comparar lo que pasó con lo que habría pasado.
 :::
 
 ::: {.notes}
-35 a 37 min · «Todo lo demás igual» es el ceteris paribus de los videos. Holland (1986), «Statistics and Causal Inference»: no hay causalidad sin manipulación, es decir, sin una intervención bien definida. Pedir un ejemplo de «causa» mal definida, como «ser joven», y cómo convertirla en intervención.
+41 a 43 min · «Todo lo demás igual» es el ceteris paribus de los videos. Holland (1986), «Statistics and Causal Inference»: no hay causalidad sin manipulación, es decir, sin una intervención bien definida. Pedir un ejemplo de «causa» mal definida, como «ser joven», y cómo convertirla en intervención.
 :::
 
 ## Un ejemplo médico: la vacuna contra COVID-19
@@ -436,7 +532,7 @@ El grupo con placebo muestra lo que habría pasado, en promedio, a los vacunados
 :::
 
 ::: {.notes}
-37 a 39 min · Polack y coautores (2020), New England Journal of Medicine 383:2603-2615, vacuna BNT162b2. Los 8 y 162 casos son los detectados al menos siete días después de la segunda dosis; eficacia de 95%. El subíndice 1 significa «con la intervención» y 0 «sin ella». Nadie puede observar Y1 y Y0 de la misma persona: es el problema fundamental de la inferencia causal (Holland, 1986).
+43 a 45 min · Polack y coautores (2020), New England Journal of Medicine 383:2603-2615, vacuna BNT162b2. Los 8 y 162 casos son los detectados al menos siete días después de la segunda dosis; eficacia de 95%. El subíndice 1 significa «con la intervención» y 0 «sin ella». Nadie puede observar Y1 y Y0 de la misma persona: es el problema fundamental de la inferencia causal (Holland, 1986).
 :::
 
 ## El mismo lenguaje en economía y banca central
@@ -460,7 +556,7 @@ $i$ es la unidad. $D_i=1$ si recibe la intervención y $0$ si no. El dato observ
 :::
 
 ::: {.notes}
-39 a 41 min · La columna de política monetaria muestra por qué en macroeconomía el contrafactual es todavía más difícil: no hay un grupo de economías idénticas sin el alza. La fórmula solo dice «vemos Y1 si hubo intervención y Y0 si no». La sesión de resultados potenciales la desarrolla con calma.
+45 a 47 min · La columna de política monetaria muestra por qué en macroeconomía el contrafactual es todavía más difícil: no hay un grupo de economías idénticas sin el alza. La fórmula solo dice «vemos Y1 si hubo intervención y Y0 si no». La sesión de resultados potenciales la desarrolla con calma.
 :::
 
 ## Solo vemos uno de los dos mundos
@@ -472,7 +568,7 @@ Miren primero los dos mundos de cada cliente. Después elijan quién recibe la n
 <div class="concept-demo" data-demo="contrafactual"></div>
 
 ::: {.notes}
-41 a 44 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Un sorteo decide»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
+47 a 50 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Un sorteo decide»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
 :::
 
 ## De cada cliente al grupo
@@ -492,7 +588,7 @@ Esta igualdad es el hilo conductor del curso. Cada método es una manera de enfr
 :::
 
 ::: {.notes}
-44 a 46 min · Valores esperados en la población simulada: 89.6% de retención entre quienes adoptan y 23.5% entre quienes no; de quienes adoptan, 69.6% se habría quedado de todos modos. pp = puntos porcentuales. En rigor el «efecto causal» de la igualdad es el efecto promedio entre quienes recibieron la app; en esta simulación coincide con el efecto promedio de todos. La distinción se trabaja en la sesión de resultados potenciales.
+50 a 52 min · Valores esperados en la población simulada: 89.6% de retención entre quienes adoptan y 23.5% entre quienes no; de quienes adoptan, 69.6% se habría quedado de todos modos. pp = puntos porcentuales. En rigor el «efecto causal» de la igualdad es el efecto promedio entre quienes recibieron la app; en esta simulación coincide con el efecto promedio de todos. La distinción se trabaja en la sesión de resultados potenciales.
 :::
 
 ## La economía explica el porqué: el mecanismo
@@ -522,7 +618,7 @@ Sin mecanismo, un número no se puede interpretar ni trasladar a otro banco o a 
 :::
 
 ::: {.notes}
-46 a 48 min · Para un área de competencia la diferencia importa: el mismo aumento de retención puede reflejar competencia en calidad o mayores barreras a la movilidad de clientes. La teoría económica sugiere qué resultados adicionales medir para distinguirlos. Preguntar por un tercer mecanismo, por ejemplo notificaciones que recuerdan al cliente su cuenta.
+52 a 54 min · Para un área de competencia la diferencia importa: el mismo aumento de retención puede reflejar competencia en calidad o mayores barreras a la movilidad de clientes. La teoría económica sugiere qué resultados adicionales medir para distinguirlos. Preguntar por un tercer mecanismo, por ejemplo notificaciones que recuerdan al cliente su cuenta.
 :::
 
 ## En programas y políticas públicas: la teoría de cambio
@@ -542,7 +638,7 @@ La teoría de cambio indica **qué medir** en cada eslabón. La inferencia causa
 :::
 
 ::: {.notes}
-48 a 50 min · El estado de cuenta estandarizado es el caso de experimentos del Taller 1. Si el impacto es nulo, la cadena ayuda a localizar dónde se rompió: cumplimiento, atención, comprensión o restricciones de liquidez. Pedir al grupo el eslabón más frágil.
+54 a 56 min · El estado de cuenta estandarizado es el caso de experimentos del Taller 1. Si el impacto es nulo, la cadena ayuda a localizar dónde se rompió: cumplimiento, atención, comprensión o restricciones de liquidez. Pedir al grupo el eslabón más frágil.
 :::
 
 ## Otros lenguajes para hablar de causalidad
@@ -560,7 +656,7 @@ Son lenguajes complementarios para la misma pregunta. Imbens (2020) compara los 
 :::
 
 ::: {.notes}
-50 a 51 min · No profundizar. El curso usa resultados potenciales como lenguaje principal y dedica una sesión a los grafos causales. Imbens (2020), Journal of Economic Literature 58(4).
+56 a 57 min · No profundizar. El curso usa resultados potenciales como lenguaje principal y dedica una sesión a los grafos causales. Imbens (2020), Journal of Economic Literature 58(4).
 :::
 
 ## La función de esperanza condicional
@@ -572,7 +668,7 @@ Entre quienes abren la app $x$ veces al mes, ¿cuál es el saldo **promedio**? E
 <div class="concept-demo" data-demo="cef"></div>
 
 ::: {.notes}
-51 a 53 min · Avanzar paso por paso y pedir que anticipen la forma de la curva. CEF por sus siglas en inglés, conditional expectation function. Es el «promedio de Y para cada valor de X» de la tabla de contrastes. La recta se calcula con mínimos cuadrados, que se repasa en la siguiente presentación.
+57 a 59 min · Avanzar paso por paso y pedir que anticipen la forma de la curva. CEF por sus siglas en inglés, conditional expectation function. Es el «promedio de Y para cada valor de X» de la tabla de contrastes. La recta se calcula con mínimos cuadrados, que se repasa en la siguiente presentación.
 :::
 
 ## La CEF y la regresión: parecidas, no iguales
@@ -602,7 +698,7 @@ Una CEF es **causal** cuando esas diferencias entre grupos coinciden con el efec
 :::
 
 ::: {.notes}
-53 a 54 min · Volver a la primera animación: la recta de uso de la app y saldo aproximaba bien la CEF y aun así no medía el efecto de usar más la app. Con un sorteo, la CEF de retención según tener o no la nueva app sí es causal. El Taller 1 dedica tres sesiones a la CEF y la regresión.
+59 a 60 min · Volver a la primera animación: la recta de uso de la app y saldo aproximaba bien la CEF y aun así no medía el efecto de usar más la app. Con un sorteo, la CEF de retención según tener o no la nueva app sí es causal. El Taller 1 dedica tres sesiones a la CEF y la regresión.
 :::
 
 ## Identificar no es estimar
@@ -629,8 +725,12 @@ Depende del **tamaño de la muestra** y del método de cálculo.
 Primero preguntamos si la comparación es la correcta. Después, qué tan precisa es.
 :::
 
+::: {.small .muted}
+La IA generativa acelera la estimación. La identificación depende de lo que sabemos sobre cómo se generaron los datos.
+:::
+
 ::: {.notes}
-54 a 55 min · La identificación es un argumento, no un cálculo: supone datos ilimitados y pregunta si aun así sabríamos el efecto. La estimación y la inferencia estadística tratan la incertidumbre de trabajar con una muestra. Son problemas distintos y se resuelven con herramientas distintas.
+60 a 61 min · La identificación es un argumento, no un cálculo: supone datos ilimitados y pregunta si aun así sabríamos el efecto. La estimación y la inferencia estadística tratan la incertidumbre de trabajar con una muestra. Son problemas distintos y se resuelven con herramientas distintas.
 :::
 
 ## Más datos no arreglan la identificación
@@ -642,7 +742,7 @@ Aumenten la muestra con cada forma de asignar la app. ¿A qué número se acerca
 <div class="concept-demo" data-demo="identificacion"></div>
 
 ::: {.notes}
-55 a 57 min · Con «Cada cliente decide», animar el aumento de la muestra: el intervalo se estrecha alrededor de +66 pp y deja fuera el efecto causal de +20 pp. Cambiar a «Un sorteo decide»: ahora se estrecha alrededor de +20 pp. Mensaje: la precisión no dice si la comparación es la correcta.
+61 a 63 min · Con «Cada cliente decide», animar el aumento de la muestra: el intervalo se estrecha alrededor de +66 pp y deja fuera el efecto causal de +20 pp. Cambiar a «Un sorteo decide»: ahora se estrecha alrededor de +20 pp. Mensaje: la precisión no dice si la comparación es la correcta.
 :::
 
 ## ¿Identificación o estimación? {.checkpoint}
@@ -657,7 +757,7 @@ Un estudio compara a 2 millones de clientes que eligieron usar la nueva app con 
 </div>
 
 ::: {.notes}
-57 a 58 min · Si eligen la primera opción, volver a la animación con n = 100,000. Pregunta de seguimiento: ¿qué información sobre cómo se distribuyó la app haría creíble la comparación?
+63 a 64 min · Si eligen la primera opción, volver a la animación con n = 100,000. Pregunta de seguimiento: ¿qué información sobre cómo se distribuyó la app haría creíble la comparación?
 :::
 
 ## De la CEF causal a la evaluación de impacto
@@ -673,7 +773,7 @@ El mismo razonamiento sirve para un programa social, una regla regulatoria o una
 :::
 
 ::: {.notes}
-58 a 59 min · E[·] es un promedio sobre la población de interés. Esta diapositiva reúne las piezas: la teoría de cambio dice qué medir, la identificación con qué comparar y la estimación con cuánta certeza.
+64 a 65 min · E[·] es un promedio sobre la población de interés. Esta diapositiva reúne las piezas: la teoría de cambio dice qué medir, la identificación con qué comparar y la estimación con cuánta certeza.
 :::
 
 ## Este curso trata sobre identificación
@@ -693,7 +793,7 @@ En cada diseño haremos lo mismo: plantear la pregunta, defender la comparación
 :::
 
 ::: {.notes}
-59 a 60 min · Cada fila es un módulo del Taller 1; los talleres 2 y 3 añaden variantes. Relacionar con las preguntas del inicio: el umbral de puntaje es una regresión discontinua; la liquidez del banco central, diferencias en diferencias.
+65 a 66 min · Cada fila es un módulo del Taller 1; los talleres 2 y 3 añaden variantes. Relacionar con las preguntas del inicio: el umbral de puntaje es una regresión discontinua; la liquidez del banco central, diferencias en diferencias.
 :::
 
 ## Antes de concluir: ¿sirvió la clase?
@@ -726,6 +826,7 @@ Cierre con humor, un minuto. Leer la tira en voz alta y dejar que el grupo respo
 4. Diferencia observada = efecto causal + sesgo de selección.
 5. El **mecanismo** y la teoría de cambio dicen por qué esperamos un efecto y qué medir.
 6. **Identificar** es elegir la comparación correcta. **Estimar** es calcularla con precisión.
+7. La **IA generativa** abarata el cálculo. Elegir la comparación y responder por la conclusión sigue siendo tarea nuestra.
 
 ::: {.notes}
 Cierre · Pedir que cada persona elija la idea que más cambia cómo plantearía la pregunta de su área que pensó al inicio.
@@ -761,6 +862,8 @@ Transición al repaso de estadística inferencial. Recordar la última animació
 **Dos enfoques.** Breiman (2001), «Statistical Modeling: The Two Cultures», *Statistical Science* · Varian (2014) y Mullainathan y Spiess (2017), *Journal of Economic Perspectives* · Athey (2017), «Beyond Prediction», *Science* · Kleinberg y coautores (2015), «Prediction Policy Problems», *American Economic Review*.
 
 **Credibilidad.** Leamer (1983) y LaLonde (1986), *American Economic Review* · Angrist y Pischke (2010), «The Credibility Revolution in Empirical Economics», *Journal of Economic Perspectives*.
+
+**IA generativa.** Noy y Zhang (2023), *Science* · Brynjolfsson, Li y Raymond (2025), «Generative AI at Work», *Quarterly Journal of Economics* · METR (2025), [estudio con programadores expertos](https://arxiv.org/abs/2507.09089){target="_blank"}.
 
 **Causalidad.** Holland (1986), «Statistics and Causal Inference», *JASA* · Rubin (1974), *Journal of Educational Psychology* · Pearl y Mackenzie (2018), *The Book of Why* · Imbens (2020), *Journal of Economic Literature* · Polack y coautores (2020), *New England Journal of Medicine*.
 :::

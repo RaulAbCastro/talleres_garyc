@@ -4,7 +4,7 @@ Sesión de apertura, previa a la sesión 1 del Taller 1. Presenta qué es el cur
 distingue predecir de medir efectos e introduce la inferencia causal. Cierra con
 el puente al repaso de estimación e inferencia.
 
-Son **41 diapositivas** para unos 60 minutos, incluidos los dos videos. No hay
+Son **45 diapositivas** para unos 66 minutos, incluidos los dos videos. No hay
 laboratorios de R, Python o Stata: las cuatro animaciones se ejecutan en el
 navegador sin descargar entornos. Las notas del expositor (`S`) traen los
 tiempos y las preguntas de cada diapositiva.
@@ -20,10 +20,10 @@ un resultado es de identificación o de estimación.
 | Minutos | Bloque | Diapositivas |
 |---|---|---|
 | 0 a 12 | Apertura, dos videos y pregunta al grupo | 1 a 4 |
-| 12 a 19 | El curso: qué es, preguntas, método, ruta y materiales | 5 a 10 |
-| 19 a 35 | Dos enfoques ante un problema con datos | 11 a 20 |
-| 35 a 60 | Introducción a la inferencia causal y tira cómica de xkcd | 21 a 37 |
-| Cierre | Ideas principales, puente al repaso y recursos | 38 a 41 |
+| 12 a 20 | El curso: qué es, preguntas, método, uso de la IA generativa, ruta y materiales | 5 a 11 |
+| 20 a 41 | Dos enfoques ante un problema con datos y la era de la IA generativa | 12 a 24 |
+| 41 a 66 | Introducción a la inferencia causal y tira cómica de xkcd | 25 a 41 |
+| Cierre | Ideas principales, puente al repaso y recursos | 42 a 45 |
 
 Los videos son de Marginal Revolution University y están en inglés. El primero
 dura unos cuatro minutos y medio según un listado de terceros; la duración del
@@ -117,6 +117,13 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
   Statistical Association* 81(396), 945-960.
 - Imbens (2020). «Potential Outcome and Directed Acyclic Graph Approaches to
   Causality». *Journal of Economic Literature* 58(4), 1129-1179.
+- Becker, Rush, Barnes y Rein (2025). «Measuring the Impact of Early-2025 AI on
+  Experienced Open-Source Developer Productivity». METR, arXiv:2507.09089.
+  Ensayo aleatorizado: 16 programadores y 246 tareas; con IA tardaron 19% más,
+  esperaban ser 24% más rápidos y al terminar creían haberlo sido 20%.
+- Brynjolfsson, Li y Raymond (2025). «Generative AI at Work». *Quarterly
+  Journal of Economics* 140(2), 889-942. Despliegue escalonado entre unos 5,000
+  agentes de atención a clientes; cerca de 15% más casos resueltos por hora.
 - Kleinberg, Ludwig, Mullainathan y Obermeyer (2015). «Prediction Policy
   Problems». *American Economic Review* 105(5), 491-495.
 - LaLonde (1986). «Evaluating the Econometric Evaluations of Training Programs
@@ -128,6 +135,9 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
   `assets/` con atribución, bajo licencia CC BY-NC 2.5 (uso no comercial).
 - Mullainathan y Spiess (2017). «Machine Learning: An Applied Econometric
   Approach». *Journal of Economic Perspectives* 31(2), 87-106.
+- Noy y Zhang (2023). «Experimental Evidence on the Productivity Effects of
+  Generative Artificial Intelligence». *Science* 381(6654), 187-192. Sorteo
+  entre 453 profesionales: 40% menos tiempo y 18% más calidad.
 - Pearl (2009). *Causality*. 2.ª ed., Cambridge University Press. La expresión
   *curve fitting* procede de su entrevista en *Quanta Magazine* (15 de mayo de
   2018); en la diapositiva se parafrasea.
@@ -144,6 +154,12 @@ Los datos de las citas se comprobaron el 9 de diciembre de 2026.
   Greenberger (ed.), *Computers, Communications, and the Public Interest*.
 - Varian (2014). «Big Data: New Tricks for Econometrics». *Journal of Economic
   Perspectives* 28(2), 3-28.
+
+La diapositiva «La opinión de un modelo de lenguaje» condensa la respuesta que
+dio Claude Fable 5.2, modelo de Anthropic, al preparar esta sesión el 9 de
+diciembre de 2026. Es una opinión para discutir, no una fuente. Las
+diapositivas no nombran la herramienta institucional de IA: el expositor la
+menciona de palabra.
 
 ## Pendientes
 

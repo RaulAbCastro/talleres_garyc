@@ -3,7 +3,7 @@
 La presentación de apertura, **Bienvenida: de los datos a las causas**, está en
 [`bienvenida/index.qmd`](bienvenida/index.qmd). Explica qué es el curso,
 distingue predecir de medir efectos e introduce la inferencia causal con un
-ejemplo simulado sobre una app de banca móvil y la retención de clientes. Son 41
+ejemplo simulado sobre una app de banca móvil y la retención de clientes. Son 45
 diapositivas con dos videos, dos preguntas de opción múltiple y cuatro
 animaciones; no tiene laboratorios de R, Python o Stata ni descarga entornos de
 ejecución. Las cifras de las animaciones y las fuentes citadas están en su
