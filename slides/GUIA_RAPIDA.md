@@ -74,16 +74,14 @@ Ejecuta en la terminal:
 # Verifica que el servidor está corriendo
 ps aux | grep "http.server"
 
-# Si no está corriendo, inicia uno nuevo
-cd /workspaces/talleres_garyc/slides
-python3 -m http.server 8000
+# Si no está corriendo, inicia uno nuevo desde la raíz del repositorio
+bash slides/start-server.sh
 ```
 
 ### ❓ **Quiero cambiar el puerto**
 ```bash
-# En lugar de 8000, usa otro puerto (ej: 3000)
-cd /workspaces/talleres_garyc/slides
-python3 -m http.server 3000
+# Desde la raíz del repositorio, elige otro puerto (ej: 3000)
+bash slides/start-server.sh 3000
 ```
 
 ---
@@ -92,7 +90,7 @@ python3 -m http.server 3000
 
 ```
 /workspaces/talleres_garyc/slides/
-├── index.html                    # Página principal (menú de sesiones)
+├── index.html                    # Redirección al menú en _site/
 ├── start-server.sh              # Script para iniciar servidor
 └── taller-1/
     ├── sesion-1/

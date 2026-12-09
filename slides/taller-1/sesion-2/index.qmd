@@ -4,7 +4,7 @@ subtitle: "Taller 1 · Sesión 2 · Datos bancarios cotidianos"
 author: "Talleres GARyC"
 engine: markdown
 format:
-  revealjs:
+  live-revealjs:
     theme: [default, tema.scss]
     css: animaciones.css
     width: 1280
@@ -35,7 +35,6 @@ format:
         <script src="animaciones.js"></script>
 resources:
   - datos/muestra.csv
-  - datos/poblacion_potencial.csv
   - codigo/sesion-2.R
   - codigo/sesion-2.py
   - codigo/sesion-2.do
@@ -44,7 +43,7 @@ resources:
   - animaciones.css
   - assets/live-bootstrap.js
 webr:
-  resources: [datos/muestra.csv, datos/poblacion_potencial.csv]
+  resources: [datos/muestra.csv]
   cell-options:
     autorun: false
     max-lines: 6
@@ -53,7 +52,7 @@ webr:
     timelimit: 30
 pyodide:
   packages: [numpy, pandas, scipy, matplotlib]
-  resources: [datos/muestra.csv, datos/poblacion_potencial.csv]
+  resources: [datos/muestra.csv]
   cell-options:
     autorun: false
     max-lines: 6
@@ -322,6 +321,73 @@ Comparamos dos grupos: quiénes pidieron el ECE contra quiénes no. ¿Mide esta 
 
 ::: {.notes}
 26–28 min. No. La diferencia observada de -212.5 pesos NO es el efecto. Es una mezcla de dos cosas: quién ganó (ATT = -12.5) y quiénes eran grupos ya distintos de entrada (-200). La "tabla de Dios" reveló ambas fuentes.
+:::
+
+## Laboratorio · Comparar intereses por grupo {.lab}
+
+::: {.prompt}
+Con la muestra de 100 clientes, estima la diferencia de intereses entre quienes pidieron el ECE y quienes no. ¿Qué muestran las distribuciones?
+:::
+
+::: {.panel-tabset group="lenguaje"}
+### R
+
+```{webr}
+#| exercise: intereses-r
+datos <- read.csv("datos/muestra.csv")
+con <- datos$intereses[datos$recibio_ece == 1]
+sin <- datos$intereses[datos$recibio_ece == 0]
+prueba <- t.test(con, sin, var.equal = FALSE)
+
+cat(sprintf("Con ECE (n = %d): %.2f pesos\n", length(con), mean(con)))
+cat(sprintf("Sin ECE (n = %d): %.2f pesos\n", length(sin), mean(sin)))
+cat(sprintf("Diferencia observada: %.2f pesos\n", mean(con) - mean(sin)))
+cat(sprintf("Welch: t = %.4f; p = %.3g\n", prueba$statistic, prueba$p.value))
+cat(sprintf("IC 95%%: [%.2f, %.2f] pesos\n", prueba$conf.int[1], prueba$conf.int[2]))
+
+par(mar = c(4, 4, 1, 1))
+boxplot(list("Sin ECE" = sin, "Con ECE" = con),
+        ylab = "Intereses (pesos)", col = c("#1B2A4A", "#007279"))
+```
+
+### Python
+
+```{pyodide}
+#| exercise: intereses-py
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy import stats
+
+datos = pd.read_csv("datos/muestra.csv")
+con = datos.loc[datos.recibio_ece == 1, "intereses"]
+sin = datos.loc[datos.recibio_ece == 0, "intereses"]
+prueba = stats.ttest_ind(con, sin, equal_var=False)
+ic = prueba.confidence_interval(confidence_level=0.95)
+
+print(f"Con ECE (n = {len(con)}): {con.mean():.2f} pesos")
+print(f"Sin ECE (n = {len(sin)}): {sin.mean():.2f} pesos")
+print(f"Diferencia observada: {con.mean() - sin.mean():.2f} pesos")
+print(f"Welch: t = {prueba.statistic:.4f}; p = {prueba.pvalue:.3g}")
+print(f"IC 95%: [{ic.low:.2f}, {ic.high:.2f}] pesos")
+
+fig, ax = plt.subplots(figsize=(9, 3.2))
+cajas = ax.boxplot([sin, con], patch_artist=True)
+for caja, color in zip(cajas["boxes"], ["#1B2A4A", "#007279"]):
+    caja.set_facecolor(color)
+    caja.set_alpha(0.7)
+ax.set_xticks([1, 2], labels=["Sin ECE", "Con ECE"])
+ax.set_ylabel("Intereses (pesos)")
+fig.tight_layout()
+plt.show()
+```
+:::
+
+::: {.small}
+Pulsa **Run Code**. El contraste de Welch cuantifica la incertidumbre de la diferencia observada entre grupos.
+:::
+
+::: {.notes}
+La muestra de 100 clientes es distinta de la tabla ilustrativa de ocho personas. La diferencia observada es −63.81 pesos. Preguntar qué supuestos harían falta para atribuir esta diferencia al ECE.
 :::
 
 ## Descomposición: lo que se ve es un mix

@@ -6,6 +6,7 @@ on:
     paths:
       - "slides/**"
       - "website/**"
+      - "syllabus/Syllabus_v4.pdf"
       - ".github/workflows/slides-pages.yml"
   workflow_dispatch:
 

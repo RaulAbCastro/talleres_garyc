@@ -18,7 +18,7 @@ El temario define el alcance: hipótesis, comparación de medias y proporciones,
 correlación y regresión lineal simple. La referencia externa guía la pedagogía;
 se conserva cada tema en una progresión de lo simple a lo complejo.
 
-Las **48 diapositivas** parten de una pregunta sobre la diferencia de saldo
+Las **56 diapositivas** parten de una pregunta sobre la diferencia de saldo
 entre clientes con y sin nómina. Esta pregunta da pie a explicar el muestreo,
 el error estándar, los intervalos y las pruebas de una y dos colas. Después de
 comparar dos medias con Welch, el grupo compara tres medias por tramo de pagos
@@ -63,8 +63,8 @@ bash slides/render.sh
 ```
 
 Se genera `slides/taller-1/sesion-1/index.html` con su carpeta de dependencias.
-El HTML generado y sus dependencias no se versionan. `slides/index.html` es una
-entrada escrita a mano que sí se versiona y permite abrir las slides desde la raíz.
+El HTML generado y sus dependencias no se versionan. `slides/index.html`
+redirige al menú que `publicar.sh` genera en `slides/_site/`.
 La presentación no es un HTML autocontenido:
 conserva las carpetas acompañantes, los CSV, `codigo/`, `assets/` e
 `interacciones.js`, además de `animaciones.js` y `animaciones.css`. Para abrirlo
@@ -97,11 +97,11 @@ python3 -m http.server 8000 --directory slides/_site
 ```
 
 El script reconstruye `slides/_site/`, una carpeta ignorada por Git. Copia el
-menú de `website/`, la presentación y sus dependencias, los dos CSV de participantes y
-los scripts R/Python/Stata. No publica `docente/`, los generadores, el PDF externo
-ni documentos de Overleaf. Las notas del expositor integradas en el HTML sí
-acompañan a la presentación. Las rutas relativas permiten alojarla dentro de
-`/talleres_garyc/`.
+menú de `website/`, el PDF del temario, las presentaciones con sus dependencias,
+los CSV de participantes y los scripts R/Python/Stata. Se excluyen `docente/`,
+los generadores y el PDF de referencia. Las notas del expositor integradas en el
+HTML acompañan a cada presentación. Las rutas relativas permiten servir el
+sitio dentro de `/talleres_garyc/`.
 
 En la dirección raíz aparece el menú. También puede usarse el
 [enlace directo a la sesión](https://raulabcastro.github.io/talleres_garyc/taller-1/sesion-1/).
