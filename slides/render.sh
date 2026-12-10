@@ -9,6 +9,9 @@ esac
 # La caché queda en un directorio escribible también en entornos restringidos.
 export XDG_CACHE_HOME="${TMPDIR:-/tmp}/talleres-quarto-cache"
 
+# La vista individual de Quarto también sirve el catálogo enlazado desde el pie.
+python3 ../website/recursos/generar.py
+
 # Renderizar la bienvenida y todas las sesiones
 for document in bienvenida/index.qmd taller-1/sesion-1/index.qmd taller-1/sesion-2/index.qmd; do
   if [[ "$action" == "render" ]]; then

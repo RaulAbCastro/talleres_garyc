@@ -83,6 +83,29 @@ h1 {
   text-underline-offset: 0.18em;
 }
 
+.enlace-temario {
+  --icono: url("./taller-1/sesion-1/assets/bootstrap-icons/book.svg");
+}
+
+.enlace-recursos {
+  --icono: url("./taller-1/sesion-1/assets/bootstrap-icons/table.svg");
+}
+
+.enlace-temario, .enlace-recursos {
+  white-space: nowrap;
+}
+
+.enlace-temario::before, .enlace-recursos::before {
+  content: "";
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-inline-end: 0.3em;
+  vertical-align: -0.12em;
+  background-color: currentColor;
+  mask: var(--icono) center / contain no-repeat;
+}
+
 .workshop {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.35fr);

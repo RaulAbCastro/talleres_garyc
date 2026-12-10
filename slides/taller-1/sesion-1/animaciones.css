@@ -17,7 +17,7 @@
   cursor: pointer;
   pointer-events: auto;
 }
-.reveal .footer .abrir-temario { margin: -6px 2px -6px 0; }
+.reveal .footer a.accion-pie { margin: -6px 2px -6px 0; }
 .accion-pie::before {
   content: "";
   width: 18px;
@@ -27,6 +27,9 @@
 }
 .abrir-temario::before {
   mask-image: url("assets/bootstrap-icons/book.svg");
+}
+.abrir-recursos::before {
+  mask-image: url("assets/bootstrap-icons/table.svg");
 }
 .copiar-contexto.copiado::before {
   mask-image: url("assets/bootstrap-icons/check-circle.svg");
@@ -49,7 +52,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.abrir-temario span { left: 0; right: auto; }
+a.accion-pie span { left: 0; right: auto; }
 .accion-pie:is(:hover, :focus-visible, .copiado) span { opacity: 1; }
 @media print {
   .reveal .footer .accion-pie { display: none; }

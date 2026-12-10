@@ -6,4 +6,5 @@
 
 /.quarto/
 /_site/
+/recursos/
 **/*.quarto_ipynb

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recursos por sesión · Talleres GARyC</title>
+  <link rel="stylesheet" href="./tabla.css">
+  <script defer src="./tabla.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <nav aria-label="Navegación del taller">
+        <a href="../"><span aria-hidden="true">←</span> Menú de presentaciones</a>
+        <img src="../taller-1/sesion-1/assets/logo-banxico-azul.png" alt="Banco de México" width="1827" height="368">
+      </nav>
+      <div class="titulo">
+        <h1>Recursos por sesión</h1>
+        <a class="descargar" href="./recursos.csv" download><span aria-hidden="true">↓</span> Descargar CSV</a>
+      </div>
+    </header>
+
+    <form id="filtros" hidden aria-label="Filtrar recursos">
+      <div class="filtros-principales">
+        <label class="busqueda">Buscar en el catálogo
+          <input type="search" id="buscar" placeholder="Título, autor o palabra clave">
+        </label>
+        <label>Sesión
+          <select data-filtro="Sessions"><option value="">Todas las sesiones</option></select>
+        </label>
+        <label>Tema
+          <select data-filtro="Topics"><option value="">Todos los temas</option></select>
+        </label>
+        <label>Tipo
+          <select data-filtro="Type"><option value="">Todos los tipos</option></select>
+        </label>
+      </div>
+      <details class="otros">
+        <summary>Más filtros</summary>
+        <div class="filtros-secundarios">
+          <label>Nivel<select data-filtro="Level"><option value="">Todos</option></select></label>
+          <label>Idioma<select data-filtro="Language"><option value="">Todos</option></select></label>
+          <label>Gratuito<select data-filtro="Free"><option value="">Todos</option></select></label>
+          <label>Año<select data-filtro="Year"><option value="">Todos</option></select></label>
+          <label>Verificación en el CSV<select data-filtro="Checked"><option value="">Todos</option></select></label>
+        </div>
+      </details>
+    </form>
+
+    <div class="controles">
+      <p role="status" id="conteo">{{total}} recursos</p>
+      <div class="acciones" hidden>
+        <button type="button" id="limpiar" hidden>Limpiar filtros</button>
+        <label class="vista"><input type="checkbox" id="completa"> Ver las 13 columnas</label>
+      </div>
+    </div>
+    <div class="marco" role="region" tabindex="0" aria-label="Tabla de recursos por sesión">
+      <table>
+        <caption class="solo-lectores">Recursos por sesión de los talleres GARyC</caption>
+        <thead><tr>{{columnas}}</tr></thead>
+        <tbody>{{filas}}</tbody>
+      </table>
+      <p id="vacio" hidden>Ningún recurso coincide con los filtros seleccionados.</p>
+    </div>
+    <nav class="paginacion" aria-label="Páginas del catálogo" hidden>
+      <button type="button" id="anterior">← Anterior</button>
+      <span id="pagina"></span>
+      <button type="button" id="siguiente">Siguiente →</button>
+    </nav>
+  </main>
+</body>
+</html>

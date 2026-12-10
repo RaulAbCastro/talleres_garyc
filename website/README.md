@@ -2,6 +2,9 @@
 
 El menú está en [index.html](index.html), con estilos en [styles.css](styles.css).
 El enlace «temario» abre el [PDF del temario](../syllabus/Syllabus_v4.pdf).
+El enlace «recursos por sesión» abre el catálogo filtrable. Para actualizarlo,
+sustituye [recursos/recursos.csv](recursos/recursos.csv) conservando sus columnas y
+ejecuta la compilación habitual. El catálogo también se abre desde el pie de la sesión 1 del Taller 1.
 La bienvenida y las sesiones 1 y 2 del Taller 1 enlazan a sus diapositivas. Los demás temas
 previstos se consultan en las listas desplegables.
 

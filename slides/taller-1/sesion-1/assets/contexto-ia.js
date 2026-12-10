@@ -88,15 +88,22 @@ Mi pregunta:\n`;
   function iniciar() {
     const pie = document.querySelector(".footer-default p");
     if (!pie || pie.querySelector(".copiar-contexto")) return;
-    const temario = document.createElement("a");
-    temario.className = "accion-pie abrir-temario";
-    temario.href = "https://raulabcastro.github.io/talleres_garyc/temario.pdf";
-    temario.target = "_blank";
-    temario.rel = "noopener";
-    const ayuda = document.createElement("span");
-    ayuda.textContent = "Abrir temario (PDF)";
-    temario.append(ayuda);
-    pie.prepend(temario);
+    const materiales = [
+      ["abrir-temario", "https://raulabcastro.github.io/talleres_garyc/temario.pdf", "Abrir temario (PDF)"],
+      ["abrir-recursos", "../../recursos/", "Abrir recursos por sesión"]
+    ];
+    const enlaces = materiales.map(([clase, destino, etiqueta]) => {
+      const enlace = document.createElement("a");
+      enlace.className = "accion-pie " + clase;
+      enlace.href = destino;
+      enlace.target = "_blank";
+      enlace.rel = "noopener";
+      const ayuda = document.createElement("span");
+      ayuda.textContent = etiqueta;
+      enlace.append(ayuda);
+      return enlace;
+    });
+    pie.prepend(...enlaces);
 
     const boton = document.createElement("button");
     boton.type = "button";
