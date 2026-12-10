@@ -278,7 +278,9 @@ Esperamos una DE similar porque muestreamos la misma población. Con la aproxima
 ## Laboratorio 2 · Variación entre muestras {.lab}
 
 ::: {.prompt}
-Con los 12,000 saldos de septiembre, calcula 300 medias usando 40 clientes por muestra. Repite con 200. ¿Qué le ocurre al error estándar?
+Antes usamos una sola muestra. Ahora toma **300 muestras aleatorias de 40 clientes** y calcula el saldo promedio de cada una. La **desviación estándar de los 300 promedios** estima el **error estándar de la media**.
+
+Repite con **200 clientes por muestra**. ¿Cómo cambia el EE? La línea ámbar marca la media poblacional.
 :::
 
 ::: {.panel-tabset group="lenguaje"}
@@ -286,21 +288,27 @@ Con los 12,000 saldos de septiembre, calcula 300 medias usando 40 clientes por m
 
 ```{webr}
 #| exercise: muestreo-r
+#| max-lines: 5
 pob <- read.csv("datos/poblacion_saldos.csv")$saldo_promedio_miles
 set.seed(42)
 n <- 40  # prueba 200; debe ser menor que length(pob)
 medias <- replicate(300, mean(sample(pob, n, replace = FALSE)))
-cat("DE de medias:", round(sd(medias), 3), "miles de MXN\n")
+ee <- sd(medias)  # Desviación estándar de los 300 promedios
+cat("EE de la media estimado por simulación:", round(ee, 3), "miles de MXN\n")
 par(mar = c(4, 4, 1, 1))
 hist(medias, breaks = 20, col = "#007279", border = "white",
      xlim = c(10, 16), main = "", xlab = "Media del saldo (miles de MXN)")
-abline(v = mean(pob), col = "#B26A00", lwd = 3)
+mu <- mean(pob)
+abline(v = mu, col = "#B26A00", lwd = 3)
+legend("topleft", legend = sprintf("Media poblacional\n%.3f mil MXN", mu),
+       col = "#B26A00", lwd = 3, bty = "n", cex = 1.1, inset = c(0, 0.08))
 ```
 
 ### Python
 
 ```{pyodide}
 #| exercise: muestreo-py
+#| max-lines: 5
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -308,10 +316,14 @@ pob = pd.read_csv("datos/poblacion_saldos.csv").saldo_promedio_miles.to_numpy()
 rng = np.random.default_rng(42)
 n = 40  # prueba 200; debe ser menor que len(pob)
 medias = [rng.choice(pob, n, replace=False).mean() for _ in range(300)]
-print(f"DE de medias: {np.std(medias, ddof=1):.3f} miles de MXN")
+ee = np.std(medias, ddof=1)  # Desviación estándar de los 300 promedios
+print(f"EE de la media estimado por simulación: {ee:.3f} miles de MXN")
 fig, ax = plt.subplots(figsize=(9, 3.2))
 ax.hist(medias, bins=20, color="#007279", edgecolor="white")
-ax.axvline(pob.mean(), color="#B26A00", linewidth=3)
+mu = pob.mean()
+ax.axvline(mu, color="#B26A00", linewidth=3,
+           label=f"Media poblacional\n{mu:.3f} mil MXN")
+ax.legend(loc="upper left", frameon=False, fontsize=12)
 ax.set(xlim=(10, 16), xlabel="Media del saldo (miles de MXN)", ylabel="Frecuencia")
 fig.tight_layout()
 plt.show()
@@ -328,6 +340,7 @@ Referencia para copiar y ejecutar en Stata local. No se ejecuta en estas slides.
 import delimited "datos/poblacion_saldos.csv", clear
 quietly summarize saldo_promedio_miles
 local mu = r(mean)
+local mu_etiqueta : display %6.3f `mu'
 capture program drop media_muestra
 program define media_muestra, rclass
     import delimited "datos/poblacion_saldos.csv", clear
@@ -338,38 +351,49 @@ end
 * Cambia 40 por 200 dentro del programa y vuelve a ejecutar todo este bloque.
 simulate media=r(media), reps(300) seed(42) nodots: media_muestra
 summarize media
-histogram media, frequency xline(`mu') xscale(range(10 16)) ///
+* La desviación estándar de los 300 promedios estima el EE de la media.
+display "EE de la media estimado por simulación: " %6.3f r(sd) " miles de MXN"
+histogram media, frequency xline(`mu', lcolor("178 106 0")) xscale(range(10 16)) ///
+    subtitle("Media poblacional: `mu_etiqueta' mil MXN") ///
     xtitle("Media del saldo (miles de MXN)")
 ```
 :::
 
-::: {.small}
-**Práctica complementaria.** Línea ámbar: media poblacional. La DE entre réplicas aproxima el EE de la media.
-:::
-
 ## De las medias simuladas a la normal estándar {#normal-estandar}
 
-Cada muestra del laboratorio 2 aporta **una media** al histograma. Su centro es **13.185 mil MXN**, la media de las 12,000 cuentas. Al pasar de 40 a 200 clientes por muestra, el EE baja de **0.730 a 0.324 mil MXN**.
+Al pasar de 40 a 200 clientes por muestra, los promedios se concentran más alrededor de la media poblacional (**13.185 mil MXN**). En las 300 muestras de **R**, el EE estimado baja de **0.807 a 0.323 mil MXN**. **Python** selecciona otras muestras y obtiene **0.726 y 0.342 mil MXN**, respectivamente.
 
 ¿Por qué aparece una campana? Al promediar muchas observaciones independientes de una misma población con varianza finita, la distribución de las medias se aproxima a una normal. Es el **teorema central del límite**. Los saldos individuales pueden seguir siendo asimétricos.
 
-Si una muestra de 40 diera una media de 13.915 mil MXN, ¿a cuántos EE quedaría de la media poblacional $\mu$?
+Usemos la media poblacional conocida como valor de referencia para $H_0$. Si una muestra de 40 clientes da un promedio de **13.992 mil MXN**, ¿a cuántos EE queda de **13.185 mil MXN**? Para responder, calculamos el **estadístico de prueba** con el EE estimado en R.
 
-$$Z=\frac{\bar Y-\mu}{EE(\bar Y)}=\frac{13.915-13.185}{0.730}=+1.$$
+$$\widehat Z=\frac{\bar Y-\text{media bajo }H_0}{\widehat{SE}(\bar Y)}=\frac{13.992-13.185}{0.807}=+1.$$
 
-Ese promedio queda **un EE por encima** de la media poblacional. En esta escala usamos la **normal estándar**, una campana con media 0 y desviación estándar 1.
+Ese promedio queda **un EE estimado por encima** de la media poblacional. En esta escala usamos como referencia la **normal estándar**, una campana con media 0 y desviación estándar 1.
 
-## ¿Qué tan lejos de cero quedó la estimación?
+::: {.notes}
+Con los 12,000 saldos conocemos el EE teórico para el muestreo aleatorio simple sin reemplazo. Si $S$ es la desviación estándar de la población calculada con denominador $N-1$, el EE es $S\sqrt{(1-n/N)/n}$. Para 40 y 200 clientes obtenemos 0.730 y 0.324 mil MXN, respectivamente. La DE de los 300 promedios aproxima estos valores. Al cambiar las muestras simuladas también cambia la aproximación.
+:::
 
-Al cambiar la muestra, también cambia la **resta** de las medias con y sin nómina. Imaginemos una diferencia de **1,000 MXN** con un EE de **500 MXN**. ¿Está lejos de cero? El **estadístico de prueba** expresa esa distancia en errores estándar.
+## ¿A cuántos errores estándar de cero está la diferencia? {#qué-tan-lejos-de-cero-quedó-la-estimación}
 
-$$\frac{\text{diferencia estimada}-\text{diferencia bajo }H_0}{\text{error estándar de la diferencia}}
+Ya medimos en errores estándar la distancia entre una media muestral y la media poblacional. ¿Qué valor tomamos como referencia al comparar los saldos de los clientes con y sin nómina?
+
+Ahora nos interesa la **diferencia de medias**. Bajo $H_0$, ambos grupos tienen el mismo saldo promedio en la población. Por eso comparamos la diferencia observada con **cero**.
+
+Supongamos que el saldo promedio es **1,000 pesos mayor** en el grupo con nómina. Si el EE de la diferencia es de **500 pesos**, así calculamos el **estadístico de prueba**:
+
+$$z=\frac{\text{diferencia estimada}-\text{diferencia bajo }H_0}{\text{EE de la diferencia}}
 =\frac{1{,}000-0}{500}=+2.$$
 
-¿Con qué frecuencia veríamos algo así si las medias poblacionales fueran iguales? Bajo esa hipótesis, la diferencia esperada es cero. Con dos grupos independientes y muestras suficientemente grandes, también podemos aproximar la diferencia estandarizada mediante la normal estándar.
+El resultado $+2$ indica que el saldo promedio del grupo con nómina supera al del otro grupo en **dos errores estándar de la diferencia**. La **distribución de referencia** describe qué valores del estadístico esperaríamos al repetir el muestreo si las medias poblacionales fueran iguales.
 
 ::: {.takeaway}
-La curva describe los valores del estadístico que esperaríamos al repetir el muestreo bajo $H_0$. La llamamos **distribución de referencia**. El área sobre un tramo del eje representa la probabilidad de caer en ese tramo.
+Si buscamos diferencias en **ambas direcciones**, ¿un resultado de $-2$ aportaría la misma evidencia contra la igualdad de medias que uno de $+2$?
+:::
+
+::: {.notes}
+Con dos muestras independientes y suficientemente grandes, la normal estándar aproxima la distribución del estadístico bajo $H_0$. Su simetría explica por qué $-2$ y $+2$ aportan la misma evidencia en el contraste bilateral.
 :::
 
 ## ¿Qué cuenta como «al menos tan extremo»? {.checkpoint}

@@ -12,15 +12,20 @@ print(aggregate(saldo_promedio_miles ~ recibe_nomina, data = d, FUN = mean))
 
 
 #| exercise: muestreo-r
+#| max-lines: 5
 pob <- read.csv("datos/poblacion_saldos.csv")$saldo_promedio_miles
 set.seed(42)
 n <- 40  # prueba 200; debe ser menor que length(pob)
 medias <- replicate(300, mean(sample(pob, n, replace = FALSE)))
-cat("DE de medias:", round(sd(medias), 3), "miles de MXN\n")
+ee <- sd(medias)  # Desviación estándar de los 300 promedios
+cat("EE de la media estimado por simulación:", round(ee, 3), "miles de MXN\n")
 par(mar = c(4, 4, 1, 1))
 hist(medias, breaks = 20, col = "#007279", border = "white",
      xlim = c(10, 16), main = "", xlab = "Media del saldo (miles de MXN)")
-abline(v = mean(pob), col = "#B26A00", lwd = 3)
+mu <- mean(pob)
+abline(v = mu, col = "#B26A00", lwd = 3)
+legend("topleft", legend = sprintf("Media poblacional\n%.3f mil MXN", mu),
+       col = "#B26A00", lwd = 3, bty = "n", cex = 1.1, inset = c(0, 0.08))
 
 
 #| exercise: medias-r

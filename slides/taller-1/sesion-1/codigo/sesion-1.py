@@ -14,6 +14,7 @@ print(d.groupby("recibe_nomina")["saldo_promedio_miles"].mean())
 
 
 #| exercise: muestreo-py
+#| max-lines: 5
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -21,10 +22,14 @@ pob = pd.read_csv("datos/poblacion_saldos.csv").saldo_promedio_miles.to_numpy()
 rng = np.random.default_rng(42)
 n = 40  # prueba 200; debe ser menor que len(pob)
 medias = [rng.choice(pob, n, replace=False).mean() for _ in range(300)]
-print(f"DE de medias: {np.std(medias, ddof=1):.3f} miles de MXN")
+ee = np.std(medias, ddof=1)  # Desviación estándar de los 300 promedios
+print(f"EE de la media estimado por simulación: {ee:.3f} miles de MXN")
 fig, ax = plt.subplots(figsize=(9, 3.2))
 ax.hist(medias, bins=20, color="#007279", edgecolor="white")
-ax.axvline(pob.mean(), color="#B26A00", linewidth=3)
+mu = pob.mean()
+ax.axvline(mu, color="#B26A00", linewidth=3,
+           label=f"Media poblacional\n{mu:.3f} mil MXN")
+ax.legend(loc="upper left", frameon=False, fontsize=12)
 ax.set(xlim=(10, 16), xlabel="Media del saldo (miles de MXN)", ylabel="Frecuencia")
 fig.tight_layout()
 plt.show()

@@ -17,6 +17,7 @@ tabstat saldo_promedio_miles, by(recibe_nomina) statistics(n mean)
 import delimited "datos/poblacion_saldos.csv", clear
 quietly summarize saldo_promedio_miles
 local mu = r(mean)
+local mu_etiqueta : display %6.3f `mu'
 capture program drop media_muestra
 program define media_muestra, rclass
     import delimited "datos/poblacion_saldos.csv", clear
@@ -27,7 +28,10 @@ end
 * Cambia 40 por 200 dentro del programa y vuelve a ejecutar todo este bloque.
 simulate media=r(media), reps(300) seed(42) nodots: media_muestra
 summarize media
-histogram media, frequency xline(`mu') xscale(range(10 16)) ///
+* La desviación estándar de los 300 promedios estima el EE de la media.
+display "EE de la media estimado por simulación: " %6.3f r(sd) " miles de MXN"
+histogram media, frequency xline(`mu', lcolor("178 106 0")) xscale(range(10 16)) ///
+    subtitle("Media poblacional: `mu_etiqueta' mil MXN") ///
     xtitle("Media del saldo (miles de MXN)")
 
 
