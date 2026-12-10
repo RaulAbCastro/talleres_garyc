@@ -134,7 +134,7 @@ incluido el uso en un botón, leyenda, fórmula o resultado de código.
 |---|---|
 | Formular H0 sobre una diferencia | Población y muestra; qué es un parámetro y qué significan los grupos y sus medias. |
 | Leer una fórmula de estimación | Regla frente a valor calculado; índices, suma, barra de media y sombrero de estimación. |
-| Usar DE/EE en el laboratorio 2 | Dispersión entre saldos, varianza y dispersión de un estimador entre muestras. La animación previa muestra un rango, sin adelantar DE. |
+| Usar DE/EE en el laboratorio 2 | Distinguir la dispersión de los saldos entre clientes de la dispersión de las medias entre muestras del mismo tamaño. La animación previa muestra un rango, sin adelantar DE. |
 | Calcular p e intervalos | Estadístico; distribución de referencia normal/t; colas, grados de libertad, valor crítico e IC. |
 | Interpretar los valores F del laboratorio 4 | Comparar variación entre los promedios y dentro de cada grupo para ANOVA. Para la dispersión identificar la DE de referencia, el cociente de varianzas o las distancias a la mediana, según la pregunta. |
 | Promediar una variable binaria | Por qué sumar unos y dividir entre clientes produce una proporción. Se hace en el bloque de proporciones, no en el laboratorio 1. |
