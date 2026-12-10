@@ -562,13 +562,13 @@ $i$ es la unidad. $D_i=1$ si recibe la intervención y $0$ si no. El dato observ
 ## Solo vemos uno de los dos mundos
 
 ::: {.small}
-Miren primero los dos mundos de cada cliente. Después elijan quién recibe la nueva app.
+Cada tarjeta es un cliente. Miren sus dos mundos y después elijan quién recibe la nueva app.
 :::
 
 <div class="concept-demo" data-demo="contrafactual"></div>
 
 ::: {.notes}
-47 a 50 min · Paso 1, «Ver ambos mundos»: efecto verdadero de +20 puntos porcentuales. Paso 2, «Cada cliente decide»: la diferencia observada ronda +66 pp; preguntar por qué. Paso 3, «Experimento aleatorizado»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
+47 a 50 min · Cómo leerla: cada tarjeta es un cliente y tiene dos casillas; la izquierda dice qué haría con la app anterior (Y0) y la derecha qué haría con la nueva (Y1). Verde: se queda en el banco; blanca con diagonal: se va. Hay 60 tarjetas, no 120 clientes. Paso 1, «Ver ambos mundos»: es la vista imposible en la que conocemos las dos casillas de todos. Contar solo casillas izquierdas: 30 de 60 se quedan (50%). Contar solo casillas derechas: 30 + 12 = 42 de 60 (70%). Efecto verdadero de +20 puntos porcentuales, que viene completo de los 12 clientes del grupo central. Paso 2, «Cada cliente decide»: en cada tarjeta una casilla pasa a «?», porque solo vemos el mundo que ocurrió. La diferencia observada ronda +66 pp; preguntar por qué: casi todos los que siempre se quedan adoptan la app y casi ninguno de los que siempre se van. Paso 3, «Experimento aleatorizado»: cada asignación varía, pero el promedio de muchas se acerca a +20 pp. Animar 30 asignaciones en ambos modos y comparar los promedios.
 :::
 
 ## De cada cliente al grupo

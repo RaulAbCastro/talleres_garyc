@@ -47,9 +47,9 @@ Tres tipos de cliente con resultados potenciales fijos (1 = conserva la cuenta):
 
 | Tipo | Con la app anterior | Con la nueva | Proporción | Probabilidad de adoptar si decide |
 |---|---:|---:|---:|---:|
-| Se queda con cualquier app | 1 | 1 | 50% | 0.80 |
+| Siempre se queda en el banco | 1 | 1 | 50% | 0.80 |
 | Se queda solo con la nueva | 0 | 1 | 20% | 0.575 |
-| Se va con cualquier app | 0 | 0 | 30% | 0.20 |
+| Siempre se va del banco | 0 | 0 | 30% | 0.20 |
 
 - Efecto promedio verdadero: **+20 puntos porcentuales** (de 50% a 70%).
 - Cuando cada cliente decide: retención de 89.6% entre quienes adoptan y de

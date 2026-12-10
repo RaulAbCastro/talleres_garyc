@@ -228,18 +228,18 @@
   function contrafactual(root) {
     const id = `demo-mundos-${++instance}`;
     const {svg, metrics} = base(root, {
-      caption: "60 clientes simulados. Fijamos de antemano qué haría cada uno con la app anterior y con la nueva; no son datos de un banco.",
+      caption: "60 clientes simulados (no son datos de un banco). Cada tarjeta es un cliente: casilla izquierda, con la app anterior; casilla derecha, con la nueva.",
       controls: `<label for="${id}">¿Quién recibe la nueva app? <select id="${id}"><option value="ambos">Ver ambos mundos (imposible)</option><option value="eligen">Cada cliente decide</option><option value="sorteo">Experimento aleatorizado</option></select></label><button type="button" data-action="next">Asignar de nuevo</button><button type="button" data-action="play">Animar 30 asignaciones</button><button type="button" data-action="reset">Reiniciar</button>`,
       note: "pp = puntos porcentuales. Cuando los clientes deciden, adoptan más la app quienes se habrían quedado de todos modos. En el experimento aleatorizado, los tres tipos se reparten por igual en promedio.",
       label: "Sesenta clientes con sus dos resultados potenciales; al asignar la app solo queda visible uno",
-      viewHeight: 318
+      viewHeight: 334
     });
-    const counts = [30, 12, 18], rows = 6, cellW = 100, cellH = 36, gap = 30, top = 46, tileW = 40, tileH = 24;
-    const labels = ["Se quedan con cualquier app", "Solo con la nueva", "Se van con cualquier app"];
+    const counts = [30, 12, 18], rows = 6, cellW = 100, cellH = 36, gap = 30, top = 62, tileW = 40, tileH = 24;
+    const labels = ["Siempre se quedan en el banco", "Solo con la nueva app", "Siempre se van del banco"];
     const units = [];
     let left = 20;
     const blocks = counts.map((count, b) => {
-      const cols = count / rows, block = {x: left, width: cols * cellW, label: labels[b]};
+      const cols = count / rows, block = {x: left, width: cols * cellW, label: labels[b], count};
       for (let i = 0; i < count; i++) {
         units.push({type: TYPES[b], d: false, cx: left + Math.floor(i / rows) * cellW + cellW / 2, cy: top + (i % rows) * cellH + cellH / 2});
       }
@@ -266,10 +266,12 @@
       const both = select.value === "ambos";
       blocks.forEach(block => {
         add(svg, "rect", {x: block.x, y: top - 6, width: block.width, height: rows * cellH + 10, rx: 8, fill: palette.soft});
-        text(svg, block.x + block.width / 2, 26, block.label, {"text-anchor": "middle", "font-size": 17, "font-weight": 650});
+        text(svg, block.x + block.width / 2, 22, block.label, {"text-anchor": "middle", "font-size": 17, "font-weight": 650});
+        text(svg, block.x + block.width / 2, 44, `${block.count} clientes`, {"text-anchor": "middle", "font-size": 15, fill: palette.muted});
       });
       units.forEach(unit => {
         const ty = unit.cy - tileH / 2;
+        add(svg, "rect", {x: unit.cx - tileW - 7, y: ty - 3, width: 2 * tileW + 14, height: tileH + 6, rx: 6, fill: "white", stroke: "#C5CED8"});
         tile(unit.cx - tileW - 3, ty, both || !unit.d ? (unit.type.y0 ? "stay" : "leave") : "unknown");
         tile(unit.cx + 3, ty, both || unit.d ? (unit.type.y1 ? "stay" : "leave") : "unknown");
       });
@@ -277,11 +279,11 @@
       tile(20, ly, "stay"); text(svg, 68, ly + 18, "Se queda", {"font-size": 17});
       tile(164, ly, "leave"); text(svg, 212, ly + 18, "Se va", {"font-size": 17});
       tile(278, ly, "unknown"); text(svg, 326, ly + 18, "No se observa", {"font-size": 17});
-      text(svg, 1080, ly + 18, "Izquierda: con la app anterior (Y₀) · Derecha: con la nueva (Y₁)", {"font-size": 17, "text-anchor": "end", fill: palette.muted});
+      text(svg, 1080, ly + 18, "Casilla izquierda: app anterior (Y₀) · Casilla derecha: app nueva (Y₁)", {"font-size": 17, "text-anchor": "end", fill: palette.muted});
       nextButton.disabled = both; playButton.disabled = both;
       if (both) {
         const stay0 = units.filter(u => u.type.y0).length, stay1 = units.filter(u => u.type.y1).length;
-        metrics.textContent = `Con la app anterior se quedarían ${stay0} de ${units.length} (${pct(stay0 / units.length)}); con la nueva, ${stay1} de ${units.length} (${pct(stay1 / units.length)}). Efecto promedio verdadero: ${pp((stay1 - stay0) / units.length)}. En la realidad nunca vemos los dos mundos.`;
+        metrics.textContent = `Casillas izquierdas (app anterior): se quedan ${stay0} de ${units.length} clientes (${pct(stay0 / units.length)}). Casillas derechas (app nueva): se quedan ${stay1} de ${units.length} (${pct(stay1 / units.length)}). Efecto promedio verdadero: ${pp((stay1 - stay0) / units.length)}.`;
       } else if (current) {
         metrics.textContent = `Con la nueva app se quedan ${current.s1} de ${current.n1} (${pct(current.p1)}); con la anterior, ${current.s0} de ${current.n0} (${pct(current.p0)}). Diferencia observada: ${pp(current.diff)} · Promedio de ${diffs.length} ${diffs.length === 1 ? "asignación" : "asignaciones"}: ${pp(mean(diffs))} · Efecto verdadero: ${pp(trueEffect)}`;
       }
