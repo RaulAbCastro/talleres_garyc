@@ -33,6 +33,7 @@ format:
       text: |
         <script src="interacciones.js"></script>
         <script src="animaciones.js"></script>
+        <script src="assets/contexto-ia.js"></script>
 resources:
   - datos/muestra.csv
   - datos/poblacion_saldos.csv
@@ -43,6 +44,8 @@ resources:
   - animaciones.js
   - animaciones.css
   - assets/live-bootstrap.js
+  - assets/contexto-ia.js
+  - assets/bootstrap-icons/
 webr:
   resources: [datos/muestra.csv, datos/poblacion_saldos.csv]
   cell-options:
