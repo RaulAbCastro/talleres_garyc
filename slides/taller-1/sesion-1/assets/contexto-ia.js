@@ -42,7 +42,7 @@
     const titulo = encabezado.textContent.replace(/\s+/g, " ").trim();
     encabezado.remove();
     const texto = copia.textContent.trim().replace(/\s*\n\s*/g, "\n");
-    const numero = Reveal.getSlidePastCount(slide) + 1;
+    const numero = Reveal.getIndices().h + 1;
     const enlace = sitio + "#/" + (slide.id || Reveal.getIndices(slide).h);
 
     return `Estoy en GARyC, Taller 1 de Evaluación de impacto, sesión 1, «De la muestra a la inferencia».
@@ -85,36 +85,45 @@ Mi pregunta:\n`;
     campo.select();
   }
 
+  function enlaceSesion(clase, destino, etiqueta) {
+    const enlace = document.createElement("a");
+    enlace.className = clase;
+    enlace.href = destino;
+    const ayuda = document.createElement("span");
+    ayuda.textContent = etiqueta;
+    enlace.append(ayuda);
+    return enlace;
+  }
+
   function iniciar() {
-    const pie = document.querySelector(".footer-default p");
-    if (!pie || pie.querySelector(".copiar-contexto")) return;
+    const presentacion = document.querySelector(".reveal");
+    if (!presentacion || document.querySelector(".acciones-sesion")) return;
+    const acciones = document.createElement("nav");
+    acciones.className = "acciones-sesion";
+    acciones.setAttribute("aria-label", "Acciones de la presentación");
+    const menu = enlaceSesion("abrir-menu", "../../", "Volver al menú de presentaciones");
     const materiales = [
       ["abrir-temario", "https://raulabcastro.github.io/talleres_garyc/temario.pdf", "Abrir temario (PDF)"],
       ["abrir-recursos", "../../recursos/", "Abrir recursos por sesión"]
     ];
     const enlaces = materiales.map(([clase, destino, etiqueta]) => {
-      const enlace = document.createElement("a");
-      enlace.className = "accion-pie " + clase;
-      enlace.href = destino;
+      const enlace = enlaceSesion(clase, destino, etiqueta);
       enlace.target = "_blank";
       enlace.rel = "noopener";
-      const ayuda = document.createElement("span");
-      ayuda.textContent = etiqueta;
-      enlace.append(ayuda);
       return enlace;
     });
-    pie.prepend(...enlaces);
 
     const boton = document.createElement("button");
     boton.type = "button";
-    boton.className = "accion-pie copiar-contexto";
+    boton.className = "copiar-contexto";
     const etiqueta = "Copiar contexto para IA";
     boton.setAttribute("aria-label", etiqueta);
     const aviso = document.createElement("span");
     aviso.setAttribute("role", "status");
     aviso.textContent = etiqueta;
     boton.append(aviso);
-    pie.append(boton);
+    acciones.append(menu, ...enlaces, boton);
+    presentacion.prepend(acciones);
 
     let temporizador;
     function restaurar() {

@@ -9,7 +9,7 @@ esac
 # La caché queda en un directorio escribible también en entornos restringidos.
 export XDG_CACHE_HOME="${TMPDIR:-/tmp}/talleres-quarto-cache"
 
-# La vista individual de Quarto también sirve el catálogo enlazado desde el pie.
+# La vista individual de Quarto también sirve el catálogo enlazado desde las diapositivas.
 python3 ../website/recursos/generar.py
 
 # Renderizar la bienvenida y todas las sesiones
