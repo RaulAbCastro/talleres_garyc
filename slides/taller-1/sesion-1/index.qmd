@@ -373,35 +373,85 @@ Con los 12,000 saldos conocemos el EE teórico para el muestreo aleatorio simple
 
 ## ¿A cuántos errores estándar de cero está la diferencia? {#qué-tan-lejos-de-cero-quedó-la-estimación}
 
-Ya medimos en errores estándar la distancia entre una media muestral y la media poblacional. ¿Qué valor tomamos como referencia al comparar los saldos de los clientes con y sin nómina?
+Ya ubicamos **una media** en la campana. Ahora ubicaremos la **diferencia de saldos medios**, con nómina menos sin nómina. Si las medias poblacionales son iguales ($H_0$), la diferencia de referencia es **cero**.
 
-Ahora nos interesa la **diferencia de medias**. Bajo $H_0$, ambos grupos tienen el mismo saldo promedio en la población. Por eso comparamos la diferencia observada con **cero**.
-
-Supongamos que el saldo promedio es **1,000 pesos mayor** en el grupo con nómina. Si el EE de la diferencia es de **500 pesos**, así calculamos el **estadístico de prueba**:
+Supongamos que en la muestra el grupo con nómina tiene **1,000 pesos más** de saldo medio y que el EE de la diferencia es de **500 pesos**.
 
 $$z=\frac{\text{diferencia estimada}-\text{diferencia bajo }H_0}{\text{EE de la diferencia}}
 =\frac{1{,}000-0}{500}=+2.$$
 
-El resultado $+2$ indica que el saldo promedio del grupo con nómina supera al del otro grupo en **dos errores estándar de la diferencia**. La **distribución de referencia** describe qué valores del estadístico esperaríamos al repetir el muestreo si las medias poblacionales fueran iguales.
+El resultado queda **dos errores estándar a la derecha de cero**. Bajo $H_0$, la normal estándar aproxima la **distribución de referencia** de $z$ al repetir el muestreo.
 
 ::: {.takeaway}
-Si buscamos diferencias en **ambas direcciones**, ¿un resultado de $-2$ aportaría la misma evidencia contra la igualdad de medias que uno de $+2$?
+Si las medias fueran iguales, ¿con qué frecuencia el grupo con nómina quedaría **dos EE o más por encima** del grupo sin nómina?
 :::
 
 ::: {.notes}
 Con dos muestras independientes y suficientemente grandes, la normal estándar aproxima la distribución del estadístico bajo $H_0$. Su simetría explica por qué $-2$ y $+2$ aportan la misma evidencia en el contraste bilateral.
 :::
 
+## ¿Qué tan frecuente sería esa diferencia de saldo? {#construir-tabla-z .checkpoint}
+
+Los **1,000 pesos más** del grupo con nómina equivalen a $+2$ EE en el ejemplo. Si las medias poblacionales fueran iguales, ¿qué proporción de muestras llegaría tan lejos en esa dirección? Esa probabilidad se aproxima con el **área a la derecha del corte**.
+
+```{=html}
+<div class="concept-demo tabla-normal" data-demo="tabla-normal" data-ee-pesos="500">
+  <div class="corte-controles">
+    <label for="corte-saldo">Corte en la campana</label>
+    <input id="corte-saldo" type="range" data-corte min="0" max="3.09" step="0.01" value="2.00">
+    <output for="corte-saldo"><span data-corte-actual>2.00</span> EE = <span data-corte-pesos>1,000</span> pesos</output>
+    <button type="button" data-ejemplo="2.00">Volver al ejemplo</button>
+  </div>
+  <div class="corte-columnas">
+    <svg data-campana viewBox="0 0 720 235" role="img" aria-label="Campana normal con franjas a la derecha del corte"></svg>
+    <div class="corte-cuentas">
+      <label>Ancho de cada franja
+        <select data-ancho>
+          <option value="0.50">0.50</option><option value="0.10">0.10</option>
+          <option value="0.01">0.01</option><option value="0.001">0.001</option>
+        </select>
+      </label>
+      <div aria-live="polite" aria-atomic="true">
+        <p>Primera franja · ancho × altura en su punto medio<br><strong data-primera-franja></strong></p>
+        <p>Suma de todas las franjas <strong data-suma></strong></p>
+        <p>Área en la <button type="button" id="abrir-tabla-z" aria-haspopup="dialog" aria-controls="tabla-z">tabla Z</button> <strong data-celda></strong></p>
+        <p><strong data-frecuencia></strong> de las muestras alcanzarían o superarían el corte si las medias fueran iguales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<dialog id="tabla-z" aria-labelledby="titulo-tabla-z" aria-describedby="lectura-tabla-z">
+  <form method="dialog"><button type="submit">Cerrar</button></form>
+  <h3 id="titulo-tabla-z">Tabla Z · Área a la derecha del corte</h3>
+  <p id="lectura-tabla-z">Para cada celda sumamos franjas de ancho <strong>0.0001</strong> desde el corte hacia la derecha y redondeamos el total a cinco decimales. La fila y la columna indican dónde empezar. Por ejemplo, 2.0 + 0.01 = 2.01.</p>
+  <div class="tabla-z-scroll" role="region" aria-label="Valores de la tabla Z" tabindex="0">
+    <table aria-label="Probabilidades de la cola derecha de la normal estándar">
+      <thead></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <details><summary>¿Cómo se obtiene la altura de cada franja?</summary>
+    <p>Si el punto medio de la franja es <i>x</i>, la campana normal estándar tiene altura exp(−<i>x</i>²/2) / √(2π). Por ejemplo, entre 2.00 y 2.50 el punto medio es 2.25. Allí la altura es aproximadamente 0.03174. Esa primera franja aporta cerca de 0.50 × 0.03174 = 0.01587 al área de la cola.</p>
+    <p>Al hacer las franjas cada vez más delgadas, la suma se acerca al área bajo la curva desde el corte hasta el infinito. Para los cortes de esta tabla basta sumar hasta 8 errores estándar. El área que queda más allá es tan pequeña que las cinco cifras decimales se conservan.</p>
+  </details>
+</dialog>
+```
+
+Reduce el ancho de las franjas para estimar el área. Si buscamos saldos **distintos**, ¿qué falta contar además de esta cola derecha?
+
 ## ¿Qué cuenta como «al menos tan extremo»? {.checkpoint}
 
-Supón que bajo $H_0$ el estadístico sigue la normal estándar. Observamos **+2** y la pregunta admite diferencias en ambas direcciones. De tres posibles resultados, **−2.3, +1.8 y +2.4**, ¿cuáles quedan al menos tan lejos de cero como el observado?
+¿Y si el saldo medio hubiera sido **1,000 pesos menor** en el grupo con nómina? Con el mismo EE, la diferencia habría quedado en $-2$, igual de lejos de cero que $+2$. De los resultados **−2.3, +1.8 y +2.4**, ¿cuáles quedan al menos a dos EE de cero, en cualquiera de las dos direcciones?
 
 ::: {.fragment}
-**−2.3 y +2.4.** Contamos los resultados a la izquierda de −2 y a la derecha de +2. Esas regiones se llaman **colas**. Su área conjunta da el **valor p bilateral** bajo $H_0$ y los supuestos del método.
+**−2.3 y +2.4** quedan al menos a dos EE de cero. La cola derecha que acabamos de medir tiene área **0.02275**. Por simetría, la cola izquierda, donde el grupo con nómina queda dos EE o más por debajo del otro, tiene la misma área.
 
-![](assets/colas-python.svg){width=70% fig-alt="Campana normal centrada en cero, con las dos colas sombreadas desde menos dos y más dos errores estándar."}
+<img src="assets/colas-python.svg" alt="La campana normal tiene dos colas sombreadas, una a partir de −2 hacia la izquierda y otra a partir de +2 hacia la derecha." style="display: block; width: 70%; height: auto; margin: 0 auto;">
 
-Las barras miden distancia a cero. Bajo $H_0$, el área sombreada es $p=P_{H_0}(|Z|\geq 2)\approx0.0455$. Esperaríamos un resultado así de extremo o más en unas **455 de cada 10,000 repeticiones**.
+::: {.small}
+Al sumar ambas colas obtenemos el **valor p bilateral**, $2.275\%+2.275\%=4.55\%$. Si las medias poblacionales fueran iguales, en unas **455 de cada 10,000 muestras** esperaríamos una diferencia a dos o más errores estándar de cero.
+:::
 :::
 
 ## La alternativa decide qué cola cuenta

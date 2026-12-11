@@ -101,7 +101,7 @@ la inferencia requiere discutir los supuestos, no solo ejecutar el comando.
 
 ## Secuencia didáctica y ritmo
 
-Las **60 diapositivas** siguen el orden de `temario.tex`. Después del contraste
+Las **61 diapositivas** siguen el orden de `temario.tex`. Después del contraste
 de dos medias por nómina, formular una pregunta nueva sobre el mismo saldo en
 tres grupos de clientes. Conservar esos grupos para estudiar su dispersión.
 Luego volver a los grupos de nómina y cambiar el resultado a un indicador de
@@ -111,7 +111,7 @@ estudiar conjuntamente sus abonos y su saldo.
 | Minutos | Desarrollo y actividad del alumnado |
 |---|---|
 | 0 a 3 | Identificar la unidad cliente-mes y precisar qué quiere saber el equipo. |
-| 3 a 18 | Formular hipótesis sobre el saldo. Pasar del histograma de medias a la normal estándar. Elegir las colas según la alternativa y comparar las áreas más allá de ±2 cuando se estima el EE con cinco observaciones. Leer el intervalo de septiembre. |
+| 3 a 18 | Formular hipótesis sobre el saldo. Pasar del histograma de medias a la normal estándar y construir una celda de la tabla Z. Elegir las colas según la alternativa y comparar las áreas más allá de ±2 cuando se estima el EE con cinco observaciones. Leer el intervalo de septiembre. |
 | 18 a 24 | Ejecutar Welch en el laboratorio 3. Situar cero y el umbral de 3,000 MXN respecto del intervalo para interpretar la diferencia. |
 | 24 a 35 | Pasar a tres tramos de pagos. Comparar los paneles de dispersión antes de calcular F. Ubicar el 222 observado en la ji cuadrada del tramo sin pagos. Ejecutar el laboratorio 4 y emparejar cada valor p con su hipótesis. |
 | 35 a 41 | Construir el indicador de pago, elegir el denominador de cada grupo y explicar en puntos porcentuales el intervalo del laboratorio 5. |
@@ -143,8 +143,16 @@ incluido el uso en un botón, leyenda, fórmula o resultado de código.
 | Usar E[u\|X] o homocedasticidad | Promedio del error entre clientes con los mismos abonos; después, misma dispersión del error a cada nivel de abonos. |
 | Leer R² o la inferencia del laboratorio 7 | Condiciones de los EE convencionales, precisión de la pendiente y reducción de errores cuadrados respecto a predecir con la media. |
 
-El ejemplo de 1,000 MXN con un EE de 500 introduce el estadístico y su
-distribución de referencia. Pedir que el grupo elija
+La animación abre en los 1,000 MXN de diferencia a favor del grupo con nómina.
+Con el EE de 500 MXN del ejemplo son +2 EE. Preguntar qué representa la zona
+a la derecha del corte si las medias poblacionales son iguales. Reducir el ancho
+de las franjas hasta que la suma se acerque a 0.02275. Pedir que alguien
+interprete el 2.275% en términos de muestras repetidas. Si interesa comparar
+dos celdas, mover el corte una centésima. Al excluir el área entre 2.00 y 2.01,
+la celda baja de 0.02275 a 0.02222. Volver al ejemplo para discutir qué
+diferencias faltan cuando el equipo pregunta si los saldos son distintos.
+
+En la diapositiva siguiente, invertir el signo de los 1,000 MXN y pedir que el grupo elija
 cuáles de −2.3, +1.8 y +2.4 están al menos a dos EE del cero. Al avanzar, las
 dos colas de la normal muestran qué probabilidades suma el valor p.
 Para el mismo z = +2, comparar p = 0.9772, 0.0455 y 0.0228 bajo las alternativas

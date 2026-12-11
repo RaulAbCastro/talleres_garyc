@@ -31,9 +31,11 @@ El temario define el alcance: hipótesis, comparación de medias y proporciones,
 correlación y regresión lineal simple. La referencia externa guía la pedagogía;
 se conserva cada tema en una progresión de lo simple a lo complejo.
 
-Las **60 diapositivas** parten de una pregunta sobre la diferencia de saldo
+Las **61 diapositivas** parten de una pregunta sobre la diferencia de saldo
 entre clientes con y sin nómina. Esta pregunta da pie a explicar el muestreo,
-el error estándar, los intervalos y las pruebas de una y dos colas. Después de
+el error estándar, los intervalos y las pruebas de una y dos colas. Antes de
+calcular el valor p, el grupo construye una celda de la tabla Z al sumar
+franjas bajo la campana de la normal estándar. Después de
 comparar dos medias con Welch, el grupo compara tres medias por tramo de pagos
 con ANOVA y estudia la dispersión de los saldos dentro de esos mismos tramos.
 Al cambiar el resultado a «pagó con débito al menos una vez», pasa a comparar

@@ -33,7 +33,28 @@
   const sse = (points, a, b) => points.reduce((s, [x, y]) => s + (y - a - b * x) ** 2, 0);
   const critical95 = 1.959963984540054;
   const interval95 = (average, sigma, n) => [average - critical95 * sigma / Math.sqrt(n), average + critical95 * sigma / Math.sqrt(n)];
-  const mathematics = {mean, rng, normal, sampleIndices, fitLine, sse, interval95};
+  const normalDensity = z => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+  function midpointArea(start, end, width) {
+    let area = 0;
+    const count = Math.ceil((end - start) / width);
+    for (let i = 0; i < count; i++) {
+      const left = start + i * width;
+      const right = Math.min(start + (i + 1) * width, end);
+      area += (right - left) * normalDensity((left + right) / 2);
+    }
+    return area;
+  }
+  function normalTailTable() {
+    // Más allá de z = 8 queda menos de 10⁻¹⁵ del área total.
+    const width = 0.0001, values = Array(310);
+    let area = midpointArea(values.length / 100, 8, width);
+    for (let i = values.length - 1; i >= 0; i--) {
+      area += midpointArea(i / 100, (i + 1) / 100, width);
+      values[i] = area;
+    }
+    return values;
+  }
+  const mathematics = {mean, rng, normal, sampleIndices, fitLine, sse, interval95, midpointArea, normalTailTable};
   // Permite comprobar las operaciones con Node sin DOM ni dependencias.
   if (typeof module !== "undefined" && module.exports) module.exports = mathematics;
   if (typeof document === "undefined") return;
@@ -146,6 +167,104 @@
     draw();
   }
 
+  function normalTableDemo(root) {
+    root.dataset.demoReady = "true";
+    const cut = root.querySelector("[data-corte]"), width = root.querySelector("[data-ancho]");
+    const standardErrorPesos = Number(root.dataset.eePesos);
+    const svg = root.querySelector("[data-campana]"), table = document.querySelector("#tabla-z table");
+    const values = normalTailTable();
+    const headings = table.tHead.insertRow();
+    function heading(row, label, scope) {
+      const header = document.createElement("th");
+      header.scope = scope;
+      header.textContent = label;
+      row.append(header);
+    }
+    heading(headings, "z", "col");
+    for (let column = 0; column < 10; column++) heading(headings, (column / 100).toFixed(2), "col");
+    const body = table.tBodies[0];
+    for (let rowIndex = 0; rowIndex < values.length / 10; rowIndex++) {
+      const row = body.insertRow();
+      heading(row, (rowIndex / 10).toFixed(1), "row");
+      for (let column = 0; column < 10; column++) {
+        row.insertCell().textContent = values[rowIndex * 10 + column].toFixed(5);
+      }
+    }
+
+    const minX = -3.6, maxX = 4.3, bottom = 184;
+    const x = z => 48 + (z - minX) * (694 - 48) / (maxX - minX);
+    const y = density => bottom - density * 365;
+    function curvePoints(start, end) {
+      const steps = Math.ceil((end - start) / 0.04);
+      return Array.from({length: steps + 1}, (_, i) => {
+        const z = start + (end - start) * i / steps;
+        return `${x(z).toFixed(2)},${y(normalDensity(z)).toFixed(2)}`;
+      }).join(" ");
+    }
+    const curve = curvePoints(minX, maxX);
+    let currentCell;
+    function draw() {
+      const z = Number(cut.value), strip = Number(width.value), index = Math.round(z * 100);
+      const sum = midpointArea(z, 8, strip).toFixed(5), value = values[index].toFixed(5);
+      const pesos = format(z * standardErrorPesos, 0);
+      cut.setAttribute("aria-valuetext", `${z.toFixed(2)} errores estándar, equivalentes a ${pesos} pesos en el ejemplo`);
+      const firstHeight = normalDensity(z + strip / 2);
+      root.querySelector("[data-primera-franja]").textContent = `${width.value} × ${firstHeight.toFixed(5)} ≈ ${(strip * firstHeight).toFixed(6)}`;
+      root.querySelector("[data-corte-actual]").textContent = z.toFixed(2);
+      root.querySelector("[data-corte-pesos]").textContent = pesos;
+      root.querySelector("[data-suma]").textContent = sum;
+      root.querySelector("[data-celda]").textContent = value;
+      root.querySelector("[data-frecuencia]").textContent = `${format(values[index] * 100, 3)}%`;
+      table.querySelectorAll(".referencia, .valor-buscado").forEach(el => el.classList.remove("referencia", "valor-buscado"));
+      const row = body.rows[Math.floor(index / 10)], column = index % 10 + 1;
+      headings.cells[column].classList.add("referencia");
+      row.cells[0].classList.add("referencia");
+      currentCell = row.cells[column];
+      currentCell.classList.add("valor-buscado");
+
+      svg.replaceChildren();
+      svg.setAttribute("aria-label", `Normal estándar con un corte en ${z.toFixed(2)}. A su derecha, las franjas de ancho ${width.value} suman ${sum}. La tabla da ${value}.`);
+      text(svg, 48, 17, "Densidad");
+      [0.2, 0.4].forEach(tick => {
+        line(svg, x(minX), y(tick), x(maxX), y(tick), {"stroke-dasharray": "3 4"});
+        text(svg, 40, y(tick) + 5, tick.toFixed(1), {"text-anchor": "end"});
+      });
+      // Cuando las franjas ocupan menos de un píxel, se ven como un área continua.
+      if (x(z + strip) - x(z) < 1) {
+        add(svg, "polygon", {points: `${x(z)},${bottom} ${curvePoints(z, maxX)} ${x(maxX)},${bottom}`, fill: "#83c8c3"});
+      } else {
+        for (let i = 0; z + i * strip < maxX; i++) {
+          const left = z + i * strip, top = y(normalDensity(left + strip / 2));
+          add(svg, "rect", {x: x(left), y: top, width: x(Math.min(left + strip, maxX)) - x(left),
+            height: bottom - top, fill: "#83c8c3", stroke: palette.teal, "stroke-width": 0.9});
+        }
+      }
+      add(svg, "polyline", {points: curve, stroke: palette.ink, "stroke-width": 2.5, fill: "none"});
+      line(svg, x(z), 32, x(z), bottom, {stroke: palette.amber, "stroke-width": 2, "stroke-dasharray": "5 3"});
+      text(svg, x(z), 26, `z = ${z.toFixed(2)}`, {"text-anchor": "middle", fill: palette.amber, "font-weight": 650});
+      xAxis(svg, x, [-3, -2, -1, 0, 1, 2, 3, 4], x(minX), x(maxX), bottom, "Diferencia de saldo medio (con nómina menos sin nómina, en EE)");
+    }
+
+    cut.addEventListener("input", draw);
+    width.addEventListener("change", draw);
+    root.querySelectorAll("button[data-ejemplo]").forEach(button => button.addEventListener("click", () => {
+      cut.value = button.dataset.ejemplo;
+      draw();
+    }));
+    document.getElementById("abrir-tabla-z").addEventListener("click", () => {
+      // Medir una vez abierto el diálogo para centrar la fila en la zona desplazable.
+      requestAnimationFrame(() => {
+        const scroller = table.parentElement;
+        const target = currentCell.getBoundingClientRect(), viewport = scroller.getBoundingClientRect();
+        const visibleLeft = viewport.left + headings.cells[0].getBoundingClientRect().width;
+        scroller.scrollTop += target.top + target.height / 2 - viewport.top - viewport.height / 2;
+        if (target.right > viewport.right) scroller.scrollLeft += target.right - viewport.right;
+        else if (target.left < visibleLeft) scroller.scrollLeft += target.left - visibleLeft;
+      });
+    });
+    draw();
+  }
+
   function intervals(root) {
     const id = `demo-reps-${++instance}`;
     const {svg, metrics} = base(root,
@@ -252,7 +371,7 @@
 
   function initialize() {
     document.querySelectorAll(".concept-demo[data-demo]:not([data-demo-ready])").forEach(root => {
-      ({muestreo: sampling, intervalos: intervals, ols})[root.dataset.demo]?.(root);
+      ({muestreo: sampling, intervalos: intervals, ols, "tabla-normal": normalTableDemo})[root.dataset.demo]?.(root);
     });
     if (window.Reveal && !window.Reveal.__conceptAnimationsBound) {
       window.Reveal.on("slidechanged", () => controllers.forEach(item => { if (!visible(item.root)) item.pause(); }));

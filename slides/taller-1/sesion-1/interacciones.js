@@ -4,6 +4,21 @@
 
   function initialize() {
     configureKeyboard();
+    const tableButton = document.getElementById("abrir-tabla-z");
+    const tableDialog = document.getElementById("tabla-z");
+    if (tableButton && tableDialog && tableDialog.parentElement !== document.body) {
+      document.body.append(tableDialog);
+      tableButton.addEventListener("click", () => tableDialog.showModal());
+      tableButton.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.key === "ArrowRight") window.Reveal.next();
+        else window.Reveal.prev();
+      });
+      tableDialog.addEventListener("keydown", event => event.stopPropagation());
+    }
+
     document.querySelectorAll(".quiz").forEach((quiz) => {
       if (quiz.dataset.initialized === "true") return;
       quiz.dataset.initialized = "true";
