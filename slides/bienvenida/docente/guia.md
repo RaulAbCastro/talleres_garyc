@@ -4,7 +4,7 @@ Sesión de apertura, previa a la sesión 1 del Taller 1. Presenta qué es el cur
 distingue predecir de medir efectos e introduce la inferencia causal. Cierra con
 el puente al repaso de estimación e inferencia.
 
-Son **45 diapositivas** para unos 66 minutos, incluidos los dos videos. No hay
+Son **42 diapositivas** para unos 55 minutos. No hay
 laboratorios de R, Python o Stata: las cuatro animaciones se ejecutan en el
 navegador sin descargar entornos. Las notas del expositor (`S`) traen los
 tiempos y las preguntas de cada diapositiva.
@@ -19,16 +19,15 @@ un resultado es de identificación o de estimación.
 
 | Minutos | Bloque | Diapositivas |
 |---|---|---|
-| 0 a 12 | Apertura, dos videos y pregunta al grupo | 1 a 4 |
-| 12 a 20 | El curso: qué es, preguntas, método, uso de la IA generativa, ruta y materiales | 5 a 11 |
-| 20 a 41 | Dos enfoques ante un problema con datos y la era de la IA generativa | 12 a 24 |
-| 41 a 66 | Introducción a la inferencia causal y tira cómica de xkcd | 25 a 41 |
-| Cierre | Ideas principales, puente al repaso y recursos | 42 a 45 |
+| 0 a 1 | Apertura | 1 |
+| 1 a 9 | El curso: qué es, preguntas, método, uso de la IA generativa, ruta y materiales | 2 a 8 |
+| 9 a 30 | Dos enfoques ante un problema con datos y la era de la IA generativa | 9 a 21 |
+| 30 a 55 | Introducción a la inferencia causal y tira cómica de xkcd | 22 a 38 |
+| Cierre | Ideas principales, puente al repaso y recursos | 39 a 42 |
 
-Los videos son de Marginal Revolution University y están en inglés. El primero
-dura unos cuatro minutos y medio según un listado de terceros; la duración del
-segundo no se pudo comprobar. Si el tiempo apremia, estas diapositivas admiten
-una lectura rápida sin perder el argumento: «La ruta», «Materiales sugeridos»,
+La sesión ya no proyecta los dos videos de Marginal Revolution University;
+quedan enlazados en «Recursos adicionales». Si el tiempo apremia, estas
+diapositivas admiten una lectura rápida sin perder el argumento: «La ruta», «Materiales sugeridos»,
 «A veces se complementan, a veces se oponen», «Otros lenguajes para hablar de
 causalidad» y «Recursos adicionales».
 
@@ -90,8 +89,6 @@ node -e 'const m = require("./animaciones.js"); console.log(m.expected("eligen")
 
 ## Preguntas de seguimiento
 
-- Tras los videos: ¿qué comparación usarían para evaluar una decisión reciente de
-  su área? Anotar las respuestas y volver a ellas en «De cada cliente al grupo».
 - Animación 1: antes de intervenir, ¿cuánto subirá el saldo? Después, ¿qué
   variable explica la diferencia entre el pronóstico y lo ocurrido?
 - Animación 2: ¿por qué la diferencia observada es tan grande cuando los
