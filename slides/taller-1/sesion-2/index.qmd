@@ -6,7 +6,7 @@ engine: markdown
 format:
   live-revealjs:
     theme: [default, tema.scss]
-    css: animaciones.css
+    css: [animaciones.css, ../../compartido/acciones.css]
     width: 1280
     height: 800
     margin: 0.07
@@ -28,11 +28,13 @@ format:
     html-math-method:
       method: katex
       url: https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/
-    footer: "GARyC · Taller 1 / Sesión 2 · Datos sintéticos"
+    footer: "GARyC · Taller 1 / Sesión 2"
     include-after-body:
       text: |
         <script src="interacciones.js"></script>
         <script src="animaciones.js"></script>
+        <script src="../../compartido/acciones.js"></script>
+        <script src="assets/contexto-ia.js"></script>
 resources:
   - datos/muestra.csv
   - codigo/sesion-2.R
@@ -42,6 +44,7 @@ resources:
   - animaciones.js
   - animaciones.css
   - assets/live-bootstrap.js
+  - assets/contexto-ia.js
 webr:
   resources: [datos/muestra.csv]
   cell-options:
@@ -135,10 +138,9 @@ Tres formas de responderla con datos:
 3. **Comparar banco a banco.** Algunos bancos ya ofrecen ECE y otros no. Pero difieren en clientes, productos y política de crédito.
 
 ::: {.quiz}
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="Podrían funcionar en circunstancias distintas, pero cada una trae un problema.">A. Usar la tercera</button>
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="Podrían funcionar en circunstancias distintas, pero cada una trae un problema.">B. Usar la primera</button>
-<button class="boton-quiz" data-correct="correcta" data-feedback="Exacto. En la próxima diapositiva exploraremos por qué incluso intentos que parecen razonables dejan penetrar fuentes de confusión.">C. Ninguna de arriba: necesitaremos aprender a limpiar los datos mentalmente primero</button>
-</button>
+<button class="boton-quiz" data-correct="false" data-feedback="Podrían funcionar en circunstancias distintas, pero cada una trae un problema.">A. Usar la tercera</button>
+<button class="boton-quiz" data-correct="false" data-feedback="Podrían funcionar en circunstancias distintas, pero cada una trae un problema.">B. Usar la primera</button>
+<button class="boton-quiz" data-correct="true" data-feedback="Exacto. En la próxima diapositiva exploraremos por qué incluso intentos que parecen razonables dejan penetrar fuentes de confusión.">C. Ninguna de arriba: necesitaremos aprender a limpiar los datos mentalmente primero</button>
 
 <div class="quiz-feedback" aria-live="polite"></div>
 :::
@@ -214,10 +216,9 @@ Estos supuestos son el piso donde construimos todo lo demás. No son perfectos, 
 ¿Cuál de estas cantidades **nunca** se observa para la misma persona?
 
 ::: {.quiz}
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="Se observa directamente en los datos: si la persona recibió el ECE, vemos este número.">A. Los intereses de septiembre con el ECE</button>
-<button class="boton-quiz" data-correct="correcta" data-feedback="Exacto. Es el contrafactual: lo que hubiera ocurrido si la cosa hubiera sido diferente. No está en los datos.">B. Los intereses de septiembre sin el ECE, si la persona recibió el ECE</button>
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="Es un resultado que sí ocurre en la realidad; aparece en los datos de octubre.">C. Los intereses de octubre con el ECE</button>
-</button>
+<button class="boton-quiz" data-correct="false" data-feedback="Se observa directamente en los datos: si la persona recibió el ECE, vemos este número.">A. Los intereses de septiembre con el ECE</button>
+<button class="boton-quiz" data-correct="true" data-feedback="Exacto. Es el contrafactual: lo que hubiera ocurrido si la cosa hubiera sido diferente. No está en los datos.">B. Los intereses de septiembre sin el ECE, si la persona recibió el ECE</button>
+<button class="boton-quiz" data-correct="false" data-feedback="Es un resultado que sí ocurre en la realidad; aparece en los datos de octubre.">C. Los intereses de octubre con el ECE</button>
 
 <div class="quiz-feedback" aria-live="polite"></div>
 :::
@@ -537,57 +538,54 @@ Con asignación al azar, el grupo de tratados (A, C, E, G) tiene una mezcla de t
 44–46 min. La asignación al azar **desacopla** atención de asignación. Ya no es verdad que X → D.
 :::
 
-## Ahora sí, la diferencia mide el efecto
+## ¿Qué estima la diferencia de medias en este sorteo? {#ahora-sí-la-diferencia-mide-el-efecto}
 
-Con asignación aleatoria:
+El sorteo de la diapositiva anterior asignó el ECE a A, C, E y G. Para cada grupo usamos los intereses que pagaría bajo la asignación que le tocó.
 
-**Promedio con ECE (sorteados):** $(95 + 185 + 270 + 350) / 4 = 225$
+| Grupo | Intereses observados (pesos) | Media (pesos) |
+|---|---|---:|
+| Con ECE · A, C, E y G | 95, 185, 270, 350 | 225 |
+| Sin ECE · B, D, F y H | 150, 250, 350, 450 | 300 |
 
-**Promedio sin ECE (no sorteados):** $(150 + 250 + 310 + 450) / 4 = 290$
-
-**Diferencia:** $225 - 290 = -65$ pesos
-
-Esto es **mucho más cercano al ATE verdadero (-28.75)** que lo que veíamos antes (-212.5).
+La diferencia estimada es $225 - 300 = -75$ pesos. En este sorteo, quienes recibieron el ECE pagaron **75 pesos menos en promedio**.
 
 ::: {.takeaway}
-La aleatorización:
-1. **Corta la puerta trasera:** X ya no afecta quién recibe el tratamiento.
-2. **Equilibra grupos:** ambos grupos tienen la misma mezcla de tipos.
-3. **Hace observable lo que queremos:** la diferencia es el efecto.
-:::
-
-::: {.small .muted}
-Con suficientes sujetos, el azar garantiza que grupos similares reciben y no reciben; así, la diferencia mide el impacto.
+El azar puede dejar grupos distintos en un sorteo concreto. Si calculáramos la diferencia para cada uno de los 70 grupos de cuatro personas que podrían recibir el ECE, el promedio sería **−28.75 pesos**, el ATE de las ocho personas.
 :::
 
 ::: {.notes}
-46–48 min. Notar que -65 no es exacto igual a -28.75 porque es una sola muestra. Con muchas más personas y el mismo sorteo, caeríamos más cerca. Este es el primer sabor de un experimento.
+46–48 min. Mantener fijas las ocho personas y sus resultados potenciales. Para la persona F, que quedó sin ECE, corresponde usar 350 pesos. Si repetimos el sorteo, cambia quién recibe el tratamiento. Al ser igualmente probables las 70 asignaciones, la diferencia de medias estima el ATE sin sesgo en promedio sobre los sorteos.
 :::
 
 ## Bloque 6 · Cierre
 
-### Lo que aprendimos en 60 minutos
+::::: {.two-up}
+:::: {.repaso}
+<h3>Lo que aprendimos en 60 minutos</h3>
 
 1. **Resultados potenciales:** cada persona tiene una versión de cada escenario, pero solo una ocurre.
 2. **El problema fundamental:** no podemos ver el contrafactual para la misma persona.
 3. **Descomposición:** la diferencia observada = efecto verdadero + sesgo.
 4. **Sesgo de selección:** grupos que eligen diferente también son distintos de entrada.
 5. **Aleatorización:** cortar las flechas de confusión hace que la diferencia mida el efecto.
+::::
+
+:::: {.actividad}
+::: {.quiz}
+¿Cuál de estos enfoques requiere que midamos la atención financiera ($X$)?
+
+<button class="boton-quiz" data-correct="false" data-feedback="La aleatorización desacopla X de D; no necesita medir X.">A. Usar un experimento aleatorio</button>
+<button class="boton-quiz" data-correct="true" data-feedback="Exacto. Si controlas por X, necesitas que esté en tus datos.">B. Usar un control estadístico (regresión) sobre la diferencia observada</button>
+<button class="boton-quiz" data-correct="false" data-feedback="No es un método; es una descripción de lo que falla.">C. Nada; usamos la diferencia observada sin más</button>
+
+<div class="quiz-feedback" aria-live="polite"></div>
+:::
 
 ### Próxima sesión
 
 Aprenderemos a usar datos, supuestos y regresión para "recuperar" el efecto en estudios observacionales donde no podemos sortear.
-
-::: {.quiz}
-¿Cuál de estos enfoques requiere que midamos la atención financiera ($X$)?
-
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="La aleatorización desacopla X de D; no necesita medir X.">A. Usar un experimento aleatorio</button>
-<button class="boton-quiz" data-correct="correcta" data-feedback="Exacto. Si controlas por X, necesitas que esté en tus datos.">B. Usar un control estadístico (regresión) sobre la diferencia observada</button>
-<button class="boton-quiz" data-correct="incorrecta" data-feedback="No es un método; es una descripción de lo que falla.">C. Nada; usamos la diferencia observada sin más</button>
-</button>
-
-<div class="quiz-feedback" aria-live="polite"></div>
-:::
+::::
+:::::
 
 ::: {.notes}
 57–60 min. Quiz de consolidación. Cierre con una pregunta de reflexión: "Si fueran ustedes quiénes diseñan este estudio, ¿cómo lo harían? ¿Sortearían, controlarían o harían otra cosa?" Escribir respuestas breves en papel.

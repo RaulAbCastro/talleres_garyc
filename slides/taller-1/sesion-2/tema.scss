@@ -128,6 +128,11 @@ $selection-bg: #d9efec;
   .lab .live-cell-status { font-size: 15px; }
 
   .quiz { display: grid; gap: 0.45em; margin: 0.7em 0; }
+  #bloque-6-cierre .quiz {
+    margin: 0;
+    gap: 0.35em;
+    > p { margin: 0 0 0.3em; }
+  }
   .quiz button {
     appearance: none; display: block; width: 100%; text-align: left;
     color: $navy; background: white; border: 1.5px solid #c7d0db;

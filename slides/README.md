@@ -81,7 +81,7 @@ redirige al menú que `publicar.sh` genera en `slides/_site/`.
 La presentación no es un HTML autocontenido:
 conserva las carpetas acompañantes, los CSV, `codigo/`, `assets/` e
 `interacciones.js`, además de `animaciones.js` y `animaciones.css`. La bienvenida
-y la sesión 1 comparten los controles de navegación de `slides/compartido/`.
+y las dos sesiones del Taller 1 comparten los controles de navegación de `slides/compartido/`.
 Conserva ese directorio en la raíz del sitio al trasladar las presentaciones.
 Usa Quarto Preview o un servidor HTTP para abrir el HTML. Con `file://` el navegador bloquea la carga de módulos y datos.
 

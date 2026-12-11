@@ -26,8 +26,31 @@
     const encabezado = copia.querySelector("h2");
     const titulo = encabezado.textContent.replace(/\s+/g, " ").trim();
     encabezado.remove();
-    const texto = copia.textContent.trim().replace(/\s*\n\s*/g, "\n");
+    // Elimina líneas vacías y conserva la sangría de los diagramas en texto.
+    const texto = copia.textContent.trim().replace(/[ \t]*\n(?:[ \t]*\n)*/g, "\n");
     return {titulo, texto};
+  }
+
+  function contextoLaboratorio(slide, {incluirSalida = false} = {}) {
+    const tab = slide.querySelector('[role="tab"][aria-selected="true"]');
+    if (!tab) return "";
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    if (!panel) return "";
+    // Quarto Live guarda el ejemplo original en JSON codificado en base64.
+    const fuente = panel.querySelector('script[type$="-contents"]');
+    let codigo = panel.querySelector("pre code")?.textContent;
+    if (fuente) {
+      const bytes = Uint8Array.from(atob(fuente.textContent), c => c.charCodeAt(0));
+      codigo = JSON.parse(new TextDecoder().decode(bytes)).code;
+    }
+    if (!codigo) return "";
+    const original = `\n\nCódigo original en ${tab.textContent.trim()}\n${codigo.trim()}`;
+    if (!incluirSalida) return original;
+    const salida = Array.from(panel.querySelectorAll(".cell-output-stdout pre"))
+      .filter(el => el.getClientRects().length > 0)
+      .map(el => el.textContent.trim())
+      .filter(Boolean).join("\n");
+    return salida ? `${original}\n\nSalida visible del laboratorio\n${salida}` : original;
   }
 
   function copiarManualmente(texto) {
@@ -125,6 +148,7 @@
   }
 
   window.GARyC = {
+    contextoLaboratorio,
     iniciarAcciones(opciones) {
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", () => iniciar(opciones), {once: true});
