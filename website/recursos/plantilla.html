@@ -35,16 +35,17 @@
           <select data-filtro="Type"><option value="">Todos los tipos</option></select>
         </label>
       </div>
-      <details class="otros">
-        <summary>Más filtros</summary>
-        <div class="filtros-secundarios">
-          <label>Nivel<select data-filtro="Level"><option value="">Todos</option></select></label>
-          <label>Idioma<select data-filtro="Language"><option value="">Todos</option></select></label>
-          <label>Gratuito<select data-filtro="Free"><option value="">Todos</option></select></label>
-          <label>Año<select data-filtro="Year"><option value="">Todos</option></select></label>
-          <label>Verificación en el CSV<select data-filtro="Checked"><option value="">Todos</option></select></label>
+      <div class="filtros-secundarios" id="adicionales"></div>
+      <template id="plantilla-filtro">
+        <div class="filtro-adicional">
+          <label><span></span><select><option value="">Todos</option></select></label>
+          <button class="quitar" type="button">×</button>
         </div>
-      </details>
+      </template>
+      <button type="button" id="anadir" aria-expanded="false" aria-controls="columnas">
+        <span aria-hidden="true">+</span> Añadir filtro
+      </button>
+      <div id="columnas" role="group" aria-label="Columnas disponibles" hidden></div>
     </form>
 
     <div class="controles">
