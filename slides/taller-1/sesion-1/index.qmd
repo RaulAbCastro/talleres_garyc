@@ -109,15 +109,11 @@ Usar la muestra para aprender sobre la población es hacer **inferencia estadís
 |---|---|
 | Si los grupos con y sin nómina tuvieran el mismo saldo medio, ¿qué tan inusual sería observar una diferencia al menos tan grande como la de la muestra? | Pruebas de hipótesis de una y dos colas |
 | ¿De cuántos pesos es la diferencia de saldo medio entre clientes con y sin nómina? ¿Podemos afirmar que supera los 3,000 MXN? | Comparación de dos medias con Welch e intervalo de confianza |
-| ¿Difiere el saldo medio entre los tres tramos de pagos con débito (ninguno, de 1 a 4 y 5 o más)? | Comparación de tres medias con [ANOVA](#anova) |
+| ¿Difiere el saldo medio entre los tres tramos de pagos con tarjeta dedébito (ninguno, de 1 a 4 y 5 o más)? | Comparación de tres medias con ANOVA |
 | ¿Los saldos están más dispersos en unos tramos de pagos que en otros? | Pruebas de varianzas |
-| Entre clientes con y sin nómina, ¿en cuántos puntos porcentuales difiere la proporción que hizo al menos un pago con débito? | Comparación de proporciones |
+| Entre clientes con y sin nómina, ¿en cuántos puntos porcentuales difiere la proporción que hizo al menos un pago con tarjeta de débito? | Comparación de proporciones |
 | Al comparar clientes, ¿qué dirección y qué fuerza tiene la relación lineal entre el monto total abonado y el saldo promedio? | Correlación de Pearson |
 | Según la recta ajustada, ¿cuántos pesos de diferencia en saldo promedio se asocian con recibir 1,000 MXN más en abonos? | Regresión lineal simple |
-
-::: {.takeaway}
-Al terminar podrás **elegir un método a partir de la pregunta** y explicar al equipo qué conclusión respaldan los datos.
-:::
 
 ## Qué registra cada variable {#qué-miden-las-variables-que-vamos-a-contrastar}
 
@@ -145,11 +141,11 @@ Cada operación se cuenta **una vez en su tipo/canal y sentido**. Los totales `n
 | Ventanilla | `n_abonos_ventanilla` | `n_retiros_ventanilla` |
 | Cajero | `n_abonos_cajero` | `n_retiros_cajero` |
 | Comisionista | `n_abonos_comisionista` | `n_retiros_comisionista` |
-| Compras con débito | (No aplica) | `n_pagos_debito` |
+| Compras con tarjeta de débito | (No aplica) | `n_pagos_debito` |
 | Otros movimientos | `n_otros_abonos` | `n_otros_cargos` |
 
 ::: {.small}
-Catálogo didáctico. «Otros» incluye movimientos como traspasos internos o domiciliaciones. La nómina se cuenta en el canal por el que llegó; no se duplica como otra entrada.
+«Otros movimientos» incluye operaciones como traspasos internos o domiciliaciones.
 :::
 
 ## Pruebas de hipótesis {.separador .center}
@@ -165,7 +161,7 @@ $$H_0:\Delta=0 \qquad\text{frente a}\qquad H_1:\Delta\neq0.$$
 :::
 
 ::: {.takeaway}
-Una **prueba o contraste de hipótesis** evalúa qué tan compatibles son los datos con $H_0$, bajo los supuestos del método. No establece qué mecanismo causó una diferencia.
+Una **prueba de hipótesis** evalúa qué tan compatibles son los datos con $H_0$, bajo los supuestos del método. No establece qué mecanismo causó una diferencia.
 :::
 
 ## Del parámetro a la estimación
@@ -189,7 +185,7 @@ Para decidir si una diferencia es inusual necesitamos conocer cuánto varía su 
 ## Laboratorio 1 · Identificar muestra y grupos {.lab}
 
 ::: {.prompt}
-Cuenta clientes por grupo y calcula los promedios: esos serán los insumos de nuestros contrastes.
+Cuenta clientes por grupo y calcula los saldos promedios: esos serán los insumos de nuestros contrastes.
 :::
 
 ::: {.panel-tabset group="lenguaje"}
@@ -235,7 +231,7 @@ tabstat saldo_promedio_miles, by(recibe_nomina) statistics(n mean)
 :::
 
 ::: {.small}
-Al agrupar las 480 cuentas aparecen **274 con nómina** y **206 sin nómina**. En R y Python, **Run Code** ejecuta el ejemplo y **Start Over** lo restaura.
+En R y Python, **Run Code** ejecuta el ejemplo y **Start Over** lo restaura.
 :::
 
 ## Repetir la muestra explica por qué hay incertidumbre
