@@ -102,7 +102,7 @@ Todas comparan lo que ocurrió con un escenario que no ocurrió. A ese escenario
 ::: {.tabla-compacta}
 | Pregunta | El contrafactual que hace falta |
 |---|---|
-| ¿Una mejor app de banca móvil hace que más clientes se queden en su banco? | Cuántos se habrían quedado con la app anterior. |
+| **¿Una mejor app de banca móvil hace que más clientes se queden en su banco?** | Cuántos se habrían quedado con la app anterior. |
 | ¿Un estado de cuenta más claro reduce los intereses que pagan los tarjetahabientes? | Cuánto habrían pagado con el estado de cuenta tradicional. |
 | ¿El apoyo de liquidez de un banco central evita quiebras bancarias? | Cuántos bancos habrían quebrado sin ese apoyo. |
 | ¿Quedar justo arriba de un umbral de puntaje cambia el crédito que recibe una persona? | Qué crédito habría recibido justo debajo del umbral. |
@@ -110,7 +110,7 @@ Todas comparan lo que ocurrió con un escenario que no ocurrió. A ese escenario
 :::
 
 ::: {.small .muted}
-La primera pregunta nos acompañará hoy. Las demás aparecen a lo largo de los tres talleres; la de liquidez sigue a Richardson y Troost (2009).
+Estas preguntas aparecen a lo largo de los tres talleres; la de liquidez sigue a Richardson y Troost (2009).
 :::
 
 ::: {.notes}
