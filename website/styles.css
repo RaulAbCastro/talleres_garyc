@@ -84,11 +84,11 @@ h1 {
 }
 
 .enlace-temario {
-  --icono: url("./taller-1/sesion-1/assets/bootstrap-icons/book.svg");
+  --icono: url("./compartido/bootstrap-icons/book.svg");
 }
 
 .enlace-recursos {
-  --icono: url("./taller-1/sesion-1/assets/bootstrap-icons/table.svg");
+  --icono: url("./compartido/bootstrap-icons/table.svg");
 }
 
 .enlace-temario, .enlace-recursos {

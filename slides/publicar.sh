@@ -32,6 +32,7 @@ rm -rf -- "$site_dir"
 # Copiar el menú, sus estilos y el PDF del temario en la raíz del sitio.
 mkdir -p "$site_dir"
 cp ../website/index.html ../website/styles.css "$site_dir/"
+cp -R compartido "$site_dir/"
 cp "$temario_pdf" "$site_dir/temario.pdf"
 mkdir -p "$site_dir/recursos"
 cp recursos/{index.html,tabla.css,tabla.js,recursos.csv} "$site_dir/recursos/"

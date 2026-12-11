@@ -1,0 +1,81 @@
+.acciones-sesion {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 auto;
+  z-index: 10;
+  padding-inline: clamp(8px, 1.4vw, 22px);
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: 4px;
+  background: transparent;
+  pointer-events: none;
+}
+/* Deja espacio al título cuando el margen de Reveal se reduce en pantallas bajas. */
+@media screen and (max-height: 600px) {
+  html:not(.reveal-print, .print-pdf) body:not(.reveal-scroll) .reveal > .slides {
+    margin-top: max(0px, calc(26px - 4vh));
+  }
+}
+.acciones-sesion :is(a, button) {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: clamp(24px, 4vh, 32px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--garyc-teal);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.acciones-sesion :is(a, button)::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--icono) center / contain no-repeat;
+}
+.abrir-menu {
+  justify-self: start;
+  --icono: url("bootstrap-icons/house-door-fill.svg");
+}
+.abrir-temario {
+  --icono: url("bootstrap-icons/book.svg");
+}
+.abrir-recursos {
+  --icono: url("bootstrap-icons/table.svg");
+}
+.copiar-contexto {
+  justify-self: end;
+  --icono: url("bootstrap-icons/robot.svg");
+}
+.copiar-contexto.copiado {
+  --icono: url("bootstrap-icons/check-circle.svg");
+}
+.acciones-sesion :focus-visible { outline: 2px solid currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .acciones-sesion :is(a, button)::before { transition: transform 150ms; }
+  .acciones-sesion :is(a, button):hover::before { transform: scale(1.12); }
+}
+.acciones-sesion span {
+  position: absolute;
+  top: 100%;
+  width: max-content;
+  background: var(--garyc-navy);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font: 14px/1.3 "Segoe UI", sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+.abrir-menu span { left: 0; }
+.copiar-contexto span { right: 0; }
+.acciones-sesion :is(a, button):is(:hover, :focus-visible, .copiado) span { opacity: 1; }
+@media print {
+  .acciones-sesion { display: none; }
+}
+html:is(.print-pdf, .reveal-print) .acciones-sesion { display: none; }

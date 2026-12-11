@@ -6,7 +6,7 @@ engine: markdown
 format:
   live-revealjs:
     theme: [default, tema.scss]
-    css: animaciones.css
+    css: [animaciones.css, ../../compartido/acciones.css]
     width: 1280
     height: 800
     margin: 0.07
@@ -33,6 +33,7 @@ format:
       text: |
         <script src="interacciones.js"></script>
         <script src="animaciones.js"></script>
+        <script src="../../compartido/acciones.js"></script>
         <script src="assets/contexto-ia.js"></script>
 resources:
   - datos/muestra.csv
@@ -45,7 +46,6 @@ resources:
   - animaciones.css
   - assets/live-bootstrap.js
   - assets/contexto-ia.js
-  - assets/bootstrap-icons/
 webr:
   resources: [datos/muestra.csv, datos/poblacion_saldos.csv]
   cell-options:

@@ -80,9 +80,10 @@ El HTML generado y sus dependencias no se versionan. `slides/index.html`
 redirige al menú que `publicar.sh` genera en `slides/_site/`.
 La presentación no es un HTML autocontenido:
 conserva las carpetas acompañantes, los CSV, `codigo/`, `assets/` e
-`interacciones.js`, además de `animaciones.js` y `animaciones.css`. Para abrirlo
-usa Quarto Preview o un servidor HTTP; abrirlo
-directamente con `file://` impide cargar módulos y datos.
+`interacciones.js`, además de `animaciones.js` y `animaciones.css`. La bienvenida
+y la sesión 1 comparten los controles de navegación de `slides/compartido/`.
+Conserva ese directorio en la raíz del sitio al trasladar las presentaciones.
+Usa Quarto Preview o un servidor HTTP para abrir el HTML. Con `file://` el navegador bloquea la carga de módulos y datos.
 
 Para presentar desde otra computadora, copia la URL reenviada del puerto 4200
 en **Ports**. Ese enlace requiere que el Codespace y el servidor sigan activos

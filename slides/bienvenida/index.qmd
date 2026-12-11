@@ -6,7 +6,7 @@ engine: markdown
 format:
   revealjs:
     theme: [default, tema.scss]
-    css: animaciones.css
+    css: [animaciones.css, ../compartido/acciones.css]
     width: 1280
     height: 800
     margin: 0.07
@@ -31,10 +31,13 @@ format:
       text: |
         <script src="interacciones.js"></script>
         <script src="animaciones.js"></script>
+        <script src="../compartido/acciones.js"></script>
+        <script src="assets/contexto-ia.js"></script>
 resources:
   - interacciones.js
   - animaciones.js
   - animaciones.css
+  - assets/contexto-ia.js
 ---
 
 ## Bienvenida:<br>de los datos a las causas {.portada}
